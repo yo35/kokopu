@@ -111,10 +111,16 @@ export class InvalidPGN {
     /** PGN string that causes the error. */
     pgn: string;
 
-    /** Index (0-based) of the character in the PGN string where the parsing fails (or a negative value if no particular character is related to the error). */
+    /**
+     * Index (0-based) of the character in the PGN string where the parsing fails
+     * (or a negative value if no particular character is related to the error).
+     */
     index: number;
 
-    /** Index (1-based) of the line in the PGN string where the parsing fails (or a negative value if no particular character is related to the error). */
+    /**
+     * Index (1-based) of the line in the PGN string where the parsing fails
+     * (or a negative value if no particular character is related to the error).
+     */
     lineNumber: number;
 
     /** Human-readable message describing the error. */
@@ -144,7 +150,10 @@ export class InvalidPOJO {
     /** POJO that causes the error. */
     pojo: unknown;
 
-    /** Name of the field that causes the error (or an empty string if the error is not related to any particular field). */
+    /**
+     * Name of the field that causes the error
+     * (or an empty string if the error is not related to any particular field).
+     */
     fieldName: string;
 
     /** Human-readable message describing the error. */

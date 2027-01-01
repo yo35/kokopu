@@ -134,10 +134,20 @@ export type GameResult = '1-0' | '1/2-1/2' | '0-1' | '*';
  * - `'no-king'` (chess position without any king)
  * - `'white-king-only'` (chess position with no black king)
  * - `'black-king-only'` (chess position with no white king)
- * - `'antichess'` ([Antichess](https://en.wikipedia.org/wiki/Losing_chess), also known as losing chess, giveaway chess, suicide chess...)
- * - `'horde'` ([Horde chess](https://en.wikipedia.org/wiki/Dunsany%27s_chess#Horde_chess), following Lichess/Chess.com rules)
+ * - `'antichess'` ([Antichess](https://en.wikipedia.org/wiki/Losing_chess), also known as losing chess,
+ *   giveaway chess, suicide chess...)
+ * - `'horde'` ([Horde chess](https://en.wikipedia.org/wiki/Dunsany%27s_chess#Horde_chess),
+ *   following Lichess/Chess.com rules)
  *
- * Variants `'no-king'`, `'white-king-only'` and `'black-king-only'` do not correspond to "real" games. They are mainly provided
- * to create games explaining a particular piece scheme, concept, or sequence of moves... with a reduced number of pieces.
+ * Variants `'no-king'`, `'white-king-only'` and `'black-king-only'` do not correspond to "real" games.
+ * They are mainly provided to create games explaining a particular piece scheme, concept, or sequence of moves...
+ * with a reduced number of pieces.
  */
-export type GameVariant = 'regular' | 'chess960' | 'no-king' | 'white-king-only' | 'black-king-only' | 'antichess' | 'horde';
+export type GameVariant =
+    'regular' |
+    'chess960' |
+    'no-king' |
+    'white-king-only' |
+    'black-king-only' |
+    'antichess' |
+    'horde';

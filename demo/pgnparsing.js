@@ -113,7 +113,8 @@ function run(paths, pathAlignment) {
             'File: ' + alignLeft(path, pathAlignment) + sep +
             'Games: ' + alignRight(database === null ? '--' : database.gameCount(), 7) + sep +
             'Indexing: ' + alignRight(duration1, 6) + ' ms' + sep +
-            'Loading: ' + alignRight(duration2, 6) + ' ms');
+            'Loading: ' + alignRight(duration2, 6) + ' ms',
+        );
     }
 
     for (const [ path, error ] of errors.entries()) {

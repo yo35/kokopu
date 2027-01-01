@@ -65,8 +65,8 @@ export function parseUCINotation(position: PositionImpl, notation: string, stric
         throw new InvalidNotation(getFEN(position), notation, i18n.INVALID_UCI_NOTATION_SYNTAX);
     }
 
-    // Ensure that the position is legal (this is also done in `moveGeneration.isMoveLegal(..)`, but performing this check beforehand
-    // allows to fill the exception with an error message that is more explicit).
+    // Ensure that the position is legal (this is also done in `moveGeneration.isMoveLegal(..)`,
+    // but performing this check beforehand allows to fill the exception with an error message that is more explicit).
     if (!isLegal(position)) {
         throw new InvalidNotation(getFEN(position), notation, i18n.ILLEGAL_POSITION);
     }
@@ -82,8 +82,8 @@ export function parseUCINotation(position: PositionImpl, notation: string, stric
 
     // For non-Chess960 variants, if KxR is detected (and allowed), replace the given `to` square
     // by the actual destination square of the king.
-    if (position.variant !== GameVariantImpl.CHESS960 && !strict && position.board[from] !== SpI.EMPTY && position.board[to] !== SpI.EMPTY &&
-        position.board[from] % 2 === position.board[to] % 2) {
+    if (position.variant !== GameVariantImpl.CHESS960 && !strict && position.board[from] !== SpI.EMPTY &&
+        position.board[to] !== SpI.EMPTY && position.board[from] % 2 === position.board[to] % 2) {
         const fromPiece = Math.trunc(position.board[from] / 2);
         const toPiece = Math.trunc(position.board[to] / 2);
         if (fromPiece === PieceImpl.KING && toPiece === PieceImpl.ROOK) {

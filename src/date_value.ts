@@ -26,8 +26,8 @@ import { IllegalArgument } from './exception';
 
 
 /**
- * Date of a chess game. It can be either partially defined (with the year only, or with the year and month but without day of month),
- * or fully defined (with year, month and day of month).
+ * Date of a chess game. It can be either partially defined (with the year only, or with the year and month
+ * but without day of month), or fully defined (with year, month and day of month).
  *
  * @see {@link Game.date}
  */
@@ -46,8 +46,8 @@ export class DateValue {
     constructor(year: number, month?: number, day?: number);
 
     /**
-     * Construct a {@link DateValue} object from a standard JavaScript [Date](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date)
-     * object.
+     * Construct a {@link DateValue} object from a standard JavaScript
+     * [Date](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date) object.
      *
      * With this constructor, the type of the returned object is always `'ymd'` (see {@link DateValue.type}).
      */
@@ -119,11 +119,13 @@ export class DateValue {
 
 
     /**
-     * Convert the current object into a standard JavaScript [Date](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date)
-     * object.
+     * Convert the current object into a standard JavaScript
+     * [Date](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date) object.
      *
-     * If the type of the current object is `'ym'`, the returned `Date` object points at the first day of the corresponding month.
-     * If the type of the current object is `'y'`, the returned `Date` object points at the first day of the corresponding year.
+     * If the type of the current object is `'ym'`, the returned `Date` object points at the first day
+     * of the corresponding month.
+     * If the type of the current object is `'y'`, the returned `Date` object points at the first day
+     * of the corresponding year.
      */
     toDate(): Date {
         const month = this.#month === undefined ? 0 : this.#month - 1;
@@ -133,7 +135,8 @@ export class DateValue {
 
 
     /**
-     * Get the date in a compact format (e.g. `'2022-07-19'`, `'2022-07-**'` or `'2022-**-**'` depending on the type of the current object).
+     * Get the date in a compact format (e.g. `'2022-07-19'`, `'2022-07-**'` or `'2022-**-**'`
+     * depending on the type of the current object).
      */
     toString(): string {
         return toStringImpl(this.#year, this.#month, this.#day, '-', '**');
@@ -149,12 +152,19 @@ export class DateValue {
         if (typeof value !== 'string') {
             throw new IllegalArgument('DateValue.fromString()');
         }
-        return fromStringImpl(value, /^([0-9]{4})-([0-9]{2})-([0-9]{2})$/, /^([0-9]{4})-([0-9]{2})-\*\*$/, /^([0-9]{4})-\*\*-\*\*$/, false);
+        return fromStringImpl(
+            value,
+            /^([0-9]{4})-([0-9]{2})-([0-9]{2})$/,
+            /^([0-9]{4})-([0-9]{2})-\*\*$/,
+            /^([0-9]{4})-\*\*-\*\*$/,
+            false,
+        );
     }
 
 
     /**
-     * Get the date in a PGN format (e.g. `'2022.07.19'`, `'2022.07.??'` or `'2022.??.??'` depending on the type of the current object).
+     * Get the date in a PGN format (e.g. `'2022.07.19'`, `'2022.07.??'` or `'2022.??.??'`
+     * depending on the type of the current object).
      */
     toPGNString(): string {
         return toStringImpl(this.#year, this.#month, this.#day, '.', '??');
@@ -170,15 +180,22 @@ export class DateValue {
         if (typeof value !== 'string') {
             throw new IllegalArgument('DateValue.fromPGNString()');
         }
-        return fromStringImpl(value, /^([0-9]{4})\.([0-9]{2})\.([0-9]{2})$/, /^([0-9]{4})\.([0-9]{2})\.\?\?$/, /^([0-9]{4})(?:\.\?\?\.\?\?)?$/, true);
+        return fromStringImpl(
+            value,
+            /^([0-9]{4})\.([0-9]{2})\.([0-9]{2})$/,
+            /^([0-9]{4})\.([0-9]{2})\.\?\?$/,
+            /^([0-9]{4})(?:\.\?\?\.\?\?)?$/,
+            true,
+        );
     }
 
 
     /**
      * Get the date of the game as a human-readable string (e.g. `'November 1955'`, `'September 4, 2021'`).
      *
-     * @param locales - Locales to use to generate the result. If undefined, the default locale of the execution environment is used.
-     *                  See [Intl documentation](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl#locale_identification_and_negotiation)
+     * @param locales - Locales to use to generate the result. If undefined, the default locale of the execution
+     *                  environment is used. See
+     *                  [Intl documentation](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl#locale_identification_and_negotiation)
      *                  for more details.
      */
     toHumanReadableString(locales?: string | string[] | undefined): string {
@@ -206,7 +223,13 @@ export class DateValue {
 }
 
 
-function toStringImpl(year: number, month: number | undefined, day: number | undefined, separator: string, undefinedToken: string) {
+function toStringImpl(
+    year: number,
+    month: number | undefined,
+    day: number | undefined,
+    separator: string,
+    undefinedToken: string,
+) {
     const y = String(year).padStart(4, '0');
     const m = month === undefined ? undefinedToken : String(month).padStart(2, '0');
     const d = day === undefined ? undefinedToken : String(day).padStart(2, '0');
@@ -259,7 +282,12 @@ function fromStringImpl(value: string, ymdRe: RegExp, ymRe: RegExp, yRe: RegExp,
 
 function computeType(year: number, month?: number, day?: number): false | 'y' | 'ym' | 'ymd' {
     if (day !== undefined && day !== null) {
-        return isValidYear(year) && isValidMonth(month) && Number.isInteger(day) && day! >= 1 && day! <= daysInMonth(year, month!) ? 'ymd' : false;
+        if (month !== undefined && month !== null) {
+            return isValidYear(year) && isValidMonth(month) && isValidDay(year, month, day) ? 'ymd' : false;
+        }
+        else {
+            return false;
+        }
     }
     else if (month !== undefined && month !== null) {
         return isValidYear(year) && isValidMonth(month) ? 'ym' : false;
@@ -275,8 +303,13 @@ function isValidYear(year: number) {
 }
 
 
-function isValidMonth(month: number | undefined) {
-    return Number.isInteger(month) && month! >= 1 && month! <= 12;
+function isValidMonth(month: number) {
+    return Number.isInteger(month) && month >= 1 && month <= 12;
+}
+
+
+function isValidDay(year: number, month: number, day: number) {
+    return Number.isInteger(day) && day >= 1 && day <= daysInMonth(year, month);
 }
 
 

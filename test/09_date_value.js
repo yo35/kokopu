@@ -46,53 +46,122 @@ function validateDateValue(dv, expectedType, expectedYear, expectedMonth, expect
 
 describe('Date value attributes', () => {
 
-    function itDateValue(label, expectedType, expectedYear, expectedMonth, expectedDay, expectedDate, expectedString, expectedPGNString,
-        expectedReadableStringEN, expectedReadableStringFR, builder) {
+    function itDateValue(label, builder, expected) {
 
         it(label + ' - Base attributes', () => {
             const dv = builder();
-            validateDateValue(dv, expectedType, expectedYear, expectedMonth, expectedDay);
+            validateDateValue(dv, expected.type, expected.year, expected.month, expected.day);
         });
 
         it(label + ' - Conversion to date', () => {
             const dv = builder();
-            assert.deepEqual(dv.toDate(), expectedDate);
+            assert.deepEqual(dv.toDate(), expected.date);
         });
 
         it(label + ' - Conversion to string', () => {
             const dv = builder();
-            assert.deepEqual(dv.toString(), expectedString);
+            assert.deepEqual(dv.toString(), expected.string);
         });
 
         it(label + ' - Conversion to PGN string', () => {
             const dv = builder();
-            assert.deepEqual(dv.toPGNString(), expectedPGNString);
+            assert.deepEqual(dv.toPGNString(), expected.pgnString);
         });
 
         it(label + ' - Conversion from string', () => {
-            const dv = DateValue.fromString(expectedString);
-            validateDateValue(dv, expectedType, expectedYear, expectedMonth, expectedDay);
+            const dv = DateValue.fromString(expected.string);
+            validateDateValue(dv, expected.type, expected.year, expected.month, expected.day);
         });
 
         it(label + ' - Conversion from PGN string', () => {
-            const dv = DateValue.fromPGNString(expectedPGNString);
-            validateDateValue(dv, expectedType, expectedYear, expectedMonth, expectedDay);
+            const dv = DateValue.fromPGNString(expected.pgnString);
+            validateDateValue(dv, expected.type, expected.year, expected.month, expected.day);
         });
 
         it(label + ' - Conversion to human readable string', () => {
             const dv = builder();
-            assert.deepEqual(dv.toHumanReadableString('en-us'), expectedReadableStringEN);
-            assert.deepEqual(dv.toHumanReadableString('fr'), expectedReadableStringFR);
+            assert.deepEqual(dv.toHumanReadableString('en-us'), expected.readableStringEN);
+            assert.deepEqual(dv.toHumanReadableString('fr'), expected.readableStringFR);
         });
     }
 
-    itDateValue('Full date 1', 'ymd', 1999, 11, 22, new Date(1999, 10, 22), '1999-11-22', '1999.11.22', 'November 22, 1999', '22 novembre 1999', () => new DateValue(1999, 11, 22));
-    itDateValue('Full date 2', 'ymd', 1800, 1, 5, new Date(1800, 0, 5), '1800-01-05', '1800.01.05', 'January 5, 1800', '5 janvier 1800', () => new DateValue(1800, 1, 5));
-    itDateValue('Full date 3', 'ymd', 2004, 2, 29, new Date(2004, 1, 29), '2004-02-29', '2004.02.29', 'February 29, 2004', '29 février 2004', () => new DateValue(2004, 2, 29));
-    itDateValue('Full date 4', 'ymd', 2000, 2, 29, new Date(2000, 1, 29), '2000-02-29', '2000.02.29', 'February 29, 2000', '29 février 2000', () => new DateValue(2000, 2, 29));
-    itDateValue('No day of month', 'ym', 2022, 8, null, new Date(2022, 7, 1), '2022-08-**', '2022.08.??', 'August 2022', 'août 2022', () => new DateValue(2022, 8));
-    itDateValue('Year only', 'y', 2041, null, null, new Date(2041, 0, 1), '2041-**-**', '2041.??.??', '2041', '2041', () => new DateValue(2041));
-    itDateValue('From date', 'ymd', 1995, 3, 18, new Date(1995, 2, 18), '1995-03-18', '1995.03.18', 'March 18, 1995', '18 mars 1995', () => new DateValue(new Date(1995, 2, 18)));
+    itDateValue('Full date 1', () => new DateValue(1999, 11, 22), {
+        type: 'ymd',
+        year: 1999,
+        month: 11,
+        day: 22,
+        date: new Date(1999, 10, 22),
+        string: '1999-11-22',
+        pgnString: '1999.11.22',
+        readableStringEN: 'November 22, 1999',
+        readableStringFR: '22 novembre 1999',
+    });
+    itDateValue('Full date 2', () => new DateValue(1800, 1, 5), {
+        type: 'ymd',
+        year: 1800,
+        month: 1,
+        day: 5,
+        date: new Date(1800, 0, 5),
+        string: '1800-01-05',
+        pgnString: '1800.01.05',
+        readableStringEN: 'January 5, 1800',
+        readableStringFR: '5 janvier 1800',
+    });
+    itDateValue('Full date 3', () => new DateValue(2004, 2, 29), {
+        type: 'ymd',
+        year: 2004,
+        month: 2,
+        day: 29,
+        date: new Date(2004, 1, 29),
+        string: '2004-02-29',
+        pgnString: '2004.02.29',
+        readableStringEN: 'February 29, 2004',
+        readableStringFR: '29 février 2004',
+    });
+    itDateValue('Full date 4', () => new DateValue(2000, 2, 29), {
+        type: 'ymd',
+        year: 2000,
+        month: 2,
+        day: 29,
+        date: new Date(2000, 1, 29),
+        string: '2000-02-29',
+        pgnString: '2000.02.29',
+        readableStringEN: 'February 29, 2000',
+        readableStringFR: '29 février 2000',
+    });
+    itDateValue('No day of month', () => new DateValue(2022, 8), {
+        type: 'ym',
+        year: 2022,
+        month: 8,
+        day: null,
+        date: new Date(2022, 7, 1),
+        string: '2022-08-**',
+        pgnString: '2022.08.??',
+        readableStringEN: 'August 2022',
+        readableStringFR: 'août 2022',
+    });
+    itDateValue('Year only', () => new DateValue(2041), {
+        type: 'y',
+        year: 2041,
+        month: null,
+        day: null,
+        date: new Date(2041, 0, 1),
+        string: '2041-**-**',
+        pgnString: '2041.??.??',
+        readableStringEN: '2041',
+        readableStringFR: '2041',
+    });
+    itDateValue('From date', () => new DateValue(new Date(1995, 2, 18)), {
+        type: 'ymd',
+        year: 1995,
+        month: 3,
+        day: 18,
+        date: new Date(1995, 2, 18),
+        string: '1995-03-18',
+        pgnString: '1995.03.18',
+        readableStringEN: 'March 18, 1995',
+        readableStringFR: '18 mars 1995',
+    });
 });
 
 

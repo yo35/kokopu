@@ -217,7 +217,8 @@ function isDeadWithUSCFRules(position: PositionImpl) {
             bishopSquareColor[color] = currentSquareColor;
         }
 
-        // Increase score by 1 for a knight, and by 2 for a bishop. A score of 3 (or more) for any player means that the position is not dead.
+        // Increase score by 1 for a knight, and by 2 for a bishop.
+        // A score of 3 (or more) for any player means that the position is not dead.
         if (piece === PieceImpl.BISHOP || piece === PieceImpl.KNIGHT) {
             materialScore[color] += piece === PieceImpl.BISHOP ? 2 : 1;
             if (materialScore[color] >= 3) {
@@ -290,7 +291,13 @@ function generateMoves(position: PositionImpl, moveDescriptorConsumer: (moveDesc
                 const rookTo = rankOffset + (rookFrom < position.king[position.turn] ? 3 : 5);
                 const to = rankOffset + (rookFrom < position.king[position.turn] ? 2 : 6);
                 if (isCastlingLegal(position, position.king[position.turn], to, rookFrom, rookTo)) {
-                    moveDescriptorConsumer(MoveDescriptorImpl.makeCastling(position.king[position.turn], to, rookFrom, rookTo, position.turn));
+                    moveDescriptorConsumer(MoveDescriptorImpl.makeCastling(
+                        position.king[position.turn],
+                        to,
+                        rookFrom,
+                        rookTo,
+                        position.turn,
+                    ));
                 }
             }
         }
@@ -302,10 +309,12 @@ function generateMoves(position: PositionImpl, moveDescriptorConsumer: (moveDesc
         const square3 = (5 - position.turn * 3) * 16 + position.effectiveEnPassant!;
         const square4 = (4 - position.turn) * 16 + position.effectiveEnPassant!;
         const capturingPawn = PieceImpl.PAWN * 2 + position.turn;
-        if (((square4 - 1) & 0x88) === 0 && position.board[square4 - 1] === capturingPawn && isKingSafeAfterMove(position, square4 - 1, square3, square4)) {
+        if (((square4 - 1) & 0x88) === 0 && position.board[square4 - 1] === capturingPawn &&
+            isKingSafeAfterMove(position, square4 - 1, square3, square4)) {
             moveDescriptorConsumer(MoveDescriptorImpl.makeEnPassant(square4 - 1, square3, square4, position.turn));
         }
-        if (((square4 + 1) & 0x88) === 0 && position.board[square4 + 1] === capturingPawn && isKingSafeAfterMove(position, square4 + 1, square3, square4)) {
+        if (((square4 + 1) & 0x88) === 0 && position.board[square4 + 1] === capturingPawn &&
+            isKingSafeAfterMove(position, square4 + 1, square3, square4)) {
             moveDescriptorConsumer(MoveDescriptorImpl.makeEnPassant(square4 + 1, square3, square4, position.turn));
         }
     }
@@ -326,7 +335,8 @@ function generateMoves(position: PositionImpl, moveDescriptorConsumer: (moveDesc
             // Regular capturing moves (en-passant not handled here)
             for (const attackDirection of ATTACK_DIRECTIONS[fromContent]) {
                 const to = from + attackDirection;
-                if ((to & 0x88) === 0 && position.board[to] !== SpI.EMPTY && position.board[to] % 2 !== position.turn && isKingSafeAfterMove(position, from, to)) {
+                if ((to & 0x88) === 0 && position.board[to] !== SpI.EMPTY && position.board[to] % 2 !== position.turn &&
+                    isKingSafeAfterMove(position, from, to)) {
                     generateRegularPawnMoveOrPromotion(position, from, to, moveDescriptorConsumer);
                 }
             }
@@ -341,7 +351,8 @@ function generateMoves(position: PositionImpl, moveDescriptorConsumer: (moveDesc
                     }
 
                     // 2-square pawn move
-                    const firstSquareOfArea = position.turn * 96; // a1 for white, a7 for black (2-square pawn move is allowed from 1st row at horde chess)
+                    const firstSquareOfArea = position.turn * 96; // a1 for white, a7 for black
+                    // Remark: 2-square pawn move is allowed from 1st row at horde chess!
                     if (from >= firstSquareOfArea && from < firstSquareOfArea + 24) {
                         to += moveDirection;
                         if (position.board[to] === SpI.EMPTY && isKingSafeAfterMove(position, from, to)) {
@@ -358,7 +369,8 @@ function generateMoves(position: PositionImpl, moveDescriptorConsumer: (moveDesc
                 const to = from + attackDirection;
                 if ((to & 0x88) === 0) {
                     const toContent = position.board[to];
-                    if ((toContent === SpI.EMPTY ? nonCaptureIsAllowed : toContent % 2 !== position.turn) && isKingSafeAfterMove(position, from, to)) {
+                    if ((toContent === SpI.EMPTY ? nonCaptureIsAllowed : toContent % 2 !== position.turn) &&
+                        isKingSafeAfterMove(position, from, to)) {
                         moveDescriptorConsumer(MoveDescriptorImpl.make(from, to, fromContent, toContent));
                     }
                 }
@@ -370,7 +382,8 @@ function generateMoves(position: PositionImpl, moveDescriptorConsumer: (moveDesc
             for (const attackDirection of ATTACK_DIRECTIONS[fromContent]) {
                 for (let to = from + attackDirection; (to & 0x88) === 0; to += attackDirection) {
                     const toContent = position.board[to];
-                    if ((toContent === SpI.EMPTY ? nonCaptureIsAllowed : toContent % 2 !== position.turn) && isKingSafeAfterMove(position, from, to)) {
+                    if ((toContent === SpI.EMPTY ? nonCaptureIsAllowed : toContent % 2 !== position.turn) &&
+                        isKingSafeAfterMove(position, from, to)) {
                         moveDescriptorConsumer(MoveDescriptorImpl.make(from, to, fromContent, toContent));
                     }
                     if (toContent !== SpI.EMPTY) {
@@ -384,9 +397,15 @@ function generateMoves(position: PositionImpl, moveDescriptorConsumer: (moveDesc
 
 
 /**
- * Generate the move descriptors corresponding to a pawn move from `from` to `to`, excluding 2-square pawn moves and en-passant captures.
+ * Generate the move descriptors corresponding to a pawn move from `from` to `to`,
+ * excluding 2-square pawn moves and en-passant captures.
  */
-function generateRegularPawnMoveOrPromotion(position: PositionImpl, from: number, to: number, moveDescriptorConsumer: (moveDescriptor: MoveDescriptorImpl) => void) {
+function generateRegularPawnMoveOrPromotion(
+    position: PositionImpl,
+    from: number,
+    to: number,
+    moveDescriptorConsumer: (moveDescriptor: MoveDescriptorImpl) => void,
+) {
     const toContent = position.board[to];
     if (to < 8 || to >= 112) {
         moveDescriptorConsumer(MoveDescriptorImpl.makePromotion(from, to, position.turn, toContent, PieceImpl.QUEEN));
@@ -394,7 +413,13 @@ function generateRegularPawnMoveOrPromotion(position: PositionImpl, from: number
         moveDescriptorConsumer(MoveDescriptorImpl.makePromotion(from, to, position.turn, toContent, PieceImpl.BISHOP));
         moveDescriptorConsumer(MoveDescriptorImpl.makePromotion(from, to, position.turn, toContent, PieceImpl.KNIGHT));
         if (position.variant === GameVariantImpl.ANTICHESS) {
-            moveDescriptorConsumer(MoveDescriptorImpl.makePromotion(from, to, position.turn, toContent, PieceImpl.KING));
+            moveDescriptorConsumer(MoveDescriptorImpl.makePromotion(
+                from,
+                to,
+                position.turn,
+                toContent,
+                PieceImpl.KING,
+            ));
         }
     }
     else {
@@ -432,7 +457,8 @@ export function isCaptureMandatory(position: PositionImpl) {
 
 
 /**
- * Delegated method for checking whether a castling move is legal or not. WARNING: in case of Chess960, `to` represents the origin square of the rook (KxR).
+ * Delegated method for checking whether a castling move is legal or not.
+ * WARNING: in case of Chess960, `to` represents the origin square of the rook (KxR).
  *
  * Precondition: {@link refreshEffectiveCastling} must have been invoked beforehand.
  */
@@ -445,7 +471,8 @@ export function isCastlingMoveLegal(position: PositionImpl, from: number, to: nu
     if (position.variant === GameVariantImpl.CHESS960) {
         const castleFile = to % 16;
         const castleRank = Math.trunc(to / 16);
-        if (castleRank !== position.turn * 7 || (position.effectiveCastling![position.turn] & (1 << castleFile)) === 0) {
+        if (castleRank !== position.turn * 7 ||
+            (position.effectiveCastling![position.turn] & (1 << castleFile)) === 0) {
             return false;
         }
         rookFrom = to;
@@ -471,7 +498,9 @@ export function isCastlingMoveLegal(position: PositionImpl, from: number, to: nu
     }
 
     // Generate the descriptor if the castling is actually legal.
-    return isCastlingLegal(position, from, to, rookFrom, rookTo) ? MoveDescriptorImpl.makeCastling(from, to, rookFrom, rookTo, position.turn) : false;
+    return isCastlingLegal(position, from, to, rookFrom, rookTo) ?
+        MoveDescriptorImpl.makeCastling(from, to, rookFrom, rookTo, position.turn) :
+        false;
 }
 
 
@@ -527,7 +556,11 @@ function isCastlingLegal(position: PositionImpl, from: number, to: number, rookF
  *  8. Look for king attacks.
  *  9. Reverse the displacement.
  */
-export function isMoveLegal(position: PositionImpl, from: number, to: number): RegularMoveDescriptor | PromotionMoveDescriptor | false {
+export function isMoveLegal(
+    position: PositionImpl,
+    from: number,
+    to: number,
+): RegularMoveDescriptor | PromotionMoveDescriptor | false {
 
     // Step (1)
     if (!isLegal(position)) {
@@ -566,7 +599,8 @@ export function isMoveLegal(position: PositionImpl, from: number, to: number): R
     // Step (4)
     if ((DISPLACEMENT_LOOKUP[displacement] & 1 << fromContent) === 0) {
         if (movingPiece === PieceImpl.PAWN && displacement === 151 - position.turn * 64) {
-            const firstSquareOfArea = position.turn * 96; // a1 for white, a7 for black (2-square pawn move is allowed from 1st row at horde chess)
+            const firstSquareOfArea = position.turn * 96; // a1 for white, a7 for black
+            // Remark: 2-square pawn move is allowed from 1st row at horde chess!
             if (from < firstSquareOfArea || from >= firstSquareOfArea + 24) {
                 return false;
             }
@@ -648,7 +682,13 @@ interface PromotionMoveDescriptor {
     moveDescriptorFactory: (promotion: number) => MoveDescriptorImpl | false,
 }
 
-function buildPromotionMoveDescriptor(from: number, to: number, variant: number, color: number, capturedColoredPiece: number): (promotion: number) => MoveDescriptorImpl | false {
+function buildPromotionMoveDescriptor(
+    from: number,
+    to: number,
+    variant: number,
+    color: number,
+    capturedColoredPiece: number,
+): (promotion: number) => MoveDescriptorImpl | false {
     return promotion => {
         if (promotion === PieceImpl.PAWN || (promotion === PieceImpl.KING && variant !== GameVariantImpl.ANTICHESS)) {
             return false;
@@ -665,7 +705,7 @@ export function play(position: PositionImpl, descriptor: MoveDescriptorImpl) {
     refreshEffectiveCastling(position);
 
     // Update the board.
-    position.board[descriptor._from] = SpI.EMPTY; // WARNING: update `from` before `to` in case both squares are actually the same!
+    position.board[descriptor._from] = SpI.EMPTY; // Update `from` before `to` in case both squares are the same.
     if (descriptor.isEnPassant()) {
         position.board[descriptor._optionalSquare1] = SpI.EMPTY;
     }

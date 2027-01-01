@@ -24,8 +24,13 @@
 
 import { Color, Piece, ColoredPiece, File, Rank, Square, GameResult, GameVariant } from '../base_types';
 
-/* eslint-disable @stylistic/computed-property-spacing, @stylistic/no-multi-spaces, @stylistic/no-whitespace-before-property, @stylistic/semi-spacing,
-@stylistic/space-before-function-paren, @stylistic/space-in-parens, @stylistic/type-annotation-spacing */
+/* eslint-disable
+@stylistic/computed-property-spacing,
+@stylistic/no-multi-spaces,
+@stylistic/no-whitespace-before-property,
+@stylistic/semi-spacing,
+@stylistic/space-before-function-paren,
+@stylistic/type-annotation-spacing */
 
 
 export const enum ColorImpl {
@@ -99,7 +104,15 @@ const PIECE_SYMBOL    = [ ...'kqrbnp' ];
 const FILE_SYMBOL     = [ ...'abcdefgh' ];
 const RANK_SYMBOL     = [ ...'12345678' ];
 const RESULT_SYMBOL   = [ '1-0', '0-1', '1/2-1/2', '*' ];
-const VARIANT_SYMBOL  = [ 'regular', 'chess960', 'no-king', 'white-king-only', 'black-king-only', 'antichess', 'horde' ];
+const VARIANT_SYMBOL  = [
+    'regular',
+    'chess960',
+    'no-king',
+    'white-king-only',
+    'black-king-only',
+    'antichess',
+    'horde',
+];
 const FIGURINE_SYMBOL = [ ...'\u2654\u265a\u2655\u265b\u2656\u265c\u2657\u265d\u2658\u265e\u2659\u265f' ];
 
 
@@ -111,12 +124,12 @@ export function resultToString (result  : number) { return RESULT_SYMBOL [result
 export function variantToString(variant : number) { return VARIANT_SYMBOL[variant] as GameVariant; }
 
 
-export function colorFromString  (color   : unknown) { return typeof color   === 'string' ? COLOR_SYMBOL  .indexOf(color  ) : -1; }
-export function pieceFromString  (piece   : unknown) { return typeof piece   === 'string' ? PIECE_SYMBOL  .indexOf(piece  ) : -1; }
-export function fileFromString   (file    : unknown) { return typeof file    === 'string' ? FILE_SYMBOL   .indexOf(file   ) : -1; }
-export function rankFromString   (rank    : unknown) { return typeof rank    === 'string' ? RANK_SYMBOL   .indexOf(rank   ) : -1; }
-export function resultFromString (result  : unknown) { return typeof result  === 'string' ? RESULT_SYMBOL .indexOf(result ) : -1; }
-export function variantFromString(variant : unknown) { return typeof variant === 'string' ? VARIANT_SYMBOL.indexOf(variant) : -1; }
+export function colorFromString  (s : unknown) { return typeof s === 'string' ? COLOR_SYMBOL  .indexOf(s) : -1; }
+export function pieceFromString  (s : unknown) { return typeof s === 'string' ? PIECE_SYMBOL  .indexOf(s) : -1; }
+export function fileFromString   (s : unknown) { return typeof s === 'string' ? FILE_SYMBOL   .indexOf(s) : -1; }
+export function rankFromString   (s : unknown) { return typeof s === 'string' ? RANK_SYMBOL   .indexOf(s) : -1; }
+export function resultFromString (s : unknown) { return typeof s === 'string' ? RESULT_SYMBOL .indexOf(s) : -1; }
+export function variantFromString(s : unknown) { return typeof s === 'string' ? VARIANT_SYMBOL.indexOf(s) : -1; }
 
 
 export function squareToString(square: number) {

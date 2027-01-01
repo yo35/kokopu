@@ -22,8 +22,27 @@
  * -------------------------------------------------------------------------- */
 
 
-const { exception, isColor, isPiece, isColoredPiece, isFile, isRank, isSquare, isSquareCouple, isCastle, isCastle960, isGameResult, isGameVariant, squareColor,
-    squareToCoordinates, coordinatesToSquare, oppositeColor, variantWithCanonicalStartPosition, nagSymbol, isValidECO } = require('../dist/lib/index');
+const {
+    exception,
+    isColor,
+    isPiece,
+    isColoredPiece,
+    isFile,
+    isRank,
+    isSquare,
+    isSquareCouple,
+    isCastle,
+    isCastle960,
+    isGameResult,
+    isGameVariant,
+    squareColor,
+    squareToCoordinates,
+    coordinatesToSquare,
+    oppositeColor,
+    variantWithCanonicalStartPosition,
+    nagSymbol,
+    isValidECO,
+} = require('../dist/lib/index');
 const readText = require('./common/readtext');
 const assert = require('node:assert/strict');
 
@@ -33,8 +52,10 @@ function itIsType(func, validCases, invalidCases) {
         it(validCase, () => { assert.deepEqual(func(validCase), true); });
     }
     for (const invalidCase of invalidCases) {
-        const label = `Not ${invalidCase === '' ? '<empty string>' : typeof invalidCase === 'number' ? '<number>' : String(invalidCase)}`;
-        it(label, () => { assert.deepEqual(func(invalidCase), false); });
+        const label = invalidCase === '' ?
+            '<empty string>' :
+            typeof invalidCase === 'number' ? '<number>' : String(invalidCase);
+        it(`Not ${label}`, () => { assert.deepEqual(func(invalidCase), false); });
     }
 }
 
@@ -159,12 +180,17 @@ describe('Variant with canonical start position', () => {
     it('chess960', () => { assert.deepEqual(variantWithCanonicalStartPosition('chess960'), false); });
     it('antichess', () => { assert.deepEqual(variantWithCanonicalStartPosition('antichess'), true); });
 
-    it('Error with invalid variant', () => { assert.throws(() => variantWithCanonicalStartPosition('whatever'), exception.IllegalArgument); });
+    it('Error with invalid variant', () => {
+        assert.throws(() => variantWithCanonicalStartPosition('whatever'), exception.IllegalArgument);
+    });
 });
 
 
 describe('NAG symbols', () => {
-    const nags = [ 3, 1, 5, 6, 2, 4, 20, 18, 16, 14, 10, 11, 13, 15, 17, 19, 21, 7, 8, 9, 22, 32, 36, 40, 44, 132, 138, 140, 141, 142, 143, 145, 146 ];
+    const nags = [
+        3, 1, 5, 6, 2, 4, 20, 18, 16, 14, 10, 11, 13, 15, 17, 19, 21, 7, 8, 9, 22, 32, 36, 40, 44,
+        132, 138, 140, 141, 142, 143, 145, 146,
+    ];
     const expectedSymbols = readText('nags.txt').trim().split(/\s+/);
 
     function itNagWithSymbol(i) {

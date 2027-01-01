@@ -52,19 +52,19 @@ export const ATTACK_DIRECTIONS = [
 /**
  * Check if any piece of the given color attacks a given square.
  */
-export function isAttacked(position: PositionImpl, square: number, attackerColor: number) {
-    return isAttackedByNonSliding(position, square, PieceImpl.KING * 2 + attackerColor) ||
-        isAttackedByNonSliding(position, square, PieceImpl.KNIGHT * 2 + attackerColor) ||
-        isAttackedByNonSliding(position, square, PieceImpl.PAWN * 2 + attackerColor) ||
-        isAttackedBySliding(position, square, PieceImpl.ROOK * 2 + attackerColor, PieceImpl.QUEEN * 2 + attackerColor) ||
-        isAttackedBySliding(position, square, PieceImpl.BISHOP * 2 + attackerColor, PieceImpl.QUEEN * 2 + attackerColor);
+export function isAttacked(pos: PositionImpl, square: number, attackerColor: number) {
+    return isAttackedByNonSliding(pos, square, PieceImpl.KING * 2 + attackerColor) ||
+        isAttackedByNonSliding(pos, square, PieceImpl.KNIGHT * 2 + attackerColor) ||
+        isAttackedByNonSliding(pos, square, PieceImpl.PAWN * 2 + attackerColor) ||
+        isAttackedBySliding(pos, square, PieceImpl.ROOK * 2 + attackerColor, PieceImpl.QUEEN * 2 + attackerColor) ||
+        isAttackedBySliding(pos, square, PieceImpl.BISHOP * 2 + attackerColor, PieceImpl.QUEEN * 2 + attackerColor);
 }
 
 
-function isAttackedByNonSliding(position: PositionImpl, square: number, nonSlidingAttacker: number) {
+function isAttackedByNonSliding(pos: PositionImpl, square: number, nonSlidingAttacker: number) {
     for (const attackDirection of ATTACK_DIRECTIONS[nonSlidingAttacker]) {
         const sq = square - attackDirection;
-        if ((sq & 0x88) === 0 && position.board[sq] === nonSlidingAttacker) {
+        if ((sq & 0x88) === 0 && pos.board[sq] === nonSlidingAttacker) {
             return true;
         }
     }
@@ -72,13 +72,13 @@ function isAttackedByNonSliding(position: PositionImpl, square: number, nonSlidi
 }
 
 
-function isAttackedBySliding(position: PositionImpl, square: number, slidingAttacker: number, queenAttacker: number) {
+function isAttackedBySliding(pos: PositionImpl, square: number, slidingAttacker: number, queenAttacker: number) {
     for (const attackDirection of ATTACK_DIRECTIONS[slidingAttacker]) {
         let sq = square;
         while (true) {
             sq -= attackDirection;
             if ((sq & 0x88) === 0) {
-                const cp = position.board[sq];
+                const cp = pos.board[sq];
                 if (cp === SpI.EMPTY) {
                     continue;
                 }
@@ -100,34 +100,40 @@ function isAttackedBySliding(position: PositionImpl, square: number, slidingAtta
 /**
  * Return the squares from which a piece of the given color attacks a given square.
  */
-export function getAttacks(position: PositionImpl, square: number, attackerColor: number) {
+export function getAttacks(pos: PositionImpl, square: number, attackerColor: number) {
     const result: number[] = [];
-    findNonSlidingAttacks(position, square, result, PieceImpl.KING * 2 + attackerColor);
-    findNonSlidingAttacks(position, square, result, PieceImpl.KNIGHT * 2 + attackerColor);
-    findNonSlidingAttacks(position, square, result, PieceImpl.PAWN * 2 + attackerColor);
-    findSlidingAttacks(position, square, result, PieceImpl.ROOK * 2 + attackerColor, PieceImpl.QUEEN * 2 + attackerColor);
-    findSlidingAttacks(position, square, result, PieceImpl.BISHOP * 2 + attackerColor, PieceImpl.QUEEN * 2 + attackerColor);
+    findNonSlidingAttacks(pos, square, result, PieceImpl.KING * 2 + attackerColor);
+    findNonSlidingAttacks(pos, square, result, PieceImpl.KNIGHT * 2 + attackerColor);
+    findNonSlidingAttacks(pos, square, result, PieceImpl.PAWN * 2 + attackerColor);
+    findSlidingAttacks(pos, square, result, PieceImpl.ROOK * 2 + attackerColor, PieceImpl.QUEEN * 2 + attackerColor);
+    findSlidingAttacks(pos, square, result, PieceImpl.BISHOP * 2 + attackerColor, PieceImpl.QUEEN * 2 + attackerColor);
     return result;
 }
 
 
-function findNonSlidingAttacks(position: PositionImpl, square: number, result: number[], nonSlidingAttacker: number) {
+function findNonSlidingAttacks(pos: PositionImpl, square: number, result: number[], nonSlidingAttacker: number) {
     for (const attackDirection of ATTACK_DIRECTIONS[nonSlidingAttacker]) {
         const sq = square - attackDirection;
-        if ((sq & 0x88) === 0 && position.board[sq] === nonSlidingAttacker) {
+        if ((sq & 0x88) === 0 && pos.board[sq] === nonSlidingAttacker) {
             result.push(sq);
         }
     }
 }
 
 
-function findSlidingAttacks(position: PositionImpl, square: number, result: number[], slidingAttacker: number, queenAttacker: number) {
+function findSlidingAttacks(
+    pos: PositionImpl,
+    square: number,
+    result: number[],
+    slidingAttacker: number,
+    queenAttacker: number,
+) {
     for (const attackDirection of ATTACK_DIRECTIONS[slidingAttacker]) {
         let sq = square;
         while (true) {
             sq -= attackDirection;
             if ((sq & 0x88) === 0) {
-                const cp = position.board[sq];
+                const cp = pos.board[sq];
                 if (cp === SpI.EMPTY) {
                     continue;
                 }

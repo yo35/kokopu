@@ -22,7 +22,17 @@
  * -------------------------------------------------------------------------- */
 
 
-import { ColorImpl, PieceImpl, SpI, GameVariantImpl, colorFromString, colorToString, fileFromString, fileToString, variantToString } from './base_types_impl';
+import {
+    ColorImpl,
+    PieceImpl,
+    SpI,
+    GameVariantImpl,
+    colorFromString,
+    colorToString,
+    fileFromString,
+    fileToString,
+    variantToString,
+} from './base_types_impl';
 import { PositionImpl, makeEmpty } from './impl';
 import { refreshEffectiveCastling, refreshEffectiveEnPassant } from './legality';
 
@@ -59,7 +69,10 @@ export interface PositionAsciiOptions {
  * Return a human-readable string representing the position. This string is multi-line,
  * and is intended to be displayed in a fixed-width font (similarly to an ASCII-art picture).
  */
-export function ascii(position: PositionImpl, { flipped = false, prefix = '', coordinateVisible = false }: PositionAsciiOptions) {
+export function ascii(
+    position: PositionImpl,
+    { flipped = false, prefix = '', coordinateVisible = false }: PositionAsciiOptions,
+) {
 
     // Board scanning
     const lineSeparator = prefix + (coordinateVisible ? '  ' : '') + '+---+---+---+---+---+---+---+---+\n';
@@ -83,7 +96,8 @@ export function ascii(position: PositionImpl, { flipped = false, prefix = '', co
     }
 
     // Flags
-    result += prefix + colorToString(position.turn) + ' ' + castlingToString(position) + ' ' + enPassantToString(position);
+    result += prefix + colorToString(position.turn) + ' ' + castlingToString(position) + ' ' +
+        enPassantToString(position);
     if (position.variant !== GameVariantImpl.REGULAR_CHESS) {
         result += ' (' + variantToString(position.variant) + ')';
     }
@@ -120,8 +134,8 @@ export function getFEN(position: PositionImpl, fiftyMoveClock = 0, fullMoveNumbe
     }
 
     // Flags + additional move counters
-    result += ' ' + colorToString(position.turn) + ' ' + castlingToString(position, regularFENIfPossible) + ' ' + enPassantToString(position);
-    result += ' ' + fiftyMoveClock + ' ' + fullMoveNumber;
+    result += ' ' + colorToString(position.turn) + ' ' + castlingToString(position, regularFENIfPossible) + ' ' +
+        enPassantToString(position) + ' ' + fiftyMoveClock + ' ' + fullMoveNumber;
 
     return result;
 }
@@ -139,7 +153,9 @@ function castlingToString(position: PositionImpl, regularFENIfPossible = false) 
             const whiteRegularFlags = regularFENCaslingFlagIfPossible(position, ColorImpl.WHITE);
             const blackRegularFlags = regularFENCaslingFlagIfPossible(position, ColorImpl.BLACK);
             if (whiteRegularFlags !== false && blackRegularFlags !== false) {
-                return whiteRegularFlags === '' && blackRegularFlags === '' ? '-' : whiteRegularFlags.toUpperCase() + blackRegularFlags;
+                return whiteRegularFlags === '' && blackRegularFlags === '' ?
+                    '-' :
+                    whiteRegularFlags.toUpperCase() + blackRegularFlags;
             }
         }
         let whiteFlags = '';
@@ -217,11 +233,17 @@ function regularFENCaslingFlagIfPossible(position: PositionImpl, color: number):
 
 function enPassantToString(position: PositionImpl) {
     refreshEffectiveEnPassant(position);
-    return position.effectiveEnPassant! < 0 ? '-' : fileToString(position.effectiveEnPassant!) + EN_PASSANT_RANK[position.turn];
+    return position.effectiveEnPassant! < 0 ?
+        '-' :
+        fileToString(position.effectiveEnPassant!) + EN_PASSANT_RANK[position.turn];
 }
 
 
-export function parseFEN(variant: number, fen: string, strict: boolean): { position: PositionImpl, fiftyMoveClock: number, fullMoveNumber: number } {
+export function parseFEN(
+    variant: number,
+    fen: string,
+    strict: boolean,
+): { position: PositionImpl, fiftyMoveClock: number, fullMoveNumber: number } {
 
     // Trim the input string and split it into 6 fields.
     const fields = strict ? fen.split(' ') : fen.replace(/^\s+|\s+$/g, '').split(/\s+/);
@@ -283,7 +305,9 @@ export function parseFEN(variant: number, fen: string, strict: boolean): { posit
     }
 
     // Castling rights parsing
-    const castling = variant === GameVariantImpl.CHESS960 ? castlingFromStringXFEN(fields[2], strict, position.board) : castlingFromStringFEN(fields[2], strict);
+    const castling = variant === GameVariantImpl.CHESS960 ?
+        castlingFromStringXFEN(fields[2], strict, position.board) :
+        castlingFromStringFEN(fields[2], strict);
     if (castling === null) {
         throw new InvalidFEN(fen, i18n.INVALID_CASTLING_FIELD);
     }

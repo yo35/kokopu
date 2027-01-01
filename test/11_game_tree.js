@@ -29,7 +29,8 @@ const dumpGame = require('./common/dumpgame');
 const assert = require('node:assert/strict');
 
 /**
- * WARNING: this factory must return a game with all the headers set to a non-default value. Do not forget to update when adding new headers.
+ * WARNING: this factory must return a game with all the headers set to a non-default value.
+ * Do not forget to update when adding new headers.
  */
 function allHeaderFactory() {
     const game = new Game();
@@ -152,7 +153,8 @@ const oneGamefactories = {
         const game = new Game();
         game.event('Custom initial position');
         game.initialPosition(new Position('8/2k5/p1P5/P1K5/8/8/8/8 w - - 0 60'), 60);
-        game.mainVariation().play('Kd5').play('Kc8').play('Kd4').play('Kd8').play('Kc4').play('Kc8').play('Kd5').play('Kc7').play('Kc5').play('Kc8').play('Kb6').addNag(18);
+        game.mainVariation().play('Kd5').play('Kc8').play('Kd4').play('Kd8').play('Kc4').play('Kc8').play('Kd5')
+            .play('Kc7').play('Kc5').play('Kc8').play('Kb6').addNag(18);
         game.result('1-0');
         return game;
     },
@@ -185,7 +187,8 @@ const oneGamefactories = {
         const game = new Game();
         game.event('Chess game variant - No king');
         game.initialPosition(new Position('no-king', 'r7/8/8/8/8/8/8/7R w - - 0 1'));
-        game.mainVariation().play('Rh8').play('Ra1').play('Ra8').play('Rh1').play('Ra1').play('Rh8').play('Rh1').play('Ra8');
+        game.mainVariation().play('Rh8').play('Ra1').play('Ra8').play('Rh1').play('Ra1').play('Rh8').play('Rh1')
+            .play('Ra8');
         return game;
     },
 
@@ -478,7 +481,9 @@ const fullPgnFactories = {
         game0.playerName('w', 'Bill Gates');
         game0.playerName('b', 'Magnus Carlsen');
         game0.result('0-1');
-        game0.mainVariation().play('e4').play('Nc6').play('Nf3').play('d5').play('Bd3').play('Nf6').play('exd5').play('Qxd5').play('Nc3').play('Qh5').play('O-O').play('Bg4').play('h3').play('Ne5').play('hxg4').play('Nfxg4').play('Nxe5').play('Qh2#');
+        game0.mainVariation().play('e4').play('Nc6').play('Nf3').play('d5').play('Bd3').play('Nf6').play('exd5')
+            .play('Qxd5').play('Nc3').play('Qh5').play('O-O').play('Bg4').play('h3').play('Ne5').play('hxg4')
+            .play('Nfxg4').play('Nxe5').play('Qh2#');
 
         const game1 = new Game();
         game1.event('Sample game');
@@ -641,11 +646,16 @@ describe('Backward iterators', () => {
 describe('Game nodes', () => {
 
     function itGameNodes(filename, withSubVariations, factory) {
-        it(`${filename} (${withSubVariations === 'default' ? 'default' : withSubVariations ? 'with sub-variations' : 'main variation only'})`, () => {
+        const labelSuffix = withSubVariations === 'default' ?
+            'default' :
+            withSubVariations ? 'with sub-variations' : 'main variation only';
+        it(`${filename} (${labelSuffix})`, () => {
             const resource = `games/${filename}/${withSubVariations === true ? 'nodes-all' : 'nodes-main'}.txt`;
             const expectedText = resourceExists(resource) ? readText(resource).trim() : '';
             const game = factory();
-            const text = (withSubVariations === 'default' ? game.nodes() : game.nodes(withSubVariations)).map(node => `[${node.id()}] ${node.notation()}`).join('\n');
+            const text = (withSubVariations === 'default' ? game.nodes() : game.nodes(withSubVariations))
+                .map(node => `[${node.id()}] ${node.notation()}`)
+                .join('\n');
             assert.deepEqual(text, expectedText);
         });
     }
@@ -680,7 +690,9 @@ describe('Final positions', () => {
             const expectedText = readText(`games/${filename}/end-of-variations.txt`).trim();
             const getter = withFinalPositionGetter ? finalPositionGetter : nodeIteration;
             const game = factory();
-            const lines = game.nodes(true).flatMap(node => node.variations()).map(variation => `[${variation.id()}] ${getter(variation)}`);
+            const lines = game.nodes(true)
+                .flatMap(node => node.variations())
+                .map(variation => `[${variation.id()}] ${getter(variation)}`);
             lines.unshift(`{initial} ${game.initialFEN()}`);
             lines.push(`[${game.mainVariation().id()}] ${game.finalFEN()}`);
             assert.deepEqual(lines.join('\n'), expectedText);

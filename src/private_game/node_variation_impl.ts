@@ -32,7 +32,13 @@ import { Node, Variation } from '../node_variation';
 import { Position } from '../position';
 
 import { isPositiveInteger } from './common';
-import { POJOExceptionBuilder, decodeStringField, decodeBooleanField, decodeArrayField, decodeObjectField } from './pojo_util';
+import {
+    POJOExceptionBuilder,
+    decodeStringField,
+    decodeBooleanField,
+    decodeArrayField,
+    decodeObjectField,
+} from './pojo_util';
 import { variantFromString } from '../private_position/base_types_impl';
 
 
@@ -116,7 +122,8 @@ export class MoveTreeRoot {
         if (variant !== 'regular') {
             pojo.variant = variant;
         }
-        const isCanonicalStartPosition = variantWithCanonicalStartPosition(variant) && Position.isEqual(this._position, new Position(variant)) && this._fullMoveNumber === 1;
+        const isCanonicalStartPosition = variantWithCanonicalStartPosition(variant) &&
+            Position.isEqual(this._position, new Position(variant)) && this._fullMoveNumber === 1;
         if (!isCanonicalStartPosition) {
             pojo.initialPosition = this._position.fen({ fullMoveNumber: this._fullMoveNumber });
         }
@@ -168,7 +175,15 @@ export class MoveTreeRoot {
         // Decode the moves.
         if ('mainVariation' in pojo && pojo.mainVariation !== undefined) {
             exceptionBuilder.push('mainVariation');
-            this._mainVariationData = setVariationPOJO(pojo.mainVariation, this, this._position, 0, this._fullMoveNumber, true, exceptionBuilder);
+            this._mainVariationData = setVariationPOJO(
+                pojo.mainVariation,
+                this,
+                this._position,
+                0,
+                this._fullMoveNumber,
+                true,
+                exceptionBuilder,
+            );
             exceptionBuilder.pop();
         }
         else {
@@ -192,7 +207,11 @@ function findNode(variationData: VariationData, nodeIdToken: string, position: P
 }
 
 
-function getVariationPOJO(position: Position, variationData: VariationData, isLongVariationByDefault: boolean): VariationPOJO {
+function getVariationPOJO(
+    position: Position,
+    variationData: VariationData,
+    isLongVariationByDefault: boolean,
+): VariationPOJO {
 
     const nodePOJOs: NodePOJO[] = [];
     let nodeData = variationData.child;
@@ -227,7 +246,9 @@ function getNodePOJO(position: Position, nodeData: NodeData): NodePOJO {
     let pojoIsTrivial = true;
 
     if (nodeData.variations.length > 0) {
-        pojo.variations = nodeData.variations.map(variation => getVariationPOJO(new Position(position), variation, false));
+        pojo.variations = nodeData.variations.map(
+            variation => getVariationPOJO(new Position(position), variation, false),
+        );
         pojoIsTrivial = false;
     }
 
@@ -259,8 +280,15 @@ function appendAnnotationFields(pojo: AbstractNodePOJO, data: AbstractNodeData) 
 }
 
 
-function setVariationPOJO(variationPOJO: unknown, parent: NodeData | MoveTreeRoot, position: Position, fiftyMoveClock: number, fullMoveNumber: number,
-    isLongVariationByDefault: boolean, exceptionBuilder: POJOExceptionBuilder): VariationData {
+function setVariationPOJO(
+    variationPOJO: unknown,
+    parent: NodeData | MoveTreeRoot,
+    position: Position,
+    fiftyMoveClock: number,
+    fullMoveNumber: number,
+    isLongVariationByDefault: boolean,
+    exceptionBuilder: POJOExceptionBuilder,
+): VariationData {
 
     let result: VariationData;
     let nodes: unknown[];
@@ -295,7 +323,14 @@ function setVariationPOJO(variationPOJO: unknown, parent: NodeData | MoveTreeRoo
     for (let i = 0; i < nodes.length; ++i) {
 
         exceptionBuilder.push(i);
-        insertionPoint.child = setNodePOJO(nodes[i], result, position, fiftyMoveClock, fullMoveNumber, exceptionBuilder);
+        insertionPoint.child = setNodePOJO(
+            nodes[i],
+            result,
+            position,
+            fiftyMoveClock,
+            fullMoveNumber,
+            exceptionBuilder,
+        );
         exceptionBuilder.pop();
 
         insertionPoint = insertionPoint.child;
@@ -314,8 +349,14 @@ function setVariationPOJO(variationPOJO: unknown, parent: NodeData | MoveTreeRoo
 }
 
 
-function setNodePOJO(nodePOJO: unknown, parentVariation: VariationData, position: Position, fiftyMoveClock: number, fullMoveNumber: number,
-    exceptionBuilder: POJOExceptionBuilder): NodeData {
+function setNodePOJO(
+    nodePOJO: unknown,
+    parentVariation: VariationData,
+    position: Position,
+    fiftyMoveClock: number,
+    fullMoveNumber: number,
+    exceptionBuilder: POJOExceptionBuilder,
+): NodeData {
 
     // Decode the notation.
     let moveDescriptor: MoveDescriptor | null;
@@ -344,7 +385,15 @@ function setNodePOJO(nodePOJO: unknown, parentVariation: VariationData, position
         decodeArrayField(nodePOJO, 'variations', exceptionBuilder, value => {
             for (let i = 0; i < value.length; ++i) {
                 exceptionBuilder.push(i);
-                result.variations.push(setVariationPOJO(value[i], result, position, fiftyMoveClock, fullMoveNumber, false, exceptionBuilder));
+                result.variations.push(setVariationPOJO(
+                    value[i],
+                    result,
+                    position,
+                    fiftyMoveClock,
+                    fullMoveNumber,
+                    false,
+                    exceptionBuilder,
+                ));
                 exceptionBuilder.pop();
             }
         });
@@ -353,7 +402,11 @@ function setNodePOJO(nodePOJO: unknown, parentVariation: VariationData, position
 }
 
 
-function decodeMoveDescriptorField(position: Position, move: string, exceptionBuilder: POJOExceptionBuilder): MoveDescriptor | null {
+function decodeMoveDescriptorField(
+    position: Position,
+    move: string,
+    exceptionBuilder: POJOExceptionBuilder,
+): MoveDescriptor | null {
     try {
         return computeMoveDescriptor(position, move);
     }
@@ -369,7 +422,11 @@ function decodeMoveDescriptorField(position: Position, move: string, exceptionBu
 }
 
 
-function decodeAnnotationFields(abstractNodePOJO: Partial<Record<string, unknown>>, data: AbstractNodeData, exceptionBuilder: POJOExceptionBuilder) {
+function decodeAnnotationFields(
+    abstractNodePOJO: Partial<Record<string, unknown>>,
+    data: AbstractNodeData,
+    exceptionBuilder: POJOExceptionBuilder,
+) {
 
     decodeStringField(abstractNodePOJO, 'comment', exceptionBuilder, value => { data.comment = value; });
     decodeBooleanField(abstractNodePOJO, 'isLongComment', exceptionBuilder, value => { data.isLongComment = value; });
@@ -442,8 +499,13 @@ interface NodeData extends AbstractNodeData {
 }
 
 
-function createNodeData(parentVariation: VariationData, moveColor: Color, fiftyMoveClock: number, fullMoveNumber: number,
-    moveDescriptor: MoveDescriptor | null): NodeData {
+function createNodeData(
+    parentVariation: VariationData,
+    moveColor: Color,
+    fiftyMoveClock: number,
+    fullMoveNumber: number,
+    moveDescriptor: MoveDescriptor | null,
+): NodeData {
     return {
         parentVariation: parentVariation,
         child: undefined,
@@ -513,7 +575,8 @@ function computeMoveDescriptor(position: Position, move: string): MoveDescriptor
 
 
 /**
- * Play the move descriptor encoded in the given node data structure, or play null-move if no move descriptor is defined.
+ * Play the move descriptor encoded in the given node data structure, or play null-move
+ * if no move descriptor is defined.
  */
 function applyMoveDescriptor(position: Position, nodeData: NodeData) {
     if (nodeData.moveDescriptor === null) {
@@ -726,7 +789,8 @@ class NodeImpl extends Node {
         if (!isPositiveInteger(distance)) {
             throw new IllegalArgument('Node.followingId()');
         }
-        return buildVariationIdPrefix(this._data.parentVariation) + buildFollowingNodeIdSuffix(this._data.fullMoveNumber, this._data.moveColor, distance);
+        return buildVariationIdPrefix(this._data.parentVariation) +
+            buildFollowingNodeIdSuffix(this._data.fullMoveNumber, this._data.moveColor, distance);
     }
 
     nags() {
@@ -841,7 +905,9 @@ class NodeImpl extends Node {
     }
 
     figurineNotation() {
-        return this._data.moveDescriptor === null ? '--' : this._positionBefore.figurineNotation(this._data.moveDescriptor);
+        return this._data.moveDescriptor === null ?
+            '--' :
+            this._positionBefore.figurineNotation(this._data.moveDescriptor);
     }
 
     positionBefore() {
@@ -883,15 +949,21 @@ class NodeImpl extends Node {
         const nextMoveColor = nextPositionBefore.turn();
         const nextFiftyMoveClock = computeNextFiftyMoveClock(this._data);
         const nextFullMoveNumber = computeNextFullMoveNumber(this._data);
-        this._data.child = createNodeData(this._data.parentVariation, nextMoveColor, nextFiftyMoveClock, nextFullMoveNumber,
-            computeMoveDescriptor(nextPositionBefore, move));
+        this._data.child = createNodeData(
+            this._data.parentVariation,
+            nextMoveColor,
+            nextFiftyMoveClock,
+            nextFullMoveNumber,
+            computeMoveDescriptor(nextPositionBefore, move),
+        );
         return new NodeImpl(this._data.child, nextPositionBefore);
     }
 
     removePrecedingMoves() {
         const moveTreeRoot = findRoot(this._data);
 
-        // Reset the initial position and full-move number, and rebuild a new main variation (so that the annotations get cleared).
+        // Reset the initial position and full-move number, and rebuild a new main variation
+        // (so that the annotations get cleared).
         moveTreeRoot._position = this._positionBefore;
         moveTreeRoot._fullMoveNumber = this._data.fullMoveNumber;
         moveTreeRoot._mainVariationData = createVariationData(moveTreeRoot, true);
@@ -916,11 +988,13 @@ class NodeImpl extends Node {
         if (!isValidVariationIndex(variationIndex, this._data)) {
             throw new IllegalArgument('Node.removeVariation()');
         }
-        this._data.variations = this._data.variations.slice(0, variationIndex).concat(this._data.variations.slice(variationIndex + 1));
+        const variations = this._data.variations;
+        this._data.variations = variations.slice(0, variationIndex).concat(variations.slice(variationIndex + 1));
     }
 
     swapVariations(variationIndex1: number, variationIndex2: number) {
-        if (!isValidVariationIndex(variationIndex1, this._data) || !isValidVariationIndex(variationIndex2, this._data)) {
+        if (!isValidVariationIndex(variationIndex1, this._data) ||
+            !isValidVariationIndex(variationIndex2, this._data)) {
             throw new IllegalArgument('Node.swapVariations()');
         }
         const variationTmp = this._data.variations[variationIndex1];
@@ -929,7 +1003,8 @@ class NodeImpl extends Node {
     }
 
     promoteVariation(variationIndex: number) {
-        if (!isValidVariationIndex(variationIndex, this._data) || this._data.variations[variationIndex].child === undefined) {
+        if (!isValidVariationIndex(variationIndex, this._data) ||
+            this._data.variations[variationIndex].child === undefined) {
             throw new IllegalArgument('Node.promoteVariation()');
         }
         const oldMainLine = this._data;
@@ -1025,7 +1100,9 @@ class VariationImpl extends Variation {
         if (!isPositiveInteger(distance)) {
             throw new IllegalArgument('Variation.followingId()');
         }
-        const suffix = distance === 0 ? 'start' : buildFollowingNodeIdSuffix(this.initialFullMoveNumber(), this._initialPosition.turn(), distance - 1);
+        const suffix = distance === 0 ?
+            'start' :
+            buildFollowingNodeIdSuffix(this.initialFullMoveNumber(), this._initialPosition.turn(), distance - 1);
         return buildVariationIdPrefix(this._data) + suffix;
     }
 
@@ -1110,7 +1187,9 @@ class VariationImpl extends Variation {
     }
 
     parentNode() {
-        return this._data.parent instanceof MoveTreeRoot ? undefined : new NodeImpl(this._data.parent, this._initialPosition);
+        return this._data.parent instanceof MoveTreeRoot ?
+            undefined :
+            new NodeImpl(this._data.parent, this._initialPosition);
     }
 
     first() {
@@ -1170,7 +1249,9 @@ class VariationImpl extends Variation {
     }
 
     initialFullMoveNumber() {
-        return this._data.parent instanceof MoveTreeRoot ? this._data.parent._fullMoveNumber : this._data.parent.fullMoveNumber;
+        return this._data.parent instanceof MoveTreeRoot ?
+            this._data.parent._fullMoveNumber :
+            this._data.parent.fullMoveNumber;
     }
 
     finalPosition() {
@@ -1204,7 +1285,13 @@ class VariationImpl extends Variation {
         const moveColor = this._initialPosition.turn();
         const fiftyMoveClock = this.initialFiftyMoveClock();
         const fullMoveNumber = this.initialFullMoveNumber();
-        this._data.child = createNodeData(this._data, moveColor, fiftyMoveClock, fullMoveNumber, computeMoveDescriptor(this._initialPosition, move));
+        this._data.child = createNodeData(
+            this._data,
+            moveColor,
+            fiftyMoveClock,
+            fullMoveNumber,
+            computeMoveDescriptor(this._initialPosition, move),
+        );
         return new NodeImpl(this._data.child, this._initialPosition);
     }
 

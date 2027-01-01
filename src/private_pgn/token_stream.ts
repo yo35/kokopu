@@ -192,7 +192,8 @@ export class TokenStream {
 
 
     /**
-     * Whether there is an empty line just before the current token. WARNING: valid only after a call to `consumeToken()`.
+     * Whether there is an empty line just before the current token.
+     * WARNING: valid only after a call to `consumeToken()`.
      */
     emptyLineBeforeToken() {
         return this._emptyLineBeforeToken;
@@ -200,7 +201,8 @@ export class TokenStream {
 
 
     /**
-     * Whether there is an empty line just after the current token. WARNING: valid only after a call to `consumeToken()`.
+     * Whether there is an empty line just after the current token.
+     * WARNING: valid only after a call to `consumeToken()`.
      */
     emptyLineAfterToken() {
         return this._emptyLineAfterToken;
@@ -240,7 +242,8 @@ export class TokenStream {
 
 
     /**
-     * Wether the current token is a token of the move-text section. WARNING: valid only after a call to `consumeToken()`.
+     * Wether the current token is a token of the move-text section.
+     * WARNING: valid only after a call to `consumeToken()`.
      */
     isMoveTextSection() {
         return this._token >= FIRST_MOVE_TEXT_TOKEN && this._token <= LAST_MOVE_TEXT_TOKEN;
@@ -256,7 +259,9 @@ export class TokenStream {
     consumeToken() {
 
         // Consume blank (i.e. meaning-less) characters
-        this._emptyLineBeforeToken = this._token === TokenType.INVALID || this._token === TokenType.END_OF_GAME ? this.skipBlanks() : this._emptyLineAfterToken;
+        this._emptyLineBeforeToken = this._token === TokenType.INVALID || this._token === TokenType.END_OF_GAME ?
+            this.skipBlanks() :
+            this._emptyLineAfterToken;
         if (this._pos >= this._text.length) {
             this._tokenCharacterIndex = this._text.length;
             this._tokenLineIndex = this._lineIndex;
@@ -348,13 +353,16 @@ export class TokenStream {
         }
 
         // Otherwise, the string is badly formatted with respect to the PGN syntax.
-        // Still, do not throw immediately, to let a chance to the caller to throw a meaningful exception depending on the context.
+        // Still, do not throw immediately, to let a chance to the caller to throw a meaningful exception
+        // depending on the context.
         else {
             this._token = TokenType.INVALID;
             this._tokenValue = null;
         }
 
-        this._emptyLineAfterToken = this._token === TokenType.END_OF_GAME || this._token === TokenType.INVALID ? false : this.skipBlanks();
+        this._emptyLineAfterToken = this._token === TokenType.END_OF_GAME || this._token === TokenType.INVALID ?
+            false :
+            this.skipBlanks();
         return true;
     }
 
@@ -362,7 +370,8 @@ export class TokenStream {
     /**
      * Try to skip all the tokens until a END_OF_GAME token or the end of the file is encountered.
      *
-     * @returns `true` if any token have been found, `false` if the end of the file has been reached without finding any token.
+     * @returns `true` if any token have been found, `false` if the end of the file has been reached
+     *          without finding any token.
      */
     skipGame() {
         let atLeastOneTokenFound = false;
@@ -387,7 +396,8 @@ export class TokenStream {
             // Skip header values.
             else if (this.testAtPos(this._matchEnterHeaderValue)) {
                 if (!this.testAtPos(this._headerValueMode)) {
-                    this.testAtPos(this._headerValueDegradedMode); // Always true as `_headerValueDegradedMode` matches the empty string.
+                    // Always true as `_headerValueDegradedMode` matches the empty string.
+                    this.testAtPos(this._headerValueDegradedMode);
                 }
             }
 
@@ -398,7 +408,8 @@ export class TokenStream {
 
             // Skip everything else until the next space or comment/header-value beginning.
             else {
-                this.testAtPos(this._matchFastAdvance); // Always true given the other regexes `_matchEnterComment` and `_matchEnterHeaderValue`.
+                // Always true given the other regexes `_matchEnterComment` and `_matchEnterHeaderValue`.
+                this.testAtPos(this._matchFastAdvance);
             }
         }
     }

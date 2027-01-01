@@ -22,11 +22,37 @@
  * -------------------------------------------------------------------------- */
 
 
-import { Color, Piece, ColoredPiece, File, Rank, Square, SquareCouple, Castle, Castle960, Coordinates, GameResult, GameVariant } from './base_types';
+import {
+    Color,
+    Piece,
+    ColoredPiece,
+    File,
+    Rank,
+    Square,
+    SquareCouple,
+    Castle,
+    Castle960,
+    Coordinates,
+    GameResult,
+    GameVariant,
+} from './base_types';
 import { IllegalArgument } from './exception';
 
-import { colorFromString, pieceFromString, coloredPieceFromString, fileFromString, rankFromString, squareFromString, resultFromString, variantFromString,
-    colorToString, fileToString, rankToString, squareToString, squareColorImpl } from './private_position/base_types_impl';
+import {
+    colorFromString,
+    pieceFromString,
+    coloredPieceFromString,
+    fileFromString,
+    rankFromString,
+    squareFromString,
+    resultFromString,
+    variantFromString,
+    colorToString,
+    fileToString,
+    rankToString,
+    squareToString,
+    squareColorImpl,
+} from './private_position/base_types_impl';
 import { hasCanonicalStartPosition } from './private_position/impl';
 import { isPositiveInteger } from './private_game/common';
 
@@ -251,7 +277,8 @@ export function nagSymbol(nag: number): string {
 
 
 /**
- * Whether the given string represents a valid [ECO code](https://en.wikipedia.org/wiki/List_of_chess_openings) or not.
+ * Whether the given string represents a valid [ECO code](https://en.wikipedia.org/wiki/List_of_chess_openings)
+ * or not.
  */
 export function isValidECO(eco: string): boolean {
     return typeof eco === 'string' && /^[A-E][0-9][0-9]$/.test(eco);

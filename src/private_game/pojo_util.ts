@@ -66,7 +66,12 @@ export class POJOExceptionBuilder {
 /**
  * Validate a string-valued field read from a POJO.
  */
-export function decodeStringField(pojo: Partial<Record<string, unknown>>, fieldName: string, exceptionBuilder: POJOExceptionBuilder, setter: (value: string) => void) {
+export function decodeStringField(
+    pojo: Partial<Record<string, unknown>>,
+    fieldName: string,
+    exceptionBuilder: POJOExceptionBuilder,
+    setter: (value: string) => void,
+) {
     if (!(fieldName in pojo)) {
         return;
     }
@@ -85,7 +90,12 @@ export function decodeStringField(pojo: Partial<Record<string, unknown>>, fieldN
 /**
  * Validate a number-valued field read from a POJO.
  */
-export function decodeNumberField(pojo: Partial<Record<string, unknown>>, fieldName: string, exceptionBuilder: POJOExceptionBuilder, setter: (value: number) => void) {
+export function decodeNumberField(
+    pojo: Partial<Record<string, unknown>>,
+    fieldName: string,
+    exceptionBuilder: POJOExceptionBuilder,
+    setter: (value: number) => void,
+) {
     if (!(fieldName in pojo)) {
         return;
     }
@@ -104,7 +114,12 @@ export function decodeNumberField(pojo: Partial<Record<string, unknown>>, fieldN
 /**
  * Validate a boolean-valued field read from a POJO.
  */
-export function decodeBooleanField(pojo: Partial<Record<string, unknown>>, fieldName: string, exceptionBuilder: POJOExceptionBuilder, setter: (value: boolean) => void) {
+export function decodeBooleanField(
+    pojo: Partial<Record<string, unknown>>,
+    fieldName: string,
+    exceptionBuilder: POJOExceptionBuilder,
+    setter: (value: boolean) => void,
+) {
     if (!(fieldName in pojo)) {
         return;
     }
@@ -123,7 +138,12 @@ export function decodeBooleanField(pojo: Partial<Record<string, unknown>>, field
 /**
  * Validate an array-valued field read from a POJO.
  */
-export function decodeArrayField(pojo: Partial<Record<string, unknown>>, fieldName: string, exceptionBuilder: POJOExceptionBuilder, setter: (value: unknown[]) => void) {
+export function decodeArrayField(
+    pojo: Partial<Record<string, unknown>>,
+    fieldName: string,
+    exceptionBuilder: POJOExceptionBuilder,
+    setter: (value: unknown[]) => void,
+) {
     if (!(fieldName in pojo)) {
         return;
     }
@@ -142,7 +162,12 @@ export function decodeArrayField(pojo: Partial<Record<string, unknown>>, fieldNa
 /**
  * Validate an object-valued field read from a POJO.
  */
-export function decodeObjectField(pojo: Partial<Record<string, unknown>>, fieldName: string, exceptionBuilder: POJOExceptionBuilder, setter: (value: Partial<Record<string, unknown>>) => void) {
+export function decodeObjectField(
+    pojo: Partial<Record<string, unknown>>,
+    fieldName: string,
+    exceptionBuilder: POJOExceptionBuilder,
+    setter: (value: Partial<Record<string, unknown>>) => void,
+) {
     if (!(fieldName in pojo)) {
         return;
     }

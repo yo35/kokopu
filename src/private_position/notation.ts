@@ -23,8 +23,22 @@
 
 
 import { getAttacks } from './attacks';
-import { ColorImpl, PieceImpl, SpI, GameVariantImpl, figurineFromString, figurineToString, fileFromString, fileToString, rankFromString, rankToString,
-    pieceFromString, pieceToString, squareFromString, squareToString } from './base_types_impl';
+import {
+    ColorImpl,
+    PieceImpl,
+    SpI,
+    GameVariantImpl,
+    figurineFromString,
+    figurineToString,
+    fileFromString,
+    fileToString,
+    rankFromString,
+    rankToString,
+    pieceFromString,
+    pieceToString,
+    squareFromString,
+    squareToString,
+} from './base_types_impl';
 import { getFEN } from './fen';
 import { PositionImpl, makeCopy } from './impl';
 import { isLegal, isKingSafeAfterMove, refreshEffectiveEnPassant, refreshEffectiveCastling } from './legality';
@@ -38,7 +52,11 @@ import { i18n } from '../i18n';
 /**
  * Convert the given move descriptor to standard algebraic notation.
  */
-export function getNotation(position: PositionImpl, descriptor: MoveDescriptorImpl, pieceStyle: 'standard' | 'figurine') {
+export function getNotation(
+    position: PositionImpl,
+    descriptor: MoveDescriptorImpl,
+    pieceStyle: 'standard' | 'figurine',
+) {
     let result = '';
 
     // Castling move
@@ -153,18 +171,22 @@ function isPinned(position: PositionImpl, sq: number, aimingAtSq: number) {
 
     // Potential pinning on file or rank.
     if (vector < 8) {
-        return aimingAtVector >= 8 && pinningLoockup(position, kingSquare, sq, kingSquare < sq ? 1 : -1, pinnerRook, pinnerQueen);
+        return aimingAtVector >= 8 &&
+            pinningLoockup(position, kingSquare, sq, kingSquare < sq ? 1 : -1, pinnerRook, pinnerQueen);
     }
     else if (vector % 16 === 0) {
-        return aimingAtVector % 16 !== 0 && pinningLoockup(position, kingSquare, sq, kingSquare < sq ? 16 : -16, pinnerRook, pinnerQueen);
+        return aimingAtVector % 16 !== 0 &&
+            pinningLoockup(position, kingSquare, sq, kingSquare < sq ? 16 : -16, pinnerRook, pinnerQueen);
     }
 
     // Potential pinning on diagonal.
     else if (vector % 15 === 0) {
-        return aimingAtVector % 15 !== 0 && pinningLoockup(position, kingSquare, sq, kingSquare < sq ? 15 : -15, pinnerBishop, pinnerQueen);
+        return aimingAtVector % 15 !== 0 &&
+            pinningLoockup(position, kingSquare, sq, kingSquare < sq ? 15 : -15, pinnerBishop, pinnerQueen);
     }
     else if (vector % 17 === 0) {
-        return aimingAtVector % 17 !== 0 && pinningLoockup(position, kingSquare, sq, kingSquare < sq ? 17 : -17, pinnerBishop, pinnerQueen);
+        return aimingAtVector % 17 !== 0 &&
+            pinningLoockup(position, kingSquare, sq, kingSquare < sq ? 17 : -17, pinnerBishop, pinnerQueen);
     }
 
     // No pinning for sure.
@@ -173,7 +195,14 @@ function isPinned(position: PositionImpl, sq: number, aimingAtSq: number) {
     }
 }
 
-function pinningLoockup(position: PositionImpl, kingSquare: number, targetSquare: number, direction: number, pinnerColoredPiece1: number, pinnerColoredPiece2: number) {
+function pinningLoockup(
+    position: PositionImpl,
+    kingSquare: number,
+    targetSquare: number,
+    direction: number,
+    pinnerColoredPiece1: number,
+    pinnerColoredPiece2: number,
+) {
     for (let sq = kingSquare + direction; sq !== targetSquare; sq += direction) {
         if (position.board[sq] !== SpI.EMPTY) {
             return false;
@@ -191,7 +220,12 @@ function pinningLoockup(position: PositionImpl, kingSquare: number, targetSquare
 /**
  * Parse a move notation for the given position.
  */
-export function parseNotation(position: PositionImpl, notation: string, strict: boolean, pieceStyle: 'standard' | 'figurine') {
+export function parseNotation(
+    position: PositionImpl,
+    notation: string,
+    strict: boolean,
+    pieceStyle: 'standard' | 'figurine',
+) {
 
     // General syntax
     const m = /^(?:(O-O-O|0-0-0)|(O-O|0-0)|([A-Z\u2654-\u265f])([a-h])?([1-8])?(x)?([a-h][1-8])|(?:([a-h])(x)?)?([a-h][1-8])(?:(=)?([A-Z\u2654-\u265f]))?)([+#])?$/.exec(notation);
@@ -252,7 +286,13 @@ export function parseNotation(position: PositionImpl, notation: string, strict: 
         const expectedCCS = getCheckCheckmateSymbol(position, descriptor);
         const observedCCS = m[13] ?? '';
         if (expectedCCS !== observedCCS) {
-            throw new InvalidNotation(getFEN(position), notation, i18n.WRONG_CHECK_CHECKMATE_SYMBOL, expectedCCS, observedCCS);
+            throw new InvalidNotation(
+                getFEN(position),
+                notation,
+                i18n.WRONG_CHECK_CHECKMATE_SYMBOL,
+                expectedCCS,
+                observedCCS,
+            );
         }
     }
 
@@ -262,10 +302,16 @@ export function parseNotation(position: PositionImpl, notation: string, strict: 
 
 
 /**
- * Delegate function that computes the move descriptor corresponding to a castling move (corresponding notation: "O-O" or "O-O-O").
+ * Delegate function that computes the move descriptor corresponding to a castling move
+ * (corresponding notation: "O-O" or "O-O-O").
  */
-function parseCastlingNotation(position: PositionImpl, notation: string, strict: boolean, queenSideCastlingSymbol: string | undefined,
-    kingSideCastlingSymbol: string | undefined): MoveDescriptorImpl {
+function parseCastlingNotation(
+    position: PositionImpl,
+    notation: string,
+    strict: boolean,
+    queenSideCastlingSymbol: string | undefined,
+    kingSideCastlingSymbol: string | undefined,
+): MoveDescriptorImpl {
 
     const from = position.king[position.turn];
     if (from < 0) {
@@ -300,7 +346,8 @@ function getCastlingDestinationFile(position: PositionImpl, isKingSideCastling: 
     if (position.variant === GameVariantImpl.CHESS960) {
         if (position.effectiveCastling![position.turn] !== 0) {
             const castlingKing = PieceImpl.KING * 2 + position.turn;
-            for (let file = isKingSideCastling ? 7 : 0; position.board[file + 112 * position.turn] !== castlingKing; file += isKingSideCastling ? -1 : 1) {
+            for (let file = isKingSideCastling ? 7 : 0; position.board[file + 112 * position.turn] !== castlingKing;
+                file += isKingSideCastling ? -1 : 1) {
                 if ((position.effectiveCastling![position.turn] & 1 << file) !== 0) {
                     return file;
                 }
@@ -315,17 +362,27 @@ function getCastlingDestinationFile(position: PositionImpl, isKingSideCastling: 
 
 
 /**
- * Delegate function that computes the move descriptor corresponding to a non-pawn move. Corresponding notation, for instance "Ne3xd5":
+ * Delegate function that computes the move descriptor corresponding to a non-pawn move.
+ * Corresponding notation, for instance "Ne3xd5":
  *
  * - N: piece symbol
  * - e: file disambiguation
  * - 3: rank disambiguation
  * - d5: destination square
  */
-function parseNonPawnNotation(position: PositionImpl, notation: string, strict: boolean, pieceStyle: 'standard' | 'figurine',
-    pieceSymbol: string, fileDisambiguation: string | undefined, rankDisambiguation: string | undefined, destinationSquare: string): MoveDescriptorImpl {
+function parseNonPawnNotation(
+    position: PositionImpl,
+    notation: string,
+    strict: boolean,
+    pieceStyle: 'standard' | 'figurine',
+    pieceSymbol: string,
+    fileDisambiguation: string | undefined,
+    rankDisambiguation: string | undefined,
+    destinationSquare: string,
+): MoveDescriptorImpl {
 
-    const movingColoredPiece = parsePieceSymbol(position, notation, pieceSymbol, strict, pieceStyle) * 2 + position.turn;
+    const movingColoredPiece = parsePieceSymbol(position, notation, pieceSymbol, strict, pieceStyle) * 2 +
+        position.turn;
     const to = squareFromString(destinationSquare);
     const toContent = position.board[to];
 
@@ -352,7 +409,9 @@ function parseNonPawnNotation(position: PositionImpl, notation: string, strict: 
         attackers = attackers.filter(sq => Math.trunc(sq / 16) === rankFrom);
     }
     if (attackers.length === 0) {
-        const message = fileDisambiguation === undefined && rankDisambiguation === undefined ? i18n.NO_PIECE_CAN_MOVE_TO : i18n.NO_PIECE_CAN_MOVE_TO_DISAMBIGUATION;
+        const message = fileDisambiguation === undefined && rankDisambiguation === undefined ?
+            i18n.NO_PIECE_CAN_MOVE_TO :
+            i18n.NO_PIECE_CAN_MOVE_TO_DISAMBIGUATION;
         throw new InvalidNotation(getFEN(position), notation, message, pieceSymbol, destinationSquare);
     }
 
@@ -361,7 +420,13 @@ function parseNonPawnNotation(position: PositionImpl, notation: string, strict: 
     for (const sq of attackers) {
         if (isKingSafeAfterMove(position, sq, to)) {
             if (descriptor) {
-                throw new InvalidNotation(getFEN(position), notation, i18n.REQUIRE_DISAMBIGUATION, pieceSymbol, destinationSquare);
+                throw new InvalidNotation(
+                    getFEN(position),
+                    notation,
+                    i18n.REQUIRE_DISAMBIGUATION,
+                    pieceSymbol,
+                    destinationSquare,
+                );
             }
             descriptor = MoveDescriptorImpl.make(sq, to, movingColoredPiece, toContent);
         }
@@ -376,7 +441,13 @@ function parseNonPawnNotation(position: PositionImpl, notation: string, strict: 
         const expectedDS = getDisambiguationSymbol(position, descriptor._from, to);
         const observedDS = (fileDisambiguation ?? '') + (rankDisambiguation ?? '');
         if (expectedDS !== observedDS) {
-            throw new InvalidNotation(getFEN(position), notation, i18n.WRONG_DISAMBIGUATION_SYMBOL, expectedDS, observedDS);
+            throw new InvalidNotation(
+                getFEN(position),
+                notation,
+                i18n.WRONG_DISAMBIGUATION_SYMBOL,
+                expectedDS,
+                observedDS,
+            );
         }
     }
 
@@ -385,15 +456,24 @@ function parseNonPawnNotation(position: PositionImpl, notation: string, strict: 
 
 
 /**
- * Delegate function that computes the move descriptor corresponding to a pawn move. Corresponding notation, for instance "fxg8=Q":
+ * Delegate function that computes the move descriptor corresponding to a pawn move.
+ * Corresponding notation, for instance "fxg8=Q":
  *
  * - f: origin file
  * - g8: destination square
  * - =: promotion symbol
  * - Q: promoted piece
  */
-function parsePawnMoveNotation(position: PositionImpl, notation: string, strict: boolean, pieceStyle: 'standard' | 'figurine',
-    originFile: string | undefined, destinationSquare: string, promotionSymbol: string | undefined, promotedPiece: string | undefined): MoveDescriptorImpl {
+function parsePawnMoveNotation(
+    position: PositionImpl,
+    notation: string,
+    strict: boolean,
+    pieceStyle: 'standard' | 'figurine',
+    originFile: string | undefined,
+    destinationSquare: string,
+    promotionSymbol: string | undefined,
+    promotedPiece: string | undefined,
+): MoveDescriptorImpl {
 
     const coloredPawn = PieceImpl.PAWN * 2 + position.turn;
     const to = squareFromString(destinationSquare);
@@ -456,7 +536,8 @@ function parsePawnMoveNotation(position: PositionImpl, notation: string, strict:
         // Check the content of the "from"-square
         if (position.board[from] === SpI.EMPTY) { // Look for two-square pawn moves
             from -= vector;
-            const firstSquareOfArea = position.turn * 96; // a1 for white, a7 for black (2-square pawn move is allowed from 1st row at horde chess)
+            const firstSquareOfArea = position.turn * 96; // a1 for white, a7 for black
+            // Remark: 2-square pawn move is allowed from 1st row at horde chess!
             if (from < firstSquareOfArea || from >= firstSquareOfArea + 24 || position.board[from] !== coloredPawn) {
                 throw new InvalidNotation(getFEN(position), notation, i18n.INVALID_NON_CAPTURING_PAWN_MOVE);
             }
@@ -478,7 +559,8 @@ function parsePawnMoveNotation(position: PositionImpl, notation: string, strict:
             throw new InvalidNotation(getFEN(position), notation, i18n.MISSING_PROMOTION);
         }
         const promotion = parsePieceSymbol(position, notation, promotedPiece, strict, pieceStyle);
-        if (promotion === PieceImpl.PAWN || (promotion === PieceImpl.KING && position.variant !== GameVariantImpl.ANTICHESS)) {
+        if (promotion === PieceImpl.PAWN ||
+            (promotion === PieceImpl.KING && position.variant !== GameVariantImpl.ANTICHESS)) {
             throw new InvalidNotation(getFEN(position), notation, i18n.INVALID_PROMOTED_PIECE, promotedPiece);
         }
 
@@ -495,7 +577,9 @@ function parsePawnMoveNotation(position: PositionImpl, notation: string, strict:
         if (promotedPiece !== undefined) { // Detect illegal promotion attempts!
             throw new InvalidNotation(getFEN(position), notation, i18n.ILLEGAL_PROMOTION);
         }
-        return enPassantSquare >= 0 ? MoveDescriptorImpl.makeEnPassant(from, to, enPassantSquare, position.turn) : MoveDescriptorImpl.make(from, to, coloredPawn, toContent);
+        return enPassantSquare >= 0 ?
+            MoveDescriptorImpl.makeEnPassant(from, to, enPassantSquare, position.turn) :
+            MoveDescriptorImpl.make(from, to, coloredPawn, toContent);
     }
 }
 
@@ -503,7 +587,13 @@ function parsePawnMoveNotation(position: PositionImpl, notation: string, strict:
 /**
  * Delegate function for piece symbol parsing.
  */
-function parsePieceSymbol(position: PositionImpl, notation: string, pieceSymbol: string, strict: boolean, pieceStyle: 'standard' | 'figurine') {
+function parsePieceSymbol(
+    position: PositionImpl,
+    notation: string,
+    pieceSymbol: string,
+    strict: boolean,
+    pieceStyle: 'standard' | 'figurine',
+) {
     switch (pieceStyle) {
 
         case 'figurine': {

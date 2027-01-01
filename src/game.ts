@@ -33,9 +33,20 @@ import { Position } from './position';
 
 import { trimAndCollapseSpaces, isPositiveInteger } from './private_game/common';
 import { MoveTreeRoot } from './private_game/node_variation_impl';
-import { POJOExceptionBuilder, decodeStringField, decodeNumberField, decodeObjectField } from './private_game/pojo_util';
+import {
+    POJOExceptionBuilder,
+    decodeStringField,
+    decodeNumberField,
+    decodeObjectField,
+} from './private_game/pojo_util';
 
-import { ColorImpl, GameResultImpl, colorFromString, resultFromString, resultToString } from './private_position/base_types_impl';
+import {
+    ColorImpl,
+    GameResultImpl,
+    colorFromString,
+    resultFromString,
+    resultToString,
+} from './private_position/base_types_impl';
 
 
 const enum RoundPart {
@@ -47,16 +58,17 @@ const enum RoundPart {
 
 /**
  * Chess game, with the move history, the position at each step of the game, the comments and annotations (if any),
- * the result of the game, and some meta-data such as the name of the players, the date of the game, the name of the tournament, etc...
+ * the result of the game, and some meta-data such as the name of the players, the date of the game,
+ * the name of the tournament, etc...
  */
 export class Game {
 
     // Headers
-    private _playerName: [ string | undefined, string | undefined ];
-    private _playerElo: [ number | undefined, number | undefined ];
-    private _playerTitle: [ string | undefined, string | undefined ];
+    private _playerName: [string | undefined, string | undefined];
+    private _playerElo: [number | undefined, number | undefined];
+    private _playerTitle: [string | undefined, string | undefined];
     private _event?: string;
-    private _round: [ number | undefined, number | undefined, number | undefined ];
+    private _round: [number | undefined, number | undefined, number | undefined];
     private _date?: DateValue;
     private _site?: string;
     private _annotator?: string;
@@ -291,10 +303,16 @@ export class Game {
 
 
     /**
-     * Get the round, sub-round and sub-sub-round as a human-readable string, the 3 components being separated by dot characters.
+     * Get the round, sub-round and sub-sub-round as a human-readable string,
+     * the 3 components being separated by dot characters.
      */
     fullRound(): string | undefined {
-        return formatFullRound(this._round[RoundPart.ROUND], this._round[RoundPart.SUB_ROUND], this._round[RoundPart.SUB_SUB_ROUND], '?');
+        return formatFullRound(
+            this._round[RoundPart.ROUND],
+            this._round[RoundPart.SUB_ROUND],
+            this._round[RoundPart.SUB_SUB_ROUND],
+            '?',
+        );
     }
 
 
@@ -356,8 +374,9 @@ export class Game {
     /**
      * Get the date of the game as a standard JavaScript `Date` object.
      *
-     * If the day of month is undefined for the current game, the returned `Date` object points at the first day of the corresponding month.
-     * If neither the day of month nor the month are undefined for the current game, the returned `Date` object points at the first day of the corresponding year.
+     * If the day of month is undefined for the current game, the returned `Date` object points at
+     * the first day of the corresponding month. If neither the day of month nor the month are undefined
+     * for the current game, the returned `Date` object points at the first day of the corresponding year.
      */
     dateAsDate(): Date | undefined {
         return this._date === undefined ? undefined : this._date.toDate();
@@ -367,8 +386,9 @@ export class Game {
     /**
      * Get the date of the game as a human-readable string (e.g. `'November 1955'`, `'September 4, 2021'`).
      *
-     * @param locales - Locales to use to generate the result. If undefined, the default locale of the execution environment is used.
-     *                  See [Intl documentation](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl#locale_identification_and_negotiation)
+     * @param locales - Locales to use to generate the result. If undefined, the default locale
+     *                  of the execution environment is used. See
+     *                  [Intl documentation](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl#locale_identification_and_negotiation)
      *                  for more details.
      */
     dateAsString(locales?: string | string[] | undefined): string | undefined {
@@ -428,7 +448,8 @@ export class Game {
     /**
      * Set the [ECO code](https://en.wikipedia.org/wiki/List_of_chess_openings).
      *
-     * @param value - If `undefined`, the existing value (if any) is erased. Must be a valid ECO code (from `'A00'` to `'E99'`).
+     * @param value - If `undefined`, the existing value (if any) is erased.
+     *                Must be a valid ECO code (from `'A00'` to `'E99'`).
      */
     eco(value: string | undefined): void;
 
@@ -610,9 +631,11 @@ export class Game {
 
 
     /**
-     * [FEN](https://en.wikipedia.org/wiki/Forsyth%E2%80%93Edwards_Notation) representation of the chess position at the beginning of the game.
+     * [FEN](https://en.wikipedia.org/wiki/Forsyth%E2%80%93Edwards_Notation) representation of the chess position
+     * at the beginning of the game.
      *
-     * The fifty-move clock and full-move number are set according to the move history in the string returned by this method.
+     * The fifty-move clock and full-move number are set according to the move history
+     * in the string returned by this method.
      */
     initialFEN(): string {
         return this._moveTreeRoot._position.fen({
@@ -639,9 +662,11 @@ export class Game {
 
 
     /**
-     * [FEN](https://en.wikipedia.org/wiki/Forsyth%E2%80%93Edwards_Notation) representation of the chess position at the end of the game.
+     * [FEN](https://en.wikipedia.org/wiki/Forsyth%E2%80%93Edwards_Notation) representation of the chess position
+     * at the end of the game.
      *
-     * The fifty-move clock and full-move number are set according to the move history in the string returned by this method.
+     * The fifty-move clock and full-move number are set according to the move history
+     * in the string returned by this method.
      */
     finalFEN(): string {
         return this._moveTreeRoot.mainVariation().finalFEN();
@@ -691,20 +716,22 @@ export class Game {
 
 
     /**
-     * Return the node or variation corresponding to the given ID (see {@link Node.id | Node.id} and {@link Variation.id | Variation.id}
-     * to retrieve the ID of a node or variation).
+     * Return the node or variation corresponding to the given ID (see {@link Node.id | Node.id} and
+     * {@link Variation.id | Variation.id} to retrieve the ID of a node or variation).
      *
      * For the main variation, IDs are built as follows:
      * - `'start'` is the ID of the main variation,
-     * - `'3w'` is for instance the ID of the node whose {@link Node.fullMoveNumber} is 3 and {@link Node.moveColor} is white
-     *   (i.e. the 3rd white move if the game starts from the usual initial position),
-     * - `'end'` is an alias corresponding to the last node in the main variation (or the main variation itself if it is empty).
+     * - `'3w'` is for instance the ID of the node whose {@link Node.fullMoveNumber} is 3 and {@link Node.moveColor}
+     *   is white (i.e. the 3rd white move if the game starts from the usual initial position),
+     * - `'end'` is an alias corresponding to the last node in the main variation (or the main variation itself
+     *   if it is empty).
      *
      * For sub-variations, IDs are built as in the following examples:
      * - `'2b-v0-start'` is the ID of the sub-variation at index 0 on node `'2b'` (in the main variation),
-     * - `'5w-v3-11b'` is the ID of the node whose {@link Node.fullMoveNumber} is 11 and {@link Node.moveColor} is black within
-     *   the sub-variation at index 3 on node `'5w'` (in the main variation),
-     * - `'5w-v3-end'` is an alias corresponding to the last node in this sub-variation (or the sub-variation itself if it is empty).
+     * - `'5w-v3-11b'` is the ID of the node whose {@link Node.fullMoveNumber} is 11 and {@link Node.moveColor}
+     *   is black within the sub-variation at index 3 on node `'5w'` (in the main variation),
+     * - `'5w-v3-end'` is an alias corresponding to the last node in this sub-variation (or the sub-variation itself
+     *   if it is empty).
      *
      * @param allowAliases - If `true`, search `id` among both IDs and ID aliases. If `false`, search among IDs only.
      * @returns `undefined` if the given ID does not correspond to an existing {@link Node} and {@link Variation}.
@@ -715,15 +742,16 @@ export class Game {
 
 
     /**
-     * Return the [POJO](https://en.wikipedia.org/wiki/Plain_old_Java_object) representation of the current {@link Game}.
-     * To be used for JSON serialization, deep cloning, etc...
+     * Return the [POJO](https://en.wikipedia.org/wiki/Plain_old_Java_object) representation
+     * of the current {@link Game}. To be used for JSON serialization, deep cloning, etc...
      */
     pojo(): GamePOJO {
 
         const pojo: GamePOJO = {};
 
         function isPlayerPOJOEmpty(game: Game, color: ColorImpl) {
-            return game._playerName[color] === undefined && game._playerElo[color] === undefined && game._playerTitle[color] === undefined;
+            return game._playerName[color] === undefined && game._playerElo[color] === undefined &&
+                game._playerTitle[color] === undefined;
         }
 
         function getPlayerPOJO(game: Game, color: ColorImpl) {
@@ -735,21 +763,51 @@ export class Game {
         }
 
         // Headers
-        if (!isPlayerPOJOEmpty(this, ColorImpl.WHITE)) { pojo.white = getPlayerPOJO(this, ColorImpl.WHITE); }
-        if (!isPlayerPOJOEmpty(this, ColorImpl.BLACK)) { pojo.black = getPlayerPOJO(this, ColorImpl.BLACK); }
-        if (this._event !== undefined) { pojo.event = this._event; }
-        if (this._round[RoundPart.ROUND] !== undefined) { pojo.round = this._round[RoundPart.ROUND]; }
-        if (this._round[RoundPart.SUB_ROUND] !== undefined) { pojo.subRound = this._round[RoundPart.SUB_ROUND]; }
-        if (this._round[RoundPart.SUB_SUB_ROUND] !== undefined) { pojo.subSubRound = this._round[RoundPart.SUB_SUB_ROUND]; }
-        if (this._date !== undefined) { pojo.date = this._date.toString(); }
-        if (this._site !== undefined) { pojo.site = this._site; }
-        if (this._annotator !== undefined) { pojo.annotator = this._annotator; }
-        if (this._eco !== undefined) { pojo.eco = this._eco; }
-        if (this._opening !== undefined) { pojo.opening = this._opening; }
-        if (this._openingVariation !== undefined) { pojo.openingVariation = this._openingVariation; }
-        if (this._openingSubVariation !== undefined) { pojo.openingSubVariation = this._openingSubVariation; }
-        if (this._termination !== undefined) { pojo.termination = this._termination; }
-        if (this._result !== GameResultImpl.LINE) { pojo.result = this.result(); }
+        if (!isPlayerPOJOEmpty(this, ColorImpl.WHITE)) {
+            pojo.white = getPlayerPOJO(this, ColorImpl.WHITE);
+        }
+        if (!isPlayerPOJOEmpty(this, ColorImpl.BLACK)) {
+            pojo.black = getPlayerPOJO(this, ColorImpl.BLACK);
+        }
+        if (this._event !== undefined) {
+            pojo.event = this._event;
+        }
+        if (this._round[RoundPart.ROUND] !== undefined) {
+            pojo.round = this._round[RoundPart.ROUND];
+        }
+        if (this._round[RoundPart.SUB_ROUND] !== undefined) {
+            pojo.subRound = this._round[RoundPart.SUB_ROUND];
+        }
+        if (this._round[RoundPart.SUB_SUB_ROUND] !== undefined) {
+            pojo.subSubRound = this._round[RoundPart.SUB_SUB_ROUND];
+        }
+        if (this._date !== undefined) {
+            pojo.date = this._date.toString();
+        }
+        if (this._site !== undefined) {
+            pojo.site = this._site;
+        }
+        if (this._annotator !== undefined) {
+            pojo.annotator = this._annotator;
+        }
+        if (this._eco !== undefined) {
+            pojo.eco = this._eco;
+        }
+        if (this._opening !== undefined) {
+            pojo.opening = this._opening;
+        }
+        if (this._openingVariation !== undefined) {
+            pojo.openingVariation = this._openingVariation;
+        }
+        if (this._openingSubVariation !== undefined) {
+            pojo.openingSubVariation = this._openingSubVariation;
+        }
+        if (this._termination !== undefined) {
+            pojo.termination = this._termination;
+        }
+        if (this._result !== GameResultImpl.LINE) {
+            pojo.result = this.result();
+        }
 
         // Moves
         this._moveTreeRoot.getPojo(pojo);
@@ -759,10 +817,12 @@ export class Game {
 
 
     /**
-     * Decode the [POJO](https://en.wikipedia.org/wiki/Plain_old_Java_object) passed in argument, assuming it follows the schema defined by {@link GamePOJO}.
+     * Decode the [POJO](https://en.wikipedia.org/wiki/Plain_old_Java_object) passed in argument,
+     * assuming it follows the schema defined by {@link GamePOJO}.
      *
-     * @throws {@link exception.InvalidPOJO} if the given object cannot be decoded, either because it does not follow the schema defined by {@link GamePOJO},
-     *         or because it would result in an inconsistent game (e.g. if it contains some invalid moves).
+     * @throws {@link exception.InvalidPOJO} if the given object cannot be decoded, either because it does not follow
+     *         the schema defined by {@link GamePOJO}, or because it would result in an inconsistent game
+     *         (e.g. if it contains some invalid moves).
      */
     static fromPOJO(pojo: unknown): Game {
         if (typeof pojo !== 'object' || pojo === null) {
@@ -770,62 +830,64 @@ export class Game {
         }
 
         const game = new Game();
-        const exceptionBuilder = new POJOExceptionBuilder(pojo);
+        const exceptBuilder = new POJOExceptionBuilder(pojo);
 
         function processPlayerPOJO(playerPOJO: Partial<Record<string, unknown>>, color: ColorImpl) {
-            decodeStringField(playerPOJO, 'name', exceptionBuilder, value => { game._playerName[color] = value; });
-            decodeNumberField(playerPOJO, 'elo', exceptionBuilder, value => {
+            decodeStringField(playerPOJO, 'name', exceptBuilder, value => { game._playerName[color] = value; });
+            decodeNumberField(playerPOJO, 'elo', exceptBuilder, value => {
                 if (!isPositiveInteger(value)) {
-                    throw exceptionBuilder.build(i18n.INVALID_ELO_IN_POJO);
+                    throw exceptBuilder.build(i18n.INVALID_ELO_IN_POJO);
                 }
                 game._playerElo[color] = value;
             });
-            decodeStringField(playerPOJO, 'title', exceptionBuilder, value => { game._playerTitle[color] = value; });
+            decodeStringField(playerPOJO, 'title', exceptBuilder, value => { game._playerTitle[color] = value; });
         }
 
         function processRoundPart(value: number, roundPart: RoundPart) {
             if (!isPositiveInteger(value)) {
-                throw exceptionBuilder.build(i18n.INVALID_ROUND_IN_POJO);
+                throw exceptBuilder.build(i18n.INVALID_ROUND_IN_POJO);
             }
             game._round[roundPart] = value;
         }
 
         // Headers
-        decodeObjectField(pojo, 'white', exceptionBuilder, value => { processPlayerPOJO(value, ColorImpl.WHITE); });
-        decodeObjectField(pojo, 'black', exceptionBuilder, value => { processPlayerPOJO(value, ColorImpl.BLACK); });
-        decodeStringField(pojo, 'event', exceptionBuilder, value => { game._event = value; });
-        decodeNumberField(pojo, 'round', exceptionBuilder, value => { processRoundPart(value, RoundPart.ROUND); });
-        decodeNumberField(pojo, 'subRound', exceptionBuilder, value => { processRoundPart(value, RoundPart.SUB_ROUND); });
-        decodeNumberField(pojo, 'subSubRound', exceptionBuilder, value => { processRoundPart(value, RoundPart.SUB_SUB_ROUND); });
-        decodeStringField(pojo, 'date', exceptionBuilder, value => {
+        decodeObjectField(pojo, 'white', exceptBuilder, value => { processPlayerPOJO(value, ColorImpl.WHITE); });
+        decodeObjectField(pojo, 'black', exceptBuilder, value => { processPlayerPOJO(value, ColorImpl.BLACK); });
+        decodeStringField(pojo, 'event', exceptBuilder, value => { game._event = value; });
+        decodeNumberField(pojo, 'round', exceptBuilder, value => { processRoundPart(value, RoundPart.ROUND); });
+        decodeNumberField(pojo, 'subRound', exceptBuilder, value => { processRoundPart(value, RoundPart.SUB_ROUND); });
+        decodeNumberField(pojo, 'subSubRound', exceptBuilder, value => {
+            processRoundPart(value, RoundPart.SUB_SUB_ROUND);
+        });
+        decodeStringField(pojo, 'date', exceptBuilder, value => {
             const date = DateValue.fromString(value);
             if (date === undefined) {
-                throw exceptionBuilder.build(i18n.INVALID_DATE_IN_POJO);
+                throw exceptBuilder.build(i18n.INVALID_DATE_IN_POJO);
             }
             game._date = date;
         });
-        decodeStringField(pojo, 'site', exceptionBuilder, value => { game._site = value; });
-        decodeStringField(pojo, 'annotator', exceptionBuilder, value => { game._annotator = value; });
-        decodeStringField(pojo, 'eco', exceptionBuilder, value => {
+        decodeStringField(pojo, 'site', exceptBuilder, value => { game._site = value; });
+        decodeStringField(pojo, 'annotator', exceptBuilder, value => { game._annotator = value; });
+        decodeStringField(pojo, 'eco', exceptBuilder, value => {
             if (!isValidECO(value)) {
-                throw exceptionBuilder.build(i18n.INVALID_ECO_CODE_IN_POJO);
+                throw exceptBuilder.build(i18n.INVALID_ECO_CODE_IN_POJO);
             }
             game._eco = value;
         });
-        decodeStringField(pojo, 'opening', exceptionBuilder, value => { game._opening = value; });
-        decodeStringField(pojo, 'openingVariation', exceptionBuilder, value => { game._openingVariation = value; });
-        decodeStringField(pojo, 'openingSubVariation', exceptionBuilder, value => { game._openingSubVariation = value; });
-        decodeStringField(pojo, 'termination', exceptionBuilder, value => { game._termination = value; });
-        decodeStringField(pojo, 'result', exceptionBuilder, value => {
+        decodeStringField(pojo, 'opening', exceptBuilder, value => { game._opening = value; });
+        decodeStringField(pojo, 'openingVariation', exceptBuilder, value => { game._openingVariation = value; });
+        decodeStringField(pojo, 'openingSubVariation', exceptBuilder, value => { game._openingSubVariation = value; });
+        decodeStringField(pojo, 'termination', exceptBuilder, value => { game._termination = value; });
+        decodeStringField(pojo, 'result', exceptBuilder, value => {
             const resultCode = resultFromString(value);
             if (resultCode < 0) {
-                throw exceptionBuilder.build(i18n.INVALID_RESULT_IN_POJO);
+                throw exceptBuilder.build(i18n.INVALID_RESULT_IN_POJO);
             }
             game._result = resultCode;
         });
 
         // Moves
-        game._moveTreeRoot.setPojo(pojo, exceptionBuilder);
+        game._moveTreeRoot.setPojo(pojo, exceptBuilder);
 
         return game;
     }
@@ -844,11 +906,26 @@ export class Game {
         }
 
         // Headers
-        pushIfDefined(formatEventAndRound(this._event, this._round[RoundPart.ROUND], this._round[RoundPart.SUB_ROUND], this._round[RoundPart.SUB_SUB_ROUND]));
+        pushIfDefined(formatEventAndRound(
+            this._event,
+            this._round[RoundPart.ROUND],
+            this._round[RoundPart.SUB_ROUND],
+            this._round[RoundPart.SUB_SUB_ROUND],
+        ));
         pushIfDefined(formatSimpleHeader('Site', this._site));
         pushIfDefined(formatSimpleHeader('Date', this.dateAsString('en-us')));
-        pushIfDefined(formatPlayer('White', this._playerName[ColorImpl.WHITE], this._playerElo[ColorImpl.WHITE], this._playerTitle[ColorImpl.WHITE]));
-        pushIfDefined(formatPlayer('Black', this._playerName[ColorImpl.BLACK], this._playerElo[ColorImpl.BLACK], this._playerTitle[ColorImpl.BLACK]));
+        pushIfDefined(formatPlayer(
+            'White',
+            this._playerName[ColorImpl.WHITE],
+            this._playerElo[ColorImpl.WHITE],
+            this._playerTitle[ColorImpl.WHITE],
+        ));
+        pushIfDefined(formatPlayer(
+            'Black',
+            this._playerName[ColorImpl.BLACK],
+            this._playerElo[ColorImpl.BLACK],
+            this._playerTitle[ColorImpl.BLACK],
+        ));
         pushIfDefined(formatSimpleHeader('Annotator', this._annotator));
         pushIfDefined(formatSimpleHeader('ECO', this._eco));
         pushIfDefined(formatOpening(this._opening, this._openingVariation, this._openingSubVariation));
@@ -859,14 +936,16 @@ export class Game {
         if (variant !== 'regular') {
             lines.push('Variant: ' + variant);
         }
-        if (!variantWithCanonicalStartPosition(variant) || !Position.isEqual(this._moveTreeRoot._position, new Position(variant))) {
+        if (!variantWithCanonicalStartPosition(variant) ||
+            !Position.isEqual(this._moveTreeRoot._position, new Position(variant))) {
             lines.push(this._moveTreeRoot._position.ascii());
         }
 
         // Moves & result
 
         function isNonEmptyVariation(variation: Variation) {
-            return variation.first() !== undefined || variation.nags().length > 0 || variation.tags().length > 0 || variation.comment() !== undefined;
+            return variation.first() !== undefined || variation.nags().length > 0 || variation.tags().length > 0 ||
+                variation.comment() !== undefined;
         }
 
         function dumpNode(node: Node, indent: string, hasSomethingAfter: boolean) {
@@ -905,7 +984,11 @@ export class Game {
                     lines.push(indent + ' |');
                 }
                 const nextNode = node.next();
-                atLeastOneVariationInPreviousNode = dumpNode(node, isFirstNode && variationAnnotations.length === 0 ? indentFirst : indent, hasSomethingAfter || nextNode !== undefined);
+                atLeastOneVariationInPreviousNode = dumpNode(
+                    node,
+                    isFirstNode && variationAnnotations.length === 0 ? indentFirst : indent,
+                    hasSomethingAfter || nextNode !== undefined,
+                );
                 isFirstNode = false;
                 node = nextNode;
             }
@@ -941,7 +1024,12 @@ function formatSimpleHeader(key: string, header: string | undefined) {
 }
 
 
-function formatEventAndRound(event: string | undefined, round: number | undefined, subRound: number | undefined, subSubRound: number | undefined) {
+function formatEventAndRound(
+    event: string | undefined,
+    round: number | undefined,
+    subRound: number | undefined,
+    subSubRound: number | undefined,
+) {
     if (event === undefined && round === undefined && subRound === undefined && subSubRound === undefined) {
         return undefined;
     }
@@ -954,7 +1042,12 @@ function formatEventAndRound(event: string | undefined, round: number | undefine
 }
 
 
-function formatFullRound(round: number | undefined, subRound: number | undefined, subSubRound: number | undefined, undefinedToken: string) {
+function formatFullRound(
+    round: number | undefined,
+    subRound: number | undefined,
+    subSubRound: number | undefined,
+    undefinedToken: string,
+) {
     if (round === undefined && subRound === undefined && subSubRound === undefined) {
         return undefined;
     }
@@ -969,7 +1062,12 @@ function formatFullRound(round: number | undefined, subRound: number | undefined
 }
 
 
-function formatPlayer(key: string, playerName: string | undefined, playerElo: number | undefined, playerTitle: string | undefined) {
+function formatPlayer(
+    key: 'White' | 'Black',
+    playerName: string | undefined,
+    playerElo: number | undefined,
+    playerTitle: string | undefined,
+) {
     if (playerName === undefined && playerElo === undefined && playerTitle === undefined) {
         return undefined;
     }
@@ -987,13 +1085,19 @@ function formatPlayer(key: string, playerName: string | undefined, playerElo: nu
 }
 
 
-function formatOpening(opening: string | undefined, openingVariation: string | undefined, openingSubVariation: string | undefined) {
+function formatOpening(
+    opening: string | undefined,
+    openingVariation: string | undefined,
+    openingSubVariation: string | undefined,
+) {
     if (opening === undefined && openingVariation === undefined && openingSubVariation === undefined) {
         return undefined;
     }
     let result = opening === undefined ? 'Opening: <undefined>' : `Opening: ${trimCollapseAndMarkEmpty(opening)}`;
     if (openingSubVariation !== undefined) {
-        result += ` (${openingVariation === undefined ? '<undefined>' : trimCollapseAndMarkEmpty(openingVariation)}, ${trimCollapseAndMarkEmpty(openingSubVariation)})`;
+        result += ` (${
+            openingVariation === undefined ? '<undefined>' : trimCollapseAndMarkEmpty(openingVariation)
+        }, ${trimCollapseAndMarkEmpty(openingSubVariation)})`;
     }
     else if (openingVariation !== undefined) {
         result += ` (${trimCollapseAndMarkEmpty(openingVariation)})`;

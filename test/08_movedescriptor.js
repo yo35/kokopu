@@ -65,7 +65,7 @@ function testIsMoveDescriptor(descriptor) {
 
 describe('Normal move', () => {
 
-    function itDescriptor(label, action) {
+    function doIt(label, action) {
         it(label, () => {
             const preDescriptor = makeDescriptor('b1', 'a3');
             assert.deepEqual(preDescriptor.status, 'regular');
@@ -73,36 +73,36 @@ describe('Normal move', () => {
             action(descriptor);
         });
     }
+    const { IllegalArgument } = exception;
 
-    /* eslint-disable @stylistic/comma-spacing, @stylistic/no-multi-spaces */
+    doIt('Is descriptor?', testIsMoveDescriptor);
+    doIt('Is castling?', descriptor => assert.deepEqual(descriptor.isCastling(), false));
+    doIt('Is en-passant?', descriptor => assert.deepEqual(descriptor.isEnPassant(), false));
+    doIt('Is capture?', descriptor => assert.deepEqual(descriptor.isCapture(), false));
+    doIt('Is promotion?', descriptor => assert.deepEqual(descriptor.isPromotion(), false));
 
-    itDescriptor('Is descriptor?', testIsMoveDescriptor);
-    itDescriptor('Is castling?'  , descriptor => assert.deepEqual(descriptor.isCastling(), false));
-    itDescriptor('Is en-passant?', descriptor => assert.deepEqual(descriptor.isEnPassant(), false));
-    itDescriptor('Is capture?'   , descriptor => assert.deepEqual(descriptor.isCapture(), false));
-    itDescriptor('Is promotion?' , descriptor => assert.deepEqual(descriptor.isPromotion(), false));
-
-    itDescriptor('Square from'           , descriptor => assert.deepEqual(descriptor.from(), 'b1'));
-    itDescriptor('Square to'             , descriptor => assert.deepEqual(descriptor.to(), 'a3'));
-    itDescriptor('Color'                 , descriptor => assert.deepEqual(descriptor.color(), 'w'));
-    itDescriptor('Moving piece'          , descriptor => assert.deepEqual(descriptor.movingPiece(), 'n'));
-    itDescriptor('Moving colored piece'  , descriptor => assert.deepEqual(descriptor.movingColoredPiece(), 'wn'));
-    itDescriptor('Captured piece'        , descriptor => assert.throws(() => descriptor.capturedPiece(), exception.IllegalArgument));
-    itDescriptor('Captured colored piece', descriptor => assert.throws(() => descriptor.capturedColoredPiece(), exception.IllegalArgument));
-    itDescriptor('Rook from'             , descriptor => assert.throws(() => descriptor.rookFrom(), exception.IllegalArgument));
-    itDescriptor('Rook to'               , descriptor => assert.throws(() => descriptor.rookTo(), exception.IllegalArgument));
-    itDescriptor('En-passant square'     , descriptor => assert.throws(() => descriptor.enPassantSquare(), exception.IllegalArgument));
-    itDescriptor('Promotion'             , descriptor => assert.throws(() => descriptor.promotion(), exception.IllegalArgument));
-    itDescriptor('Colored promotion'     , descriptor => assert.throws(() => descriptor.coloredPromotion(), exception.IllegalArgument));
-    itDescriptor('To string'             , descriptor => assert.deepEqual(descriptor.toString(), 'b1a3'));
-
-    /* eslint-enable */
+    doIt('Square from', descriptor => assert.deepEqual(descriptor.from(), 'b1'));
+    doIt('Square to', descriptor => assert.deepEqual(descriptor.to(), 'a3'));
+    doIt('Color', descriptor => assert.deepEqual(descriptor.color(), 'w'));
+    doIt('Moving piece', descriptor => assert.deepEqual(descriptor.movingPiece(), 'n'));
+    doIt('Moving colored piece', descriptor => assert.deepEqual(descriptor.movingColoredPiece(), 'wn'));
+    doIt('Captured piece', descriptor => assert.throws(() => descriptor.capturedPiece(), IllegalArgument));
+    doIt(
+        'Captured colored piece',
+        descriptor => assert.throws(() => descriptor.capturedColoredPiece(), IllegalArgument),
+    );
+    doIt('Rook from', descriptor => assert.throws(() => descriptor.rookFrom(), IllegalArgument));
+    doIt('Rook to', descriptor => assert.throws(() => descriptor.rookTo(), IllegalArgument));
+    doIt('En-passant square', descriptor => assert.throws(() => descriptor.enPassantSquare(), IllegalArgument));
+    doIt('Promotion', descriptor => assert.throws(() => descriptor.promotion(), IllegalArgument));
+    doIt('Colored promotion', descriptor => assert.throws(() => descriptor.coloredPromotion(), IllegalArgument));
+    doIt('To string', descriptor => assert.deepEqual(descriptor.toString(), 'b1a3'));
 });
 
 
 describe('Normal move with capture', () => {
 
-    function itDescriptor(label, action) {
+    function doIt(label, action) {
         it(label, () => {
             const preDescriptor = makeDescriptor('c3', 'c7');
             assert.deepEqual(preDescriptor.status, 'regular');
@@ -110,36 +110,33 @@ describe('Normal move with capture', () => {
             action(descriptor);
         });
     }
+    const { IllegalArgument } = exception;
 
-    /* eslint-disable @stylistic/comma-spacing, @stylistic/no-multi-spaces */
+    doIt('Is descriptor?', testIsMoveDescriptor);
+    doIt('Is castling?', descriptor => assert.deepEqual(descriptor.isCastling(), false));
+    doIt('Is en-passant?', descriptor => assert.deepEqual(descriptor.isEnPassant(), false));
+    doIt('Is capture?', descriptor => assert.deepEqual(descriptor.isCapture(), true));
+    doIt('Is promotion?', descriptor => assert.deepEqual(descriptor.isPromotion(), false));
 
-    itDescriptor('Is descriptor?', testIsMoveDescriptor);
-    itDescriptor('Is castling?'  , descriptor => assert.deepEqual(descriptor.isCastling(), false));
-    itDescriptor('Is en-passant?', descriptor => assert.deepEqual(descriptor.isEnPassant(), false));
-    itDescriptor('Is capture?'   , descriptor => assert.deepEqual(descriptor.isCapture(), true));
-    itDescriptor('Is promotion?' , descriptor => assert.deepEqual(descriptor.isPromotion(), false));
-
-    itDescriptor('Square from'           , descriptor => assert.deepEqual(descriptor.from(), 'c3'));
-    itDescriptor('Square to'             , descriptor => assert.deepEqual(descriptor.to(), 'c7'));
-    itDescriptor('Color'                 , descriptor => assert.deepEqual(descriptor.color(), 'w'));
-    itDescriptor('Moving piece'          , descriptor => assert.deepEqual(descriptor.movingPiece(), 'q'));
-    itDescriptor('Moving colored piece'  , descriptor => assert.deepEqual(descriptor.movingColoredPiece(), 'wq'));
-    itDescriptor('Captured piece'        , descriptor => assert.deepEqual(descriptor.capturedPiece(), 'q'));
-    itDescriptor('Captured colored piece', descriptor => assert.deepEqual(descriptor.capturedColoredPiece(), 'bq'));
-    itDescriptor('Rook from'             , descriptor => assert.throws(() => descriptor.rookFrom(), exception.IllegalArgument));
-    itDescriptor('Rook to'               , descriptor => assert.throws(() => descriptor.rookTo(), exception.IllegalArgument));
-    itDescriptor('En-passant square'     , descriptor => assert.throws(() => descriptor.enPassantSquare(), exception.IllegalArgument));
-    itDescriptor('Promotion'             , descriptor => assert.throws(() => descriptor.promotion(), exception.IllegalArgument));
-    itDescriptor('Colored promotion'     , descriptor => assert.throws(() => descriptor.coloredPromotion(), exception.IllegalArgument));
-    itDescriptor('To string'             , descriptor => assert.deepEqual(descriptor.toString(), 'c3c7'));
-
-    /* eslint-enable */
+    doIt('Square from', descriptor => assert.deepEqual(descriptor.from(), 'c3'));
+    doIt('Square to', descriptor => assert.deepEqual(descriptor.to(), 'c7'));
+    doIt('Color', descriptor => assert.deepEqual(descriptor.color(), 'w'));
+    doIt('Moving piece', descriptor => assert.deepEqual(descriptor.movingPiece(), 'q'));
+    doIt('Moving colored piece', descriptor => assert.deepEqual(descriptor.movingColoredPiece(), 'wq'));
+    doIt('Captured piece', descriptor => assert.deepEqual(descriptor.capturedPiece(), 'q'));
+    doIt('Captured colored piece', descriptor => assert.deepEqual(descriptor.capturedColoredPiece(), 'bq'));
+    doIt('Rook from', descriptor => assert.throws(() => descriptor.rookFrom(), IllegalArgument));
+    doIt('Rook to', descriptor => assert.throws(() => descriptor.rookTo(), IllegalArgument));
+    doIt('En-passant square', descriptor => assert.throws(() => descriptor.enPassantSquare(), IllegalArgument));
+    doIt('Promotion', descriptor => assert.throws(() => descriptor.promotion(), IllegalArgument));
+    doIt('Colored promotion', descriptor => assert.throws(() => descriptor.coloredPromotion(), IllegalArgument));
+    doIt('To string', descriptor => assert.deepEqual(descriptor.toString(), 'c3c7'));
 });
 
 
 describe('Castling move', () => {
 
-    function itDescriptor(label, action) {
+    function doIt(label, action) {
         it(label, () => {
             const preDescriptor = makeDescriptor('e1', 'g1');
             assert.deepEqual(preDescriptor.status, 'regular');
@@ -147,36 +144,36 @@ describe('Castling move', () => {
             action(descriptor);
         });
     }
+    const { IllegalArgument } = exception;
 
-    /* eslint-disable @stylistic/comma-spacing, @stylistic/no-multi-spaces */
+    doIt('Is descriptor?', testIsMoveDescriptor);
+    doIt('Is castling?', descriptor => assert.deepEqual(descriptor.isCastling(), true));
+    doIt('Is en-passant?', descriptor => assert.deepEqual(descriptor.isEnPassant(), false));
+    doIt('Is capture?', descriptor => assert.deepEqual(descriptor.isCapture(), false));
+    doIt('Is promotion?', descriptor => assert.deepEqual(descriptor.isPromotion(), false));
 
-    itDescriptor('Is descriptor?', testIsMoveDescriptor);
-    itDescriptor('Is castling?'  , descriptor => assert.deepEqual(descriptor.isCastling(), true));
-    itDescriptor('Is en-passant?', descriptor => assert.deepEqual(descriptor.isEnPassant(), false));
-    itDescriptor('Is capture?'   , descriptor => assert.deepEqual(descriptor.isCapture(), false));
-    itDescriptor('Is promotion?' , descriptor => assert.deepEqual(descriptor.isPromotion(), false));
-
-    itDescriptor('Square from'           , descriptor => assert.deepEqual(descriptor.from(), 'e1'));
-    itDescriptor('Square to'             , descriptor => assert.deepEqual(descriptor.to(), 'g1'));
-    itDescriptor('Color'                 , descriptor => assert.deepEqual(descriptor.color(), 'w'));
-    itDescriptor('Moving piece'          , descriptor => assert.deepEqual(descriptor.movingPiece(), 'k'));
-    itDescriptor('Moving colored piece'  , descriptor => assert.deepEqual(descriptor.movingColoredPiece(), 'wk'));
-    itDescriptor('Captured piece'        , descriptor => assert.throws(() => descriptor.capturedPiece(), exception.IllegalArgument));
-    itDescriptor('Captured colored piece', descriptor => assert.throws(() => descriptor.capturedColoredPiece(), exception.IllegalArgument));
-    itDescriptor('Rook from'             , descriptor => assert.deepEqual(descriptor.rookFrom(), 'h1'));
-    itDescriptor('Rook to'               , descriptor => assert.deepEqual(descriptor.rookTo(), 'f1'));
-    itDescriptor('En-passant square'     , descriptor => assert.throws(() => descriptor.enPassantSquare(), exception.IllegalArgument));
-    itDescriptor('Promotion'             , descriptor => assert.throws(() => descriptor.promotion(), exception.IllegalArgument));
-    itDescriptor('Colored promotion'     , descriptor => assert.throws(() => descriptor.coloredPromotion(), exception.IllegalArgument));
-    itDescriptor('To string'             , descriptor => assert.deepEqual(descriptor.toString(), 'e1g1O'));
-
-    /* eslint-enable */
+    doIt('Square from', descriptor => assert.deepEqual(descriptor.from(), 'e1'));
+    doIt('Square to', descriptor => assert.deepEqual(descriptor.to(), 'g1'));
+    doIt('Color', descriptor => assert.deepEqual(descriptor.color(), 'w'));
+    doIt('Moving piece', descriptor => assert.deepEqual(descriptor.movingPiece(), 'k'));
+    doIt('Moving colored piece', descriptor => assert.deepEqual(descriptor.movingColoredPiece(), 'wk'));
+    doIt('Captured piece', descriptor => assert.throws(() => descriptor.capturedPiece(), IllegalArgument));
+    doIt(
+        'Captured colored piece',
+        descriptor => assert.throws(() => descriptor.capturedColoredPiece(), IllegalArgument),
+    );
+    doIt('Rook from', descriptor => assert.deepEqual(descriptor.rookFrom(), 'h1'));
+    doIt('Rook to', descriptor => assert.deepEqual(descriptor.rookTo(), 'f1'));
+    doIt('En-passant square', descriptor => assert.throws(() => descriptor.enPassantSquare(), IllegalArgument));
+    doIt('Promotion', descriptor => assert.throws(() => descriptor.promotion(), IllegalArgument));
+    doIt('Colored promotion', descriptor => assert.throws(() => descriptor.coloredPromotion(), IllegalArgument));
+    doIt('To string', descriptor => assert.deepEqual(descriptor.toString(), 'e1g1O'));
 });
 
 
 describe('En-passant move', () => {
 
-    function itDescriptor(label, action) {
+    function doIt(label, action) {
         it(label, () => {
             const preDescriptor = makeDescriptor('g5', 'f6');
             assert.deepEqual(preDescriptor.status, 'regular');
@@ -184,36 +181,33 @@ describe('En-passant move', () => {
             action(descriptor);
         });
     }
+    const { IllegalArgument } = exception;
 
-    /* eslint-disable @stylistic/comma-spacing, @stylistic/no-multi-spaces */
+    doIt('Is descriptor?', testIsMoveDescriptor);
+    doIt('Is castling?', descriptor => assert.deepEqual(descriptor.isCastling(), false));
+    doIt('Is en-passant?', descriptor => assert.deepEqual(descriptor.isEnPassant(), true));
+    doIt('Is capture?', descriptor => assert.deepEqual(descriptor.isCapture(), true));
+    doIt('Is promotion?', descriptor => assert.deepEqual(descriptor.isPromotion(), false));
 
-    itDescriptor('Is descriptor?', testIsMoveDescriptor);
-    itDescriptor('Is castling?'  , descriptor => assert.deepEqual(descriptor.isCastling(), false));
-    itDescriptor('Is en-passant?', descriptor => assert.deepEqual(descriptor.isEnPassant(), true));
-    itDescriptor('Is capture?'   , descriptor => assert.deepEqual(descriptor.isCapture(), true));
-    itDescriptor('Is promotion?' , descriptor => assert.deepEqual(descriptor.isPromotion(), false));
-
-    itDescriptor('Square from'           , descriptor => assert.deepEqual(descriptor.from(), 'g5'));
-    itDescriptor('Square to'             , descriptor => assert.deepEqual(descriptor.to(), 'f6'));
-    itDescriptor('Color'                 , descriptor => assert.deepEqual(descriptor.color(), 'w'));
-    itDescriptor('Moving piece'          , descriptor => assert.deepEqual(descriptor.movingPiece(), 'p'));
-    itDescriptor('Moving colored piece'  , descriptor => assert.deepEqual(descriptor.movingColoredPiece(), 'wp'));
-    itDescriptor('Captured piece'        , descriptor => assert.deepEqual(descriptor.capturedPiece(), 'p'));
-    itDescriptor('Captured colored piece', descriptor => assert.deepEqual(descriptor.capturedColoredPiece(), 'bp'));
-    itDescriptor('Rook from'             , descriptor => assert.throws(() => descriptor.rookFrom(), exception.IllegalArgument));
-    itDescriptor('Rook to'               , descriptor => assert.throws(() => descriptor.rookTo(), exception.IllegalArgument));
-    itDescriptor('En-passant square'     , descriptor => assert.deepEqual(descriptor.enPassantSquare(), 'f5'));
-    itDescriptor('Promotion'             , descriptor => assert.throws(() => descriptor.promotion(), exception.IllegalArgument));
-    itDescriptor('Colored promotion'     , descriptor => assert.throws(() => descriptor.coloredPromotion(), exception.IllegalArgument));
-    itDescriptor('To string'             , descriptor => assert.deepEqual(descriptor.toString(), 'g5f6'));
-
-    /* eslint-enable */
+    doIt('Square from', descriptor => assert.deepEqual(descriptor.from(), 'g5'));
+    doIt('Square to', descriptor => assert.deepEqual(descriptor.to(), 'f6'));
+    doIt('Color', descriptor => assert.deepEqual(descriptor.color(), 'w'));
+    doIt('Moving piece', descriptor => assert.deepEqual(descriptor.movingPiece(), 'p'));
+    doIt('Moving colored piece', descriptor => assert.deepEqual(descriptor.movingColoredPiece(), 'wp'));
+    doIt('Captured piece', descriptor => assert.deepEqual(descriptor.capturedPiece(), 'p'));
+    doIt('Captured colored piece', descriptor => assert.deepEqual(descriptor.capturedColoredPiece(), 'bp'));
+    doIt('Rook from', descriptor => assert.throws(() => descriptor.rookFrom(), IllegalArgument));
+    doIt('Rook to', descriptor => assert.throws(() => descriptor.rookTo(), IllegalArgument));
+    doIt('En-passant square', descriptor => assert.deepEqual(descriptor.enPassantSquare(), 'f5'));
+    doIt('Promotion', descriptor => assert.throws(() => descriptor.promotion(), IllegalArgument));
+    doIt('Colored promotion', descriptor => assert.throws(() => descriptor.coloredPromotion(), IllegalArgument));
+    doIt('To string', descriptor => assert.deepEqual(descriptor.toString(), 'g5f6'));
 });
 
 
 describe('Promotion move', () => {
 
-    function itDescriptor(label, action) {
+    function doIt(label, action) {
         it(label, () => {
             const preDescriptor = makeDescriptor('a7', 'a8');
             assert.deepEqual(preDescriptor.status, 'promotion');
@@ -221,36 +215,36 @@ describe('Promotion move', () => {
             action(descriptor);
         });
     }
+    const { IllegalArgument } = exception;
 
-    /* eslint-disable @stylistic/comma-spacing, @stylistic/no-multi-spaces */
+    doIt('Is descriptor?', testIsMoveDescriptor);
+    doIt('Is castling?', descriptor => assert.deepEqual(descriptor.isCastling(), false));
+    doIt('Is en-passant?', descriptor => assert.deepEqual(descriptor.isEnPassant(), false));
+    doIt('Is capture?', descriptor => assert.deepEqual(descriptor.isCapture(), false));
+    doIt('Is promotion?', descriptor => assert.deepEqual(descriptor.isPromotion(), true));
 
-    itDescriptor('Is descriptor?', testIsMoveDescriptor);
-    itDescriptor('Is castling?'  , descriptor => assert.deepEqual(descriptor.isCastling(), false));
-    itDescriptor('Is en-passant?', descriptor => assert.deepEqual(descriptor.isEnPassant(), false));
-    itDescriptor('Is capture?'   , descriptor => assert.deepEqual(descriptor.isCapture(), false));
-    itDescriptor('Is promotion?' , descriptor => assert.deepEqual(descriptor.isPromotion(), true));
-
-    itDescriptor('Square from'           , descriptor => assert.deepEqual(descriptor.from(), 'a7'));
-    itDescriptor('Square to'             , descriptor => assert.deepEqual(descriptor.to(), 'a8'));
-    itDescriptor('Color'                 , descriptor => assert.deepEqual(descriptor.color(), 'w'));
-    itDescriptor('Moving piece'          , descriptor => assert.deepEqual(descriptor.movingPiece(), 'p'));
-    itDescriptor('Moving colored piece'  , descriptor => assert.deepEqual(descriptor.movingColoredPiece(), 'wp'));
-    itDescriptor('Captured piece'        , descriptor => assert.throws(() => descriptor.capturedPiece(), exception.IllegalArgument));
-    itDescriptor('Captured colored piece', descriptor => assert.throws(() => descriptor.capturedColoredPiece(), exception.IllegalArgument));
-    itDescriptor('Rook from'             , descriptor => assert.throws(() => descriptor.rookFrom(), exception.IllegalArgument));
-    itDescriptor('Rook to'               , descriptor => assert.throws(() => descriptor.rookTo(), exception.IllegalArgument));
-    itDescriptor('En-passant square'     , descriptor => assert.throws(() => descriptor.enPassantSquare(), exception.IllegalArgument));
-    itDescriptor('Promotion'             , descriptor => assert.deepEqual(descriptor.promotion(), 'q'));
-    itDescriptor('Colored promotion'     , descriptor => assert.deepEqual(descriptor.coloredPromotion(), 'wq'));
-    itDescriptor('To string'             , descriptor => assert.deepEqual(descriptor.toString(), 'a7a8Q'));
-
-    /* eslint-enable */
+    doIt('Square from', descriptor => assert.deepEqual(descriptor.from(), 'a7'));
+    doIt('Square to', descriptor => assert.deepEqual(descriptor.to(), 'a8'));
+    doIt('Color', descriptor => assert.deepEqual(descriptor.color(), 'w'));
+    doIt('Moving piece', descriptor => assert.deepEqual(descriptor.movingPiece(), 'p'));
+    doIt('Moving colored piece', descriptor => assert.deepEqual(descriptor.movingColoredPiece(), 'wp'));
+    doIt('Captured piece', descriptor => assert.throws(() => descriptor.capturedPiece(), IllegalArgument));
+    doIt(
+        'Captured colored piece',
+        descriptor => assert.throws(() => descriptor.capturedColoredPiece(), IllegalArgument),
+    );
+    doIt('Rook from', descriptor => assert.throws(() => descriptor.rookFrom(), IllegalArgument));
+    doIt('Rook to', descriptor => assert.throws(() => descriptor.rookTo(), IllegalArgument));
+    doIt('En-passant square', descriptor => assert.throws(() => descriptor.enPassantSquare(), IllegalArgument));
+    doIt('Promotion', descriptor => assert.deepEqual(descriptor.promotion(), 'q'));
+    doIt('Colored promotion', descriptor => assert.deepEqual(descriptor.coloredPromotion(), 'wq'));
+    doIt('To string', descriptor => assert.deepEqual(descriptor.toString(), 'a7a8Q'));
 });
 
 
 describe('Promotion move with capture', () => {
 
-    function itDescriptor(label, action) {
+    function doIt(label, action) {
         it(label, () => {
             const preDescriptor = makeDescriptor('a7', 'b8');
             assert.deepEqual(preDescriptor.status, 'promotion');
@@ -258,28 +252,25 @@ describe('Promotion move with capture', () => {
             action(descriptor);
         });
     }
+    const { IllegalArgument } = exception;
 
-    /* eslint-disable @stylistic/comma-spacing, @stylistic/no-multi-spaces */
+    doIt('Is descriptor?', testIsMoveDescriptor);
+    doIt('Is castling?', descriptor => assert.deepEqual(descriptor.isCastling(), false));
+    doIt('Is en-passant?', descriptor => assert.deepEqual(descriptor.isEnPassant(), false));
+    doIt('Is capture?', descriptor => assert.deepEqual(descriptor.isCapture(), true));
+    doIt('Is promotion?', descriptor => assert.deepEqual(descriptor.isPromotion(), true));
 
-    itDescriptor('Is descriptor?', testIsMoveDescriptor);
-    itDescriptor('Is castling?'  , descriptor => assert.deepEqual(descriptor.isCastling(), false));
-    itDescriptor('Is en-passant?', descriptor => assert.deepEqual(descriptor.isEnPassant(), false));
-    itDescriptor('Is capture?'   , descriptor => assert.deepEqual(descriptor.isCapture(), true));
-    itDescriptor('Is promotion?' , descriptor => assert.deepEqual(descriptor.isPromotion(), true));
-
-    itDescriptor('Square from'           , descriptor => assert.deepEqual(descriptor.from(), 'a7'));
-    itDescriptor('Square to'             , descriptor => assert.deepEqual(descriptor.to(), 'b8'));
-    itDescriptor('Color'                 , descriptor => assert.deepEqual(descriptor.color(), 'w'));
-    itDescriptor('Moving piece'          , descriptor => assert.deepEqual(descriptor.movingPiece(), 'p'));
-    itDescriptor('Moving colored piece'  , descriptor => assert.deepEqual(descriptor.movingColoredPiece(), 'wp'));
-    itDescriptor('Captured piece'        , descriptor => assert.deepEqual(descriptor.capturedPiece(), 'n'));
-    itDescriptor('Captured colored piece', descriptor => assert.deepEqual(descriptor.capturedColoredPiece(), 'bn'));
-    itDescriptor('Rook from'             , descriptor => assert.throws(() => descriptor.rookFrom(), exception.IllegalArgument));
-    itDescriptor('Rook to'               , descriptor => assert.throws(() => descriptor.rookTo(), exception.IllegalArgument));
-    itDescriptor('En-passant square'     , descriptor => assert.throws(() => descriptor.enPassantSquare(), exception.IllegalArgument));
-    itDescriptor('Promotion'             , descriptor => assert.deepEqual(descriptor.promotion(), 'r'));
-    itDescriptor('Colored promotion'     , descriptor => assert.deepEqual(descriptor.coloredPromotion(), 'wr'));
-    itDescriptor('To string'             , descriptor => assert.deepEqual(descriptor.toString(), 'a7b8R'));
-
-    /* eslint-enable */
+    doIt('Square from', descriptor => assert.deepEqual(descriptor.from(), 'a7'));
+    doIt('Square to', descriptor => assert.deepEqual(descriptor.to(), 'b8'));
+    doIt('Color', descriptor => assert.deepEqual(descriptor.color(), 'w'));
+    doIt('Moving piece', descriptor => assert.deepEqual(descriptor.movingPiece(), 'p'));
+    doIt('Moving colored piece', descriptor => assert.deepEqual(descriptor.movingColoredPiece(), 'wp'));
+    doIt('Captured piece', descriptor => assert.deepEqual(descriptor.capturedPiece(), 'n'));
+    doIt('Captured colored piece', descriptor => assert.deepEqual(descriptor.capturedColoredPiece(), 'bn'));
+    doIt('Rook from', descriptor => assert.throws(() => descriptor.rookFrom(), IllegalArgument));
+    doIt('Rook to', descriptor => assert.throws(() => descriptor.rookTo(), IllegalArgument));
+    doIt('En-passant square', descriptor => assert.throws(() => descriptor.enPassantSquare(), IllegalArgument));
+    doIt('Promotion', descriptor => assert.deepEqual(descriptor.promotion(), 'r'));
+    doIt('Colored promotion', descriptor => assert.deepEqual(descriptor.coloredPromotion(), 'wr'));
+    doIt('To string', descriptor => assert.deepEqual(descriptor.toString(), 'a7b8R'));
 });

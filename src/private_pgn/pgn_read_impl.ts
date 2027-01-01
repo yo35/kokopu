@@ -110,7 +110,15 @@ interface InitialPositionFactory {
 }
 
 
-function processHeader(stream: TokenStream, game: Game, factory: InitialPositionFactory, key: string, value: string, valueCharacterIndex: number, valueLineIndex: number) {
+function processHeader(
+    stream: TokenStream,
+    game: Game,
+    factory: InitialPositionFactory,
+    key: string,
+    value: string,
+    valueCharacterIndex: number,
+    valueLineIndex: number,
+) {
     value = value.trim();
     switch (key) {
         case 'White': game.playerName('w', parseNullableHeader(value)); break;
@@ -159,7 +167,8 @@ function processHeader(stream: TokenStream, game: Game, factory: InitialPosition
 
 function initializeInitialPosition(stream: TokenStream, game: Game, factory: InitialPositionFactory) {
 
-    // If a FEN header has been encountered, set-up the initial position with it, taking the optional variant into account.
+    // If a FEN header has been encountered, set-up the initial position with it,
+    // taking the optional variant into account.
     if (factory.fen !== undefined) {
         try {
             const position = factory.variant === undefined ? new Position() : new Position(factory.variant, 'empty');
@@ -169,7 +178,13 @@ function initializeInitialPosition(stream: TokenStream, game: Game, factory: Ini
         catch (error) {
             // istanbul ignore else
             if (error instanceof InvalidFEN) {
-                throw new InvalidPGN(stream.text(), factory.fenTokenCharacterIndex!, factory.fenTokenLineIndex!, i18n.INVALID_FEN_IN_PGN_TEXT, error.message);
+                throw new InvalidPGN(
+                    stream.text(),
+                    factory.fenTokenCharacterIndex!,
+                    factory.fenTokenLineIndex!,
+                    i18n.INVALID_FEN_IN_PGN_TEXT,
+                    error.message,
+                );
             }
             else {
                 throw error;
@@ -184,12 +199,18 @@ function initializeInitialPosition(stream: TokenStream, game: Game, factory: Ini
             game.initialPosition(position, 1);
         }
         else {
-            throw new InvalidPGN(stream.text(), factory.variantTokenCharacterIndex!, factory.variantTokenLineIndex!, i18n.VARIANT_WITHOUT_FEN, factory.variant);
+            throw new InvalidPGN(
+                stream.text(),
+                factory.variantTokenCharacterIndex!,
+                factory.variantTokenLineIndex!,
+                i18n.VARIANT_WITHOUT_FEN,
+                factory.variant,
+            );
         }
     }
 
-    // If neither a variant header nor a FEN header has been encountered, nothing to do (the default initial position as defined in the `Game` object
-    // is the right one).
+    // If neither a variant header nor a FEN header has been encountered, nothing to do
+    // (the default initial position as defined in the `Game` object is the right one).
 }
 
 
@@ -203,7 +224,7 @@ function doParseGame(stream: TokenStream) {
     let endOfGameEncountered = false;
     let atLeastOneTokenFound = false;
     let node: Node | Variation | null = null; // current node (or variation) to which the next move should be appended
-    const nodeStack: (Node | Variation)[] = []; // when starting a variation, its parent node (btw., always a "true" node, not a variation) is stacked here
+    const nodeStack: (Node | Variation)[] = []; // when starting a variation, its parent node is stacked here
     const initialPositionFactory: InitialPositionFactory = {};
 
     // Token loop
@@ -222,22 +243,50 @@ function doParseGame(stream: TokenStream) {
             // Header
             case TokenType.BEGIN_HEADER: {
                 if (node !== null) {
-                    throw new InvalidPGN(stream.text(), stream.tokenCharacterIndex(), stream.tokenLineIndex(), i18n.UNEXPECTED_PGN_HEADER);
+                    throw new InvalidPGN(
+                        stream.text(),
+                        stream.tokenCharacterIndex(),
+                        stream.tokenLineIndex(),
+                        i18n.UNEXPECTED_PGN_HEADER,
+                    );
                 }
                 if (!stream.consumeToken() || stream.token() !== TokenType.HEADER_ID) {
-                    throw new InvalidPGN(stream.text(), stream.tokenCharacterIndex(), stream.tokenLineIndex(), i18n.MISSING_PGN_HEADER_ID);
+                    throw new InvalidPGN(
+                        stream.text(),
+                        stream.tokenCharacterIndex(),
+                        stream.tokenLineIndex(),
+                        i18n.MISSING_PGN_HEADER_ID,
+                    );
                 }
                 const headerId = stream.tokenValue<string>();
                 if (!stream.consumeToken() || stream.token() !== TokenType.HEADER_VALUE) {
-                    throw new InvalidPGN(stream.text(), stream.tokenCharacterIndex(), stream.tokenLineIndex(), i18n.MISSING_PGN_HEADER_VALUE);
+                    throw new InvalidPGN(
+                        stream.text(),
+                        stream.tokenCharacterIndex(),
+                        stream.tokenLineIndex(),
+                        i18n.MISSING_PGN_HEADER_VALUE,
+                    );
                 }
                 const headerValue = stream.tokenValue<string>();
                 const headerValueCharacterIndex = stream.tokenCharacterIndex();
                 const headerValueLineIndex = stream.tokenLineIndex();
                 if (!stream.consumeToken() || stream.token() !== TokenType.END_HEADER) {
-                    throw new InvalidPGN(stream.text(), stream.tokenCharacterIndex(), stream.tokenLineIndex(), i18n.MISSING_END_OF_PGN_HEADER);
+                    throw new InvalidPGN(
+                        stream.text(),
+                        stream.tokenCharacterIndex(),
+                        stream.tokenLineIndex(),
+                        i18n.MISSING_END_OF_PGN_HEADER,
+                    );
                 }
-                processHeader(stream, game, initialPositionFactory, headerId, headerValue, headerValueCharacterIndex, headerValueLineIndex);
+                processHeader(
+                    stream,
+                    game,
+                    initialPositionFactory,
+                    headerId,
+                    headerValue,
+                    headerValueCharacterIndex,
+                    headerValueLineIndex,
+                );
                 break;
             }
 
@@ -253,7 +302,14 @@ function doParseGame(stream: TokenStream) {
                 catch (error) {
                     // istanbul ignore else
                     if (error instanceof InvalidNotation) {
-                        throw new InvalidPGN(stream.text(), stream.tokenCharacterIndex(), stream.tokenLineIndex(), i18n.INVALID_MOVE_IN_PGN_TEXT, error.notation, error.message);
+                        throw new InvalidPGN(
+                            stream.text(),
+                            stream.tokenCharacterIndex(),
+                            stream.tokenLineIndex(),
+                            i18n.INVALID_MOVE_IN_PGN_TEXT,
+                            error.notation,
+                            error.message,
+                        );
                     }
                     else {
                         throw error;
@@ -274,7 +330,9 @@ function doParseGame(stream: TokenStream) {
                 }
                 if (comment !== undefined) {
                     if (node!.comment() === undefined) {
-                        const isLongComment = node instanceof Variation ? stream.emptyLineAfterToken() : stream.emptyLineBeforeToken();
+                        const isLongComment = node instanceof Variation ?
+                            stream.emptyLineAfterToken() :
+                            stream.emptyLineBeforeToken();
                         node!.comment(comment, isLongComment);
                     }
                     else { // Concatenate the current comment to the previous one, if any.
@@ -288,7 +346,12 @@ function doParseGame(stream: TokenStream) {
             // Begin of variation
             case TokenType.BEGIN_VARIATION:
                 if (node instanceof Variation) {
-                    throw new InvalidPGN(stream.text(), stream.tokenCharacterIndex(), stream.tokenLineIndex(), i18n.UNEXPECTED_BEGIN_OF_VARIATION);
+                    throw new InvalidPGN(
+                        stream.text(),
+                        stream.tokenCharacterIndex(),
+                        stream.tokenLineIndex(),
+                        i18n.UNEXPECTED_BEGIN_OF_VARIATION,
+                    );
                 }
                 nodeStack.push(node!);
                 node = (node! as Node).addVariation(stream.emptyLineBeforeToken());
@@ -297,7 +360,12 @@ function doParseGame(stream: TokenStream) {
             // End of variation
             case TokenType.END_VARIATION:
                 if (nodeStack.length === 0) {
-                    throw new InvalidPGN(stream.text(), stream.tokenCharacterIndex(), stream.tokenLineIndex(), i18n.UNEXPECTED_END_OF_VARIATION);
+                    throw new InvalidPGN(
+                        stream.text(),
+                        stream.tokenCharacterIndex(),
+                        stream.tokenLineIndex(),
+                        i18n.UNEXPECTED_END_OF_VARIATION,
+                    );
                 }
                 node = nodeStack.pop()!;
                 break;
@@ -310,14 +378,24 @@ function doParseGame(stream: TokenStream) {
 
             // Something unexpected...
             default:
-                throw new InvalidPGN(stream.text(), stream.tokenCharacterIndex(), stream.tokenLineIndex(), i18n.INVALID_PGN_TOKEN);
+                throw new InvalidPGN(
+                    stream.text(),
+                    stream.tokenCharacterIndex(),
+                    stream.tokenLineIndex(),
+                    i18n.INVALID_PGN_TOKEN,
+                );
 
         } // switch(stream.token())
 
     } // while(stream.consumeToken())
 
     if (nodeStack.length !== 0) {
-        throw new InvalidPGN(stream.text(), stream.tokenCharacterIndex(), stream.tokenLineIndex(), i18n.UNEXPECTED_END_OF_GAME);
+        throw new InvalidPGN(
+            stream.text(),
+            stream.tokenCharacterIndex(),
+            stream.tokenLineIndex(),
+            i18n.UNEXPECTED_END_OF_GAME,
+        );
     }
     else {
         return { game: game, atLeastOneTokenFound: atLeastOneTokenFound };

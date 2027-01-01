@@ -68,7 +68,8 @@ function run(fen, minDepth, maxDepth, verbose) {
             'Depth: ' + align(depth, 2) + sep +
             'Nodes: ' + align(nodes, 10) + sep +
             'Duration: ' + align(duration, 8) + ' ms' + sep +
-            'Speed: ' + align(Number.isFinite(speed) ? speed.toFixed(1) : '--', 7) + ' kN/s');
+            'Speed: ' + align(Number.isFinite(speed) ? speed.toFixed(1) : '--', 7) + ' kN/s',
+        );
     }
 
     console.log('Initial position is: ' + initialPos.fen());

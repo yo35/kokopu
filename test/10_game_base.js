@@ -635,20 +635,50 @@ describe('FindById with aliases', () => {
 
             const result = game.findById(idAlias);
             assert.deepEqual(result.id(), expectedId);
-            assert.deepEqual(result instanceof Variation ? result.initialPosition().fen() : result.position().fen(), expectedFEN);
+            assert.deepEqual(
+                result instanceof Variation ? result.initialPosition().fen() : result.position().fen(),
+                expectedFEN,
+            );
 
             const result2 = game.findById(idAlias, true);
             assert.deepEqual(result2.id(), expectedId);
-            assert.deepEqual(result2 instanceof Variation ? result2.initialPosition().fen() : result2.position().fen(), expectedFEN);
+            assert.deepEqual(
+                result2 instanceof Variation ? result2.initialPosition().fen() : result2.position().fen(),
+                expectedFEN,
+            );
 
             assert.deepEqual(game.findById(idAlias, false), undefined);
         });
     }
 
-    itFindIdAlias('End of main line', buildGame, 'end', '3w', 'r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 0 1');
-    itFindIdAlias('End of sub-variation', buildGame, '1b-v1-end', '1b-v1-2w', 'rnbqkbnr/pppp1ppp/4p3/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 1');
-    itFindIdAlias('End of empty sub-variation', buildGame, '1b-v0-end', '1b-v0-start', 'rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1');
-    itFindIdAlias('End of empty main line', () => new Game(), 'end', 'start', 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1');
+    itFindIdAlias(
+        'End of main line',
+        buildGame,
+        'end',
+        '3w',
+        'r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 0 1',
+    );
+    itFindIdAlias(
+        'End of sub-variation',
+        buildGame,
+        '1b-v1-end',
+        '1b-v1-2w',
+        'rnbqkbnr/pppp1ppp/4p3/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 1',
+    );
+    itFindIdAlias(
+        'End of empty sub-variation',
+        buildGame,
+        '1b-v0-end',
+        '1b-v0-start',
+        'rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1',
+    );
+    itFindIdAlias(
+        'End of empty main line',
+        () => new Game(),
+        'end',
+        'start',
+        'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',
+    );
 });
 
 
@@ -667,7 +697,10 @@ describe('Following ID', () => {
             // Check current node.
             let index = 0;
             for (const previousNodeOrVariation of previousNodesOrVariation) {
-                assert.deepEqual(previousNodeOrVariation.followingId(previousNodesOrVariation.length - index), currentNode.id());
+                assert.deepEqual(
+                    previousNodeOrVariation.followingId(previousNodesOrVariation.length - index),
+                    currentNode.id(),
+                );
                 ++index;
             }
             assert.deepEqual(currentNode.followingId(0), currentNode.id());

@@ -45,10 +45,13 @@ export abstract class AbstractNode {
     abstract id(): string;
 
     /**
-     * Identifier of the {@link Node} that arise after playing `distance` moves starting from the current {@link Node} or {@link Variation}.
+     * Identifier of the {@link Node} that arise after playing `distance` moves starting from
+     * the current {@link Node} or {@link Variation}.
      *
-     * REMARK: the ID returned by this method may not correspond to an existing {@link Node} if the underlying variation is not long enough.
-     * Still, in that case, the returned ID is always properly formed, and could correspond to a valid node later if the variation is extended.
+     * REMARK: the ID returned by this method may not correspond to an existing {@link Node}
+     * if the underlying variation is not long enough.
+     * Still, in that case, the returned ID is always properly formed, and could correspond to a valid node later
+     * if the variation is extended.
      *
      * If `distance` is 0, this method returns the same result as {@link AbstractNode.id}.
      *
@@ -62,34 +65,40 @@ export abstract class AbstractNode {
     abstract isVariation(): boolean;
 
     /**
-     * [NAG](https://en.wikipedia.org/wiki/Numeric_Annotation_Glyphs)s associated to the current node or variation.
+     * [NAG](https://en.wikipedia.org/wiki/Numeric_Annotation_Glyphs)s
+     * associated to the current node or variation.
      *
      * @returns array sorted in increasing order.
      */
     abstract nags(): number[];
 
     /**
-     * Check whether the current node or variation has the given [NAG](https://en.wikipedia.org/wiki/Numeric_Annotation_Glyphs) or not.
+     * Check whether the current node or variation has the given
+     * [NAG](https://en.wikipedia.org/wiki/Numeric_Annotation_Glyphs) or not.
      */
     abstract hasNag(nag: number): boolean;
 
     /**
-     * Add the given [NAG](https://en.wikipedia.org/wiki/Numeric_Annotation_Glyphs) to the current node or variation.
+     * Add the given [NAG](https://en.wikipedia.org/wiki/Numeric_Annotation_Glyphs)
+     * to the current node or variation.
      */
     abstract addNag(nag: number): void;
 
     /**
-     * Remove the given [NAG](https://en.wikipedia.org/wiki/Numeric_Annotation_Glyphs) from the current node or variation.
+     * Remove the given [NAG](https://en.wikipedia.org/wiki/Numeric_Annotation_Glyphs)
+     * from the current node or variation.
      */
     abstract removeNag(nag: number): void;
 
     /**
-     * Remove all the [NAG](https://en.wikipedia.org/wiki/Numeric_Annotation_Glyphs)s from the current node or variation.
+     * Remove all the [NAG](https://en.wikipedia.org/wiki/Numeric_Annotation_Glyphs)s
+     * from the current node or variation.
      */
     abstract clearNags(): void;
 
     /**
-     * Remove from the the current node or variation the [NAG](https://en.wikipedia.org/wiki/Numeric_Annotation_Glyphs)s
+     * Remove from the the current node or variation the
+     * [NAG](https://en.wikipedia.org/wiki/Numeric_Annotation_Glyphs)s
      * for which the given filter evaluates to `false` (and keep those for which it evaluates to `true`).
      */
     abstract filterNags(filter: (nag: number) => boolean): void;
@@ -131,8 +140,8 @@ export abstract class AbstractNode {
     abstract clearTags(): void;
 
     /**
-     * Remove from the the current node or variation the key-value tag pairs for which the given filter evaluates to `false`
-     * (and keep those for which it evaluates to `true`).
+     * Remove from the the current node or variation the key-value tag pairs for which
+     * the given filter evaluates to `false` (and keep those for which it evaluates to `true`).
      *
      * @see {@link AbstractNode.tags} for more details on tags.
      */
@@ -163,9 +172,11 @@ export abstract class AbstractNode {
      *
      * If there are some pre-existing subsequent nodes, they are all erased.
      *
-     * @param move - [SAN](https://en.wikipedia.org/wiki/Algebraic_notation_(chess)) representation of the move, or `'--'` for a null-move.
+     * @param move - [SAN](https://en.wikipedia.org/wiki/Algebraic_notation_(chess))
+     *               representation of the move, or `'--'` for a null-move.
      * @returns The newly created {@link Node}.
-     * @throws {@link exception.InvalidNotation} if the move notation cannot be parsed, or if the parsed move would correspond to an illegal move.
+     * @throws {@link exception.InvalidNotation} if the move notation cannot be parsed, or if the parsed move
+     *                                           would correspond to an illegal move.
      */
     abstract play(move: string): Node;
 }
@@ -212,7 +223,8 @@ export abstract class Node extends AbstractNode {
      * [SAN](https://en.wikipedia.org/wiki/Algebraic_notation_(chess))-like representation of the move
      * associated to the current node (or `'--'` for a null-move).
      *
-     * Here, chess pieces are represented with their respective unicode character, instead of the first letter of their English name.
+     * Here, chess pieces are represented with their respective unicode character,
+     * instead of the first letter of their English name.
      */
     abstract figurineNotation(): string;
 
@@ -227,9 +239,11 @@ export abstract class Node extends AbstractNode {
     abstract position(): Position;
 
     /**
-     * [FEN](https://en.wikipedia.org/wiki/Forsyth%E2%80%93Edwards_Notation) representation of the chess position after the current move.
+     * [FEN](https://en.wikipedia.org/wiki/Forsyth%E2%80%93Edwards_Notation)
+     * representation of the chess position after the current move.
      *
-     * The fifty-move clock and full-move number are set according to the underlying game in the string returned by this method.
+     * The fifty-move clock and full-move number are set according to the underlying game
+     * in the string returned by this method.
      */
     abstract fen(): string;
 
@@ -254,19 +268,21 @@ export abstract class Node extends AbstractNode {
     abstract variations(): Variation[];
 
     /**
-     * Erase all the moves before the one on the current {@link Node}: after that, {@link Node.parentVariation} returns the
-     * {@link Game.mainVariation | main variation} of the parent {@link Game}, and the current node is the first node of this variation.
+     * Erase all the moves before the one on the current {@link Node}: after that,
+     * {@link Node.parentVariation} returns the {@link Game.mainVariation | main variation}
+     * of the parent {@link Game}, and the current node is the first node of this variation.
      *
-     * This method modifies the {@link Game.initialPosition | initial position} and {@link Game.initialFullMoveNumber | initial full-move number}
-     * of the parent {@link Game}.
+     * This method modifies the {@link Game.initialPosition | initial position} and
+     * {@link Game.initialFullMoveNumber | initial full-move number} of the parent {@link Game}.
      */
     abstract removePrecedingMoves(): void;
 
     /**
-     * Erase all the moves after the one on the current {@link Node}: after that, {@link Node.next} returns `undefined`.
+     * Erase all the moves after the one on the current {@link Node}: after that,
+     * {@link Node.next} returns `undefined`.
      *
-     * If the current {@link Node} is already the last one in its variation (i.e. if {@link Node.next} returns `undefined` already),
-     * nothing happens.
+     * If the current {@link Node} is already the last one in its variation
+     * (i.e. if {@link Node.next} returns `undefined` already), nothing happens.
      */
     abstract removeFollowingMoves(): void;
 
@@ -280,25 +296,30 @@ export abstract class Node extends AbstractNode {
     /**
      * Remove the variation corresponding to the given index.
      *
-     * @param variationIndex - Index of the variation to remove (must be such that `0 <= variationIndex < thisNode.variations().length`).
+     * @param variationIndex - Index of the variation to remove (must be such that
+     *                         `0 <= variationIndex < thisNode.variations().length`).
      */
     abstract removeVariation(variationIndex: number): void;
 
     /**
      * Change the order of the variations by swapping the two variations corresponding to the given indexes.
      *
-     * @param variationIndex1 - Index of one variation to swap (must be such that `0 <= variationIndex1 < thisNode.variations().length`).
-     * @param variationIndex2 - Index of the other variation to swap (must be such that `0 <= variationIndex2 < thisNode.variations().length`).
+     * @param variationIndex1 - Index of one variation to swap (must be such that
+     *                          `0 <= variationIndex1 < thisNode.variations().length`).
+     * @param variationIndex2 - Index of the other variation to swap (must be such that
+     *                          `0 <= variationIndex2 < thisNode.variations().length`).
      */
     abstract swapVariations(variationIndex1: number, variationIndex2: number): void;
 
     /**
-     * Replace the move on the current node (and the following ones, if any) by the moves of the variation corresponding to the given index,
-     * and create a new variation with the move on the current node and its successors.
+     * Replace the move on the current node (and the following ones, if any) by the moves
+     * of the variation corresponding to the given index, and create a new variation
+     * with the move on the current node and its successors.
      *
      * WARNING: the promoted variation must NOT be empty (otherwise an exception is thrown).
      *
-     * @param variationIndex - Index of the variation to promote (must be such that `0 <= variationIndex < thisNode.variations().length`).
+     * @param variationIndex - Index of the variation to promote (must be such that
+     *                         `0 <= variationIndex < thisNode.variations().length`).
      */
     abstract promoteVariation(variationIndex: number): void;
 
@@ -356,7 +377,8 @@ export abstract class Variation extends AbstractNode {
     abstract plyCount(): number;
 
     /**
-     * Whether the current variation is considered as a "long" variation, i.e. a variation that should be displayed in an isolated block.
+     * Whether the current variation is considered as a "long" variation,
+     * i.e. a variation that should be displayed in an isolated block.
      */
     abstract isLongVariation(): boolean;
 
@@ -366,14 +388,17 @@ export abstract class Variation extends AbstractNode {
     abstract initialPosition(): Position;
 
     /**
-     * [FEN](https://en.wikipedia.org/wiki/Forsyth%E2%80%93Edwards_Notation) representation of the chess position at the beginning of the variation.
+     * [FEN](https://en.wikipedia.org/wiki/Forsyth%E2%80%93Edwards_Notation)
+     * representation of the chess position at the beginning of the variation.
      *
-     * The fifty-move clock and full-move number are set according to the underlying game in the string returned by this method.
+     * The fifty-move clock and full-move number are set according to the underlying game
+     * in the string returned by this method.
      */
     abstract initialFEN(): string;
 
     /**
-     * Number of half-moves since the last pawn move or capture at the beginning of the variation (see {@link Node.fiftyMoveClock}).
+     * Number of half-moves since the last pawn move or capture at the beginning of the variation
+     * (see {@link Node.fiftyMoveClock}).
      */
     abstract initialFiftyMoveClock(): number;
 
@@ -388,9 +413,11 @@ export abstract class Variation extends AbstractNode {
     abstract finalPosition(): Position;
 
     /**
-     * [FEN](https://en.wikipedia.org/wiki/Forsyth%E2%80%93Edwards_Notation) representation of the chess position at the end of the variation.
+     * [FEN](https://en.wikipedia.org/wiki/Forsyth%E2%80%93Edwards_Notation)
+     * representation of the chess position at the end of the variation.
      *
-     * The fifty-move clock and full-move number are set according to the underlying game in the string returned by this method.
+     * The fifty-move clock and full-move number are set according to the underlying game
+     * in the string returned by this method.
      */
     abstract finalFEN(): string;
 

@@ -52,7 +52,8 @@ export abstract class Database {
      * Return the game corresponding to the given index.
      *
      * @param gameIndex - Must be between 0 inclusive and {@link Database.gameCount} exclusive.
-     * @throws {@link exception.InvalidPGN} if the corresponding game cannot be parsed, or if the given game index is larger than the number of games in the underlying PGN data.
+     * @throws {@link exception.InvalidPGN} if the corresponding game cannot be parsed, or if the given game index
+     *                                      is larger than the number of games in the underlying PGN data.
      */
     game(gameIndex: number): Game {
         if (!isValidGameIndex(gameIndex)) {
@@ -62,8 +63,8 @@ export abstract class Database {
     }
 
     /**
-     * Return an [Iterable](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Iteration_protocols) object allowing to iterate over
-     * all the (valid) games within the database.
+     * Return an [Iterable](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Iteration_protocols)
+     * object allowing to iterate over all the (valid) games within the database.
      *
      * Example, to print the ASCII representation of all the games within a database:
      * ```
@@ -73,8 +74,10 @@ export abstract class Database {
      * }
      * ```
      *
-     * If the database contains some games that cannot be parsed (i.e. games for which the method {@link Database.game} would throw a {@link exception.InvalidPGN} exception),
-     * those games are ignored during the iteration. WARNING: for this reason, the number of games returned by the iterator may be lower than {@link Database.gameCount}.
+     * If the database contains some games that cannot be parsed (i.e. games for which the method {@link Database.game}
+     * would throw a {@link exception.InvalidPGN} exception), those games are ignored during the iteration.
+     * WARNING: for this reason, the number of games returned by the iterator may be lower than
+     * {@link Database.gameCount}.
      */
     games(): Iterable<Game> {
         const gameCount = this.doGameCount();

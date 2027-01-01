@@ -87,8 +87,12 @@ function writeOptionalIntegerHeader(key: string, value: number | undefined) {
 /**
  * @returns `true` if the move number of the next move must be written.
  */
-function writeAnnotations(node: AbstractNode, skipLineAfterCommentIfLong: boolean,
-    pushToken: (token: string, avoidSpaceBefore: boolean, avoidSpaceAfter: boolean) => void, skipLine: () => void): boolean {
+function writeAnnotations(
+    node: AbstractNode,
+    skipLineAfterCommentIfLong: boolean,
+    pushToken: (token: string, avoidSpaceBefore: boolean, avoidSpaceAfter: boolean) => void,
+    skipLine: () => void,
+): boolean {
 
     // NAGs
     for (const nag of node.nags()) {
@@ -106,7 +110,8 @@ function writeAnnotations(node: AbstractNode, skipLineAfterCommentIfLong: boolea
     const tagValues = new Map<string, string>();
     let nonEmptyTagFound = false;
     for (const tagKey of tags) {
-        const tagValue = trimAndCollapseSpaces(node.tag(tagKey)!.replace(/[[\]]/g, '')); // Square-brackets are erased in tag values in PGN.
+        // Square-brackets are erased in tag values in PGN.
+        const tagValue = trimAndCollapseSpaces(node.tag(tagKey)!.replace(/[[\]]/g, ''));
         if (tagValue) {
             tagValues.set(tagKey, tagValue);
             nonEmptyTagFound = true;
@@ -145,8 +150,13 @@ function writeAnnotations(node: AbstractNode, skipLineAfterCommentIfLong: boolea
 /**
  * @returns `true` if the move number of the next move must be written.
  */
-function writeNode(node: Node, forceMoveNumber: boolean, isMainVariation: boolean,
-    pushToken: (token: string, avoidSpaceBefore: boolean, avoidSpaceAfter: boolean) => void, skipLine: () => void): boolean {
+function writeNode(
+    node: Node,
+    forceMoveNumber: boolean,
+    isMainVariation: boolean,
+    pushToken: (token: string, avoidSpaceBefore: boolean, avoidSpaceAfter: boolean) => void,
+    skipLine: () => void,
+): boolean {
 
     if (node.moveColor() === 'w') {
         pushToken(node.fullMoveNumber() + '.', false, false);
@@ -166,7 +176,12 @@ function writeNode(node: Node, forceMoveNumber: boolean, isMainVariation: boolea
         }
     }
 
-    let nextForceMoveNumber = writeAnnotations(node, (isMainVariation || node.next() !== undefined) && lastNonEmptyVariationIndex < 0, pushToken, skipLine);
+    let nextForceMoveNumber = writeAnnotations(
+        node,
+        (isMainVariation || node.next() !== undefined) && lastNonEmptyVariationIndex < 0,
+        pushToken,
+        skipLine,
+    );
 
     for (let k = 0; k < variations.length; ++k) {
         const variation = variations[k];
@@ -189,8 +204,12 @@ function writeNode(node: Node, forceMoveNumber: boolean, isMainVariation: boolea
 }
 
 
-function writeVariation(variation: Variation, isMainVariation: boolean,
-    pushToken: (token: string, avoidSpaceBefore: boolean, avoidSpaceAfter: boolean) => void, skipLine: () => void): void {
+function writeVariation(
+    variation: Variation,
+    isMainVariation: boolean,
+    pushToken: (token: string, avoidSpaceBefore: boolean, avoidSpaceAfter: boolean) => void,
+    skipLine: () => void,
+): void {
 
     writeAnnotations(variation, true, pushToken, skipLine);
 
@@ -209,7 +228,8 @@ function writeVariation(variation: Variation, isMainVariation: boolean,
 export interface PGNWriteOptions {
 
     /**
-     * If `true`, a PGN tag `[PlyCount "..."]` corresponding to the number of half-moves is added to each game in the generated PGN string. `false` by default.
+     * If `true`, a PGN tag `[PlyCount "..."]` corresponding to the number of half-moves is added
+     * to each game in the generated PGN string. `false` by default.
      */
     withPlyCount?: boolean,
 }
@@ -232,8 +252,8 @@ export function writeGame(game: Game, options: PGNWriteOptions) {
 
     const variant = game.variant();
     const initialPosition = game.initialPosition();
-    const hasFENHeader = !variantWithCanonicalStartPosition(variant) || !Position.isEqual(initialPosition, new Position(variant))
-        || game.initialFullMoveNumber() !== 1;
+    const hasFENHeader = !variantWithCanonicalStartPosition(variant) ||
+        !Position.isEqual(initialPosition, new Position(variant)) || game.initialFullMoveNumber() !== 1;
 
     // Additional tags (ASCII order by tag name)
     result += writeOptionalHeader('Annotator', game.annotator());
@@ -241,7 +261,8 @@ export function writeGame(game: Game, options: PGNWriteOptions) {
     result += writeOptionalHeader('BlackTitle', game.playerTitle('b'));
     result += writeOptionalHeader('ECO', game.eco());
     if (hasFENHeader) {
-        result += `[FEN "${initialPosition.fen({ fullMoveNumber: game.initialFullMoveNumber(), regularFENIfPossible: true })}"]\n`;
+        const fen = initialPosition.fen({ fullMoveNumber: game.initialFullMoveNumber(), regularFENIfPossible: true });
+        result += `[FEN "${fen}"]\n`;
     }
     result += writeOptionalHeader('Opening', game.opening());
     if (options.withPlyCount) {
@@ -281,7 +302,9 @@ export function writeGame(game: Game, options: PGNWriteOptions) {
     }
 
     function skipLine() {
-        result += currentLine + '\n'; // `currentLine` is always non-empty since there is never two consecutive calls to `skipLine()`
+        // Remark: `skipLine()` must not be called twice in a row without an intervening call to `pushToken()`,
+        // otherwise `currentLine` would be empty, resulting in an empty line being written.
+        result += currentLine + '\n';
         result += '\n';
         currentLine = '';
         avoidNextSpace = false;

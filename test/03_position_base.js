@@ -53,48 +53,96 @@ describe('Position constructor', () => {
         });
     }
 
-    /* eslint-disable @stylistic/comma-spacing, @stylistic/no-multi-spaces */
-
-    doTest('Default constructor'  , 'regular', startFEN , () => new Position());
-    doTest('Constructor \'start\'', 'regular', startFEN , () => new Position('start'));
-    doTest('Constructor \'empty\'', 'regular', emptyFEN , () => new Position('empty'));
+    doTest('Default constructor', 'regular', startFEN, () => new Position());
+    doTest('Constructor \'start\'', 'regular', startFEN, () => new Position('start'));
+    doTest('Constructor \'empty\'', 'regular', emptyFEN, () => new Position('empty'));
     doTest('Constructor FEN-based', 'regular', customFEN, () => new Position(customFEN));
 
-    doTest('Default constructor (force regular)'              , 'regular', startFEN , () => new Position('regular'));
-    doTest('Constructor \'start\' (force regular)'            , 'regular', startFEN , () => new Position('regular', 'start'));
-    doTest('Constructor \'empty\' (force regular)'            , 'regular', emptyFEN , () => new Position('regular', 'empty'));
-    doTest('Constructor FEN-based (force regular)'            , 'regular', customFEN, () => new Position('regular', customFEN));
-    doTest('Constructor FEN-based with prefix (force regular)', 'regular', customFEN, () => new Position('regular:' + customFEN));
+    doTest('Default constructor (force regular)', 'regular', startFEN, () => new Position('regular'));
+    doTest('Constructor \'start\' (force regular)', 'regular', startFEN, () => new Position('regular', 'start'));
+    doTest('Constructor \'empty\' (force regular)', 'regular', emptyFEN, () => new Position('regular', 'empty'));
+    doTest('Constructor FEN-based (force regular)', 'regular', customFEN, () => new Position('regular', customFEN));
+    doTest(
+        'Constructor FEN-based with prefix (force regular)',
+        'regular',
+        customFEN,
+        () => new Position('regular:' + customFEN),
+    );
 
-    doTest('Scharnagl constructor'                         , 'chess960', startXFEN , () => new Position('chess960', 518));
-    doTest('Constructor \'empty\' (Chess960)'              , 'chess960', emptyFEN  , () => new Position('chess960', 'empty'));
-    doTest('Constructor FEN-based (Chess960)'              , 'chess960', customXFEN, () => new Position('chess960', customXFENAsFEN));
-    doTest('Constructor X-FEN-based (Chess960)'            , 'chess960', customXFEN, () => new Position('chess960', customXFEN));
-    doTest('Constructor X-FEN-based with prefix (Chess960)', 'chess960', customXFEN, () => new Position('chess960:' + customXFEN));
+    doTest('Scharnagl constructor', 'chess960', startXFEN, () => new Position('chess960', 518));
+    doTest('Constructor \'empty\' (Chess960)', 'chess960', emptyFEN, () => new Position('chess960', 'empty'));
+    doTest('Constructor FEN-based (Chess960)', 'chess960', customXFEN, () => new Position('chess960', customXFENAsFEN));
+    doTest('Constructor X-FEN-based (Chess960)', 'chess960', customXFEN, () => new Position('chess960', customXFEN));
+    doTest(
+        'Constructor X-FEN-based with prefix (Chess960)',
+        'chess960',
+        customXFEN,
+        () => new Position('chess960:' + customXFEN),
+    );
 
-    doTest('Constructor \'empty\' (no-king)'        , 'no-king'        , emptyFEN                  , () => new Position('no-king', 'empty'));
-    doTest('Constructor FEN-based (no-king)'        , 'no-king'        , customFENNoCastling       , () => new Position('no-king', customFEN));
-    doTest('Constructor \'empty\' (white-king-only)', 'white-king-only', emptyFEN                  , () => new Position('white-king-only', 'empty'));
-    doTest('Constructor FEN-based (white-king-only)', 'white-king-only', customFENWhiteCastlingOnly, () => new Position('white-king-only', customFEN));
-    doTest('Constructor \'empty\' (black-king-only)', 'black-king-only', emptyFEN                  , () => new Position('black-king-only', 'empty'));
-    doTest('Constructor FEN-based (black-king-only)', 'black-king-only', customFENBlackCastlingOnly, () => new Position('black-king-only', customFEN));
+    doTest('Constructor \'empty\' (no-king)', 'no-king', emptyFEN, () => new Position('no-king', 'empty'));
+    doTest('Constructor FEN-based (no-king)', 'no-king', customFENNoCastling, () => new Position('no-king', customFEN));
+    doTest(
+        'Constructor \'empty\' (white-king-only)',
+        'white-king-only',
+        emptyFEN,
+        () => new Position('white-king-only', 'empty'),
+    );
+    doTest(
+        'Constructor FEN-based (white-king-only)',
+        'white-king-only',
+        customFENWhiteCastlingOnly,
+        () => new Position('white-king-only', customFEN),
+    );
+    doTest(
+        'Constructor \'empty\' (black-king-only)',
+        'black-king-only',
+        emptyFEN,
+        () => new Position('black-king-only', 'empty'),
+    );
+    doTest(
+        'Constructor FEN-based (black-king-only)',
+        'black-king-only',
+        customFENBlackCastlingOnly,
+        () => new Position('black-king-only', customFEN),
+    );
 
-    doTest('Default constructor (antichess)'              , 'antichess', startFENAntichess  , () => new Position('antichess'));
-    doTest('Constructor \'start\' (antichess)'            , 'antichess', startFENAntichess  , () => new Position('antichess', 'start'));
-    doTest('Constructor \'empty\' (antichess)'            , 'antichess', emptyFEN           , () => new Position('antichess', 'empty'));
-    doTest('Constructor FEN-based (antichess)'            , 'antichess', customFENNoCastling, () => new Position('antichess', customFEN));
-    doTest('Constructor FEN-based with prefix (antichess)', 'antichess', customFENNoCastling, () => new Position('antichess:' + customFEN));
+    doTest('Default constructor (antichess)', 'antichess', startFENAntichess, () => new Position('antichess'));
+    doTest(
+        'Constructor \'start\' (antichess)',
+        'antichess',
+        startFENAntichess,
+        () => new Position('antichess', 'start'),
+    );
+    doTest('Constructor \'empty\' (antichess)', 'antichess', emptyFEN, () => new Position('antichess', 'empty'));
+    doTest(
+        'Constructor FEN-based (antichess)',
+        'antichess',
+        customFENNoCastling,
+        () => new Position('antichess', customFEN),
+    );
+    doTest(
+        'Constructor FEN-based with prefix (antichess)',
+        'antichess',
+        customFENNoCastling,
+        () => new Position('antichess:' + customFEN),
+    );
 
-    doTest('Default constructor (horde)'              , 'horde', startFENHorde , () => new Position('horde'));
-    doTest('Constructor \'start\' (horde)'            , 'horde', startFENHorde , () => new Position('horde', 'start'));
-    doTest('Constructor \'empty\' (horde)'            , 'horde', emptyFEN      , () => new Position('horde', 'empty'));
-    doTest('Constructor FEN-based (horde)'            , 'horde', customFENHorde, () => new Position('horde', customFENHorde));
-    doTest('Constructor FEN-based with prefix (horde)', 'horde', customFENHorde, () => new Position('horde:' + customFENHorde));
-
-    /* eslint-enable */
+    doTest('Default constructor (horde)', 'horde', startFENHorde, () => new Position('horde'));
+    doTest('Constructor \'start\' (horde)', 'horde', startFENHorde, () => new Position('horde', 'start'));
+    doTest('Constructor \'empty\' (horde)', 'horde', emptyFEN, () => new Position('horde', 'empty'));
+    doTest('Constructor FEN-based (horde)', 'horde', customFENHorde, () => new Position('horde', customFENHorde));
+    doTest(
+        'Constructor FEN-based with prefix (horde)',
+        'horde',
+        customFENHorde,
+        () => new Position('horde:' + customFENHorde),
+    );
 
     function doFailureTest(label, fenParsingErrorExpected, positionFactory) {
-        it(label, () => { assert.throws(positionFactory, fenParsingErrorExpected ? exception.InvalidFEN : exception.IllegalArgument); });
+        it(label, () => {
+            assert.throws(positionFactory, fenParsingErrorExpected ? exception.InvalidFEN : exception.IllegalArgument);
+        });
     }
 
     doFailureTest('Invalid variant', false, () => new Position('not-a-variant', 'empty'));
@@ -118,7 +166,11 @@ describe('Position constructor', () => {
     doFailureTest('Invalid FEN string 5b', true, () => new Position('8/8/8/8/8/8/8/8 w - a5 0 1'));
     doFailureTest('Invalid FEN string 6a', true, () => new Position('8/8/8/8/8/8/8/8 w - - xxx 1'));
     doFailureTest('Invalid FEN string 6b', true, () => new Position('8/8/8/8/8/8/8/8 w - - 0 xxx'));
-    doFailureTest('Invalid FEN string with invalid variant', true, () => new Position('Something strange: a string with a colon in it...'));
+    doFailureTest(
+        'Invalid FEN string with invalid variant',
+        true,
+        () => new Position('Something strange: a string with a colon in it...'),
+    );
     doFailureTest('Invalid FEN string with variant', true, () => new Position('regular', 'NotAFENString'));
     doFailureTest('Invalid FEN string with variant (as prefix)', true, () => new Position('regular:NotAFENString'));
 });
@@ -267,20 +319,62 @@ describe('Position getters', () => {
     it('Get castling 1', () => { const p = new Position(); assert.deepEqual(p.castling('wq'), true); });
     it('Get castling 2', () => { const p = new Position(currentFEN); assert.deepEqual(p.castling('bq'), false); });
     it('Get castling 3', () => { const p = new Position(currentFEN); assert.deepEqual(p.castling('bk'), true); });
-    it('Get castling 4 (chess960)', () => { const p = new Position('chess960', 763); assert.deepEqual(p.castling('wa'), true); });
-    it('Get castling 5 (chess960)', () => { const p = new Position('chess960', 763); assert.deepEqual(p.castling('wb'), false); });
-    it('Get castling 6 (chess960)', () => { const p = new Position('chess960', 763); assert.deepEqual(p.castling('bf'), true); });
-    it('Get castling 7 (chess960)', () => { const p = new Position('chess960', 763); assert.deepEqual(p.castling('bh'), false); });
-    it('Get castling 8 (no-king)', () => { const p = new Position('no-king', 'empty'); assert.deepEqual(p.castling('bq'), false); });
-    it('Get castling 9 (no-king)', () => { const p = new Position('no-king', startFEN); assert.deepEqual(p.castling('wk'), true); });
-    it('Get castling 10 (white-king-only)', () => { const p = new Position('white-king-only', 'empty'); assert.deepEqual(p.castling('wk'), false); });
-    it('Get castling 11 (white-king-only)', () => { const p = new Position('white-king-only', 'empty'); assert.deepEqual(p.castling('bq'), false); });
-    it('Get castling 12 (white-king-only)', () => { const p = new Position('white-king-only', startFEN); assert.deepEqual(p.castling('wq'), true); });
-    it('Get castling 13 (white-king-only)', () => { const p = new Position('white-king-only', startFEN); assert.deepEqual(p.castling('bk'), true); });
-    it('Get castling 14 (black-king-only)', () => { const p = new Position('black-king-only', 'empty'); assert.deepEqual(p.castling('wk'), false); });
-    it('Get castling 15 (black-king-only)', () => { const p = new Position('black-king-only', 'empty'); assert.deepEqual(p.castling('bq'), false); });
-    it('Get castling 16 (black-king-only)', () => { const p = new Position('black-king-only', startFEN); assert.deepEqual(p.castling('wq'), true); });
-    it('Get castling 17 (black-king-only)', () => { const p = new Position('black-king-only', startFEN); assert.deepEqual(p.castling('bk'), true); });
+    it(
+        'Get castling 4 (chess960)',
+        () => { const p = new Position('chess960', 763); assert.deepEqual(p.castling('wa'), true); },
+    );
+    it(
+        'Get castling 5 (chess960)',
+        () => { const p = new Position('chess960', 763); assert.deepEqual(p.castling('wb'), false); },
+    );
+    it(
+        'Get castling 6 (chess960)',
+        () => { const p = new Position('chess960', 763); assert.deepEqual(p.castling('bf'), true); },
+    );
+    it(
+        'Get castling 7 (chess960)',
+        () => { const p = new Position('chess960', 763); assert.deepEqual(p.castling('bh'), false); },
+    );
+    it(
+        'Get castling 8 (no-king)',
+        () => { const p = new Position('no-king', 'empty'); assert.deepEqual(p.castling('bq'), false); },
+    );
+    it(
+        'Get castling 9 (no-king)',
+        () => { const p = new Position('no-king', startFEN); assert.deepEqual(p.castling('wk'), true); },
+    );
+    it(
+        'Get castling 10 (white-king-only)',
+        () => { const p = new Position('white-king-only', 'empty'); assert.deepEqual(p.castling('wk'), false); },
+    );
+    it(
+        'Get castling 11 (white-king-only)',
+        () => { const p = new Position('white-king-only', 'empty'); assert.deepEqual(p.castling('bq'), false); },
+    );
+    it(
+        'Get castling 12 (white-king-only)',
+        () => { const p = new Position('white-king-only', startFEN); assert.deepEqual(p.castling('wq'), true); },
+    );
+    it(
+        'Get castling 13 (white-king-only)',
+        () => { const p = new Position('white-king-only', startFEN); assert.deepEqual(p.castling('bk'), true); },
+    );
+    it(
+        'Get castling 14 (black-king-only)',
+        () => { const p = new Position('black-king-only', 'empty'); assert.deepEqual(p.castling('wk'), false); },
+    );
+    it(
+        'Get castling 15 (black-king-only)',
+        () => { const p = new Position('black-king-only', 'empty'); assert.deepEqual(p.castling('bq'), false); },
+    );
+    it(
+        'Get castling 16 (black-king-only)',
+        () => { const p = new Position('black-king-only', startFEN); assert.deepEqual(p.castling('wq'), true); },
+    );
+    it(
+        'Get castling 17 (black-king-only)',
+        () => { const p = new Position('black-king-only', startFEN); assert.deepEqual(p.castling('bk'), true); },
+    );
 
     it('Get en-passant 1', () => { const p = new Position(); assert.deepEqual(p.enPassant(), '-'); });
     it('Get en-passant 2', () => { const p = new Position(currentFEN); assert.deepEqual(p.enPassant(), 'e'); });

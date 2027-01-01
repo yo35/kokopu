@@ -29,13 +29,50 @@ import { i18n } from './i18n';
 import { MoveDescriptor } from './move_descriptor';
 
 import { isAttacked, getAttacks } from './private_position/attacks';
-import { SpI, GameVariantImpl, colorFromString, colorToString, pieceFromString, coloredPieceFromString, coloredPieceToString,
-    fileFromString, fileToString, squareFromString, squareToString, variantFromString, variantToString } from './private_position/base_types_impl';
+import {
+    SpI,
+    GameVariantImpl,
+    colorFromString,
+    colorToString,
+    pieceFromString,
+    coloredPieceFromString,
+    coloredPieceToString,
+    fileFromString,
+    fileToString,
+    squareFromString,
+    squareToString,
+    variantFromString,
+    variantToString,
+} from './private_position/base_types_impl';
 import { PositionAsciiOptions, ascii, getFEN, parseFEN } from './private_position/fen';
-import { PositionImpl, makeCopy, makeEmpty, makeInitial, make960FromScharnagl, hasCanonicalStartPosition } from './private_position/impl';
-import { isLegal, refreshLegalFlagAndKingSquares, refreshEffectiveEnPassant, isEqual, refreshEffectiveCastling } from './private_position/legality';
+import {
+    PositionImpl,
+    makeCopy,
+    makeEmpty,
+    makeInitial,
+    make960FromScharnagl,
+    hasCanonicalStartPosition,
+} from './private_position/impl';
+import {
+    isLegal,
+    refreshLegalFlagAndKingSquares,
+    refreshEffectiveEnPassant,
+    isEqual,
+    refreshEffectiveCastling,
+} from './private_position/legality';
 import { MoveDescriptorImpl } from './private_position/move_descriptor_impl';
-import { isCheck, isCheckmate, isStalemate, isDead, hasMove, moves, isMoveLegal, play, isNullMoveLegal, playNullMove } from './private_position/move_generation';
+import {
+    isCheck,
+    isCheckmate,
+    isStalemate,
+    isDead,
+    hasMove,
+    moves,
+    isMoveLegal,
+    play,
+    isNullMoveLegal,
+    playNullMove,
+} from './private_position/move_generation';
 import { getNotation, parseNotation } from './private_position/notation';
 import { getUCINotation, parseUCINotation } from './private_position/uci';
 
@@ -58,7 +95,8 @@ export class Position {
 
 
     /**
-     * Instantiate a new {@link Position} configured for the usual chess rules, and initialized with the usual starting position.
+     * Instantiate a new {@link Position} configured for the usual chess rules,
+     * and initialized with the usual starting position.
      */
     constructor(state?: 'start');
 
@@ -68,21 +106,23 @@ export class Position {
     constructor(state: 'empty');
 
     /**
-     * Instantiate a new {@link Position} configured for the given chess game variant, and initialized with
-     * the usual starting position of this variant.
+     * Instantiate a new {@link Position} configured for the given chess game variant,
+     * and initialized with the usual starting position of this variant.
      *
-     * Warning: only chess game variants with a canonical start position can be used here (see {@link variantWithCanonicalStartPosition}).
+     * Warning: only chess game variants with a canonical start position can be used here
+     * (see {@link variantWithCanonicalStartPosition}).
      */
     constructor(variant: 'regular' | 'antichess' | 'horde', state?: 'start');
 
     /**
-     * Instantiate a new {@link Position} configured for the given chess game variant, and initialized with an empty board.
+     * Instantiate a new {@link Position} configured for the given chess game variant,
+     * and initialized with an empty board.
      */
     constructor(variant: GameVariant, state: 'empty');
 
     /**
-     * Instantiate a new {@link Position} configured for the Chess960 game variant, and initialized with
-     * the starting position corresponding to the given Scharnagl code.
+     * Instantiate a new {@link Position} configured for the Chess960 game variant,
+     * and initialized with the starting position corresponding to the given Scharnagl code.
      *
      * @param scharnaglCode - Must be between 0 and 959 inclusive (see https://chess960.net/start-positions/
      *                        or https://www.chessprogramming.org/Reinhard_Scharnagl for more details).
@@ -90,22 +130,26 @@ export class Position {
     constructor(variant: 'chess960', scharnaglCode: number);
 
     /**
-     * Instantiate a new {@link Position} and initialize it by parsing the given [FEN](https://en.wikipedia.org/wiki/Forsyth%E2%80%93Edwards_Notation) string.
+     * Instantiate a new {@link Position} and initialize it by parsing the given
+     * [FEN](https://en.wikipedia.org/wiki/Forsyth%E2%80%93Edwards_Notation) string.
      *
      * If the given FEN string is prefixed by the name of the chess game variant + `:`, the position is configured
      * for the corresponding chess game variant. Otherwise, the usual chess rules are used.
      *
-     * If the chess game variant is Chess960, [X-FEN](https://en.wikipedia.org/wiki/X-FEN) can be used instead of regular FEN.
+     * If the chess game variant is Chess960,
+     * [X-FEN](https://en.wikipedia.org/wiki/X-FEN) can be used instead of regular FEN.
      *
      * @throws {@link exception.InvalidFEN} if the given string cannot be parsed as a valid FEN string.
      */
     constructor(fen: string);
 
     /**
-     * Instantiate a new {@link Position} configured for the given chess game variant, and initialize it by parsing the given
+     * Instantiate a new {@link Position} configured for the given chess game variant,
+     * and initialize it by parsing the given
      * [FEN](https://en.wikipedia.org/wiki/Forsyth%E2%80%93Edwards_Notation) string.
      *
-     * If the chess game variant is Chess960, [X-FEN](https://en.wikipedia.org/wiki/X-FEN) can be used instead of regular FEN.
+     * If the chess game variant is Chess960,
+     * [X-FEN](https://en.wikipedia.org/wiki/X-FEN) can be used instead of regular FEN.
      *
      * @throws {@link exception.InvalidFEN} if the given string cannot be parsed as a valid FEN string.
      */
@@ -160,7 +204,11 @@ export class Position {
                             if (variantPrefixCode < 0) {
                                 throw new InvalidFEN(arg0, i18n.INVALID_VARIANT_PREFIX, variantPrefix);
                             }
-                            this._impl = parseFEN(variantPrefixCode, arg0.substring(separatorIndex + 1), false).position;
+                            this._impl = parseFEN(
+                                variantPrefixCode,
+                                arg0.substring(separatorIndex + 1),
+                                false,
+                            ).position;
                         }
                     }
                     else {
@@ -307,28 +355,45 @@ export class Position {
 
 
     /**
-     * Get the [FEN](https://en.wikipedia.org/wiki/Forsyth%E2%80%93Edwards_Notation) representation of the current {@link Position}.
+     * Get the [FEN](https://en.wikipedia.org/wiki/Forsyth%E2%80%93Edwards_Notation)
+     * representation of the current {@link Position}.
      *
-     * @param options.fiftyMoveClock - Value of the fifty move clock counter (5th field) in the generated FEN string. `0` by default.
-     * @param options.fullMoveNumber - Value of the full move number counter (6th field) in the generated FEN string. `1` by default.
-     * @param options.withVariant - If `true`, a prefix containing the name of the chess game variant + `:` is prepend to the generated FEN string.
-     *                              `false` by default.
-     * @param options.regularFENIfPossible - For Chess960 only: if `true`, the castling flags are rendered using the regular-FEN style (i.e. `KQkq`)
-     *                                       if no ambiguity is possible; if `false` or if there is an ambiguity, X-FEN style (i.e. `AHah`) is used instead.
-     *                                       For non-Chess960 variants, this flag has no effect (regular FEN-style is always used in these cases).
+     * @param options.fiftyMoveClock - Value of the fifty move clock counter (5th field) in the generated FEN string.
+     *                                 `0` by default.
+     * @param options.fullMoveNumber - Value of the full move number counter (6th field) in the generated FEN string.
+     *                                 `1` by default.
+     * @param options.withVariant - If `true`, a prefix containing the name of the chess game variant + `:`
+     *                              is prepend to the generated FEN string. `false` by default.
+     * @param options.regularFENIfPossible - For Chess960 only: if `true`, the castling flags are rendered using
+     *                                       the regular-FEN style (i.e. `KQkq`) if no ambiguity is possible;
+     *                                       if `false` or if there is an ambiguity, X-FEN style (i.e. `AHah`)
+     *                                       is used instead.
+     *                                       For non-Chess960 variants, this flag has no effect
+     *                                       (regular FEN-style is always used in these cases).
      *                                       `false` by default.
      */
-    fen(options?: { fiftyMoveClock?: number, fullMoveNumber?: number, withVariant?: boolean, regularFENIfPossible?: boolean }): string;
+    fen(options?: {
+        fiftyMoveClock?: number,
+        fullMoveNumber?: number,
+        withVariant?: boolean,
+        regularFENIfPossible?: boolean,
+    }): string;
 
     /**
-     * Parse the given [FEN](https://en.wikipedia.org/wiki/Forsyth%E2%80%93Edwards_Notation) string and set the position accordingly.
+     * Parse the given [FEN](https://en.wikipedia.org/wiki/Forsyth%E2%80%93Edwards_Notation) string
+     * and set the position accordingly.
      *
      * @param strict - If `true`, only perfectly formatted FEN strings are accepted. `false` by default.
      * @throws {@link exception.InvalidFEN} if the given string cannot be parsed as a valid FEN string.
      */
     fen(fen: string, strict?: boolean): { fiftyMoveClock: number, fullMoveNumber: number };
 
-    fen(fenOrOptions?: string | { fiftyMoveClock?: number, fullMoveNumber?: number, withVariant?: boolean, regularFENIfPossible?: boolean }, strict?: boolean) {
+    fen(fenOrOptions?: string | {
+        fiftyMoveClock?: number,
+        fullMoveNumber?: number,
+        withVariant?: boolean,
+        regularFENIfPossible?: boolean,
+    }, strict?: boolean) {
 
         // Getter, without options.
         if (arguments.length === 0) {
@@ -342,7 +407,8 @@ export class Position {
             const fullMoveNumber = validate('fullMoveNumber', 1, val => Number.isInteger(val));
             const withVariant = validate('withVariant', false, val => typeof val === 'boolean');
             const regularFENIfPossible = validate('regularFENIfPossible', false, val => typeof val === 'boolean');
-            return (withVariant ? variantToString(this._impl.variant) + ':' : '') + getFEN(this._impl, fiftyMoveClock, fullMoveNumber, regularFENIfPossible);
+            return (withVariant ? variantToString(this._impl.variant) + ':' : '') +
+                getFEN(this._impl, fiftyMoveClock, fullMoveNumber, regularFENIfPossible);
         }
 
         // Setter, without strict option.
@@ -446,14 +512,16 @@ export class Position {
     /**
      * Get a castle flag (i.e. whether or not the corresponding castle is allowed or not).
      *
-     * @param castle - Must be {@link Castle960} if the {@link Position} is configured for Chess960, or {@link Castle} otherwise.
+     * @param castle - Must be {@link Castle960} if the {@link Position} is configured for Chess960,
+     *                 or {@link Castle} otherwise.
      */
     castling(castle: Castle | Castle960): boolean;
 
     /**
      * Set a castle flag (i.e. whether or not the corresponding castle is allowed or not).
      *
-     * @param castle - Must be {@link Castle960} if the {@link Position} is configured for Chess960, or {@link Castle} otherwise.
+     * @param castle - Must be {@link Castle960} if the {@link Position} is configured for Chess960,
+     *                 or {@link Castle} otherwise.
      */
     castling(castle: Castle | Castle960, value: boolean): void;
 
@@ -462,7 +530,9 @@ export class Position {
             throw new IllegalArgument('Position.castling()');
         }
         const color = colorFromString(castle[0]);
-        const file = this._impl.variant === GameVariantImpl.CHESS960 ? fileFromString(castle[1]) : castle[1] === 'k' ? 7 : 0;
+        const file = this._impl.variant === GameVariantImpl.CHESS960 ?
+            fileFromString(castle[1]) :
+            castle[1] === 'k' ? 7 : 0;
 
         if (arguments.length === 1) {
             return (this._impl.castling[color] & 1 << file) !== 0;
@@ -485,17 +555,20 @@ export class Position {
     /**
      * Get a validated (aka. effective) castle flag (i.e. whether or not the corresponding castle is allowed or not).
      *
-     * Compared to {@link Position.castling}, if this method returns `true`, then it is guaranteed that there are a king and a rook on the squares
-     * corresponding to the given castle.
+     * Compared to {@link Position.castling}, if this method returns `true`, then it is guaranteed that
+     * there are a king and a rook on the squares corresponding to the given castle.
      *
-     * @param castle - Must be {@link Castle960} if the {@link Position} is configured for Chess960, or {@link Castle} otherwise.
+     * @param castle - Must be {@link Castle960} if the {@link Position} is configured for Chess960,
+     *                 or {@link Castle} otherwise.
      */
     effectiveCastling(castle: Castle | Castle960): boolean {
         if (!(this._impl.variant === GameVariantImpl.CHESS960 ? isCastle960(castle) : isCastle(castle))) {
             throw new IllegalArgument('Position.effectiveCastling()');
         }
         const color = colorFromString(castle[0]);
-        const file = this._impl.variant === GameVariantImpl.CHESS960 ? fileFromString(castle[1]) : castle[1] === 'k' ? 7 : 0;
+        const file = this._impl.variant === GameVariantImpl.CHESS960 ?
+            fileFromString(castle[1]) :
+            castle[1] === 'k' ? 7 : 0;
         refreshEffectiveCastling(this._impl);
         return (this._impl.effectiveCastling![color] & 1 << file) !== 0;
     }
@@ -504,7 +577,8 @@ export class Position {
     /**
      * Get the *en-passant* flag (i.e. the file on which a 2-square pawn move has just happen, if any).
      *
-     * WARNING: even if this method returns something different from `'-'`, *en-passant* capture may not be possible on the corresponding file.
+     * WARNING: even if this method returns something different from `'-'`, *en-passant* capture may not be possible
+     * on the corresponding file.
      * Use {@link Position.effectiveEnPassant} to determine whether *en-passant* capture is actually possible or not.
      */
     enPassant(): File | '-';
@@ -537,7 +611,8 @@ export class Position {
      * Get the effective *en-passant* flag (i.e. the column on which a *en-passant* capture is possible, if any).
      *
      * If {@link Position.enPassant} returns `'-'`, this method returns `'-'`. Otherwise, it returns:
-     * - either the same file that is returned by {@link Position.enPassant} if a *en-passant* capture is allowed on this file,
+     * - either the same file that is returned by {@link Position.enPassant} if a *en-passant* capture
+     *   is allowed on this file,
      * - or `'-'` otherwise.
      */
     effectiveEnPassant(): File | '-' {
@@ -602,10 +677,11 @@ export class Position {
      * Return the square on which is located the king of the given color. If there is no such king on the board
      * (or on the contrary, if there are two or more such kings on the board), `false` is returned.
      *
-     * For non-standard variants, the behavior of this method depends on whether king has royal power in the current variant or not
-     * (i.e. whether it can be put in check or not). For instance:
+     * For non-standard variants, the behavior of this method depends on whether king has royal power
+     * in the current variant or not (i.e. whether it can be put in check or not). For instance:
      * - in antichess, the king has no royal power, thus `false` is always returned,
-     * - in Chess960, the king has royal power (as in the usual chess rules), thus the method returns the square on which the king is located.
+     * - in Chess960, the king has royal power (as in the usual chess rules), thus the method returns
+     *   the square on which the king is located.
      */
     kingSquare(color: Color): Square | false {
         const colorCode = colorFromString(color);
@@ -624,8 +700,8 @@ export class Position {
 
 
     /**
-     * Whether the player that is about to play is in check or not. If the position is not legal (see {@link Position.isLegal}),
-     * the returned value is always `false`.
+     * Whether the player that is about to play is in check or not. If the position is not legal
+     * (see {@link Position.isLegal}), the returned value is always `false`.
      *
      * For antichess, this method always returns `false`.
      */
@@ -635,11 +711,12 @@ export class Position {
 
 
     /**
-     * Whether the player that is about to play is checkmated or not. If the position is not legal (see {@link Position.isLegal}),
-     * the returned value is always `false`.
+     * Whether the player that is about to play is checkmated or not. If the position is not legal
+     * (see {@link Position.isLegal}), the returned value is always `false`.
      *
      * For antichess, this method returns `true` if the player about to play has no remaining piece or pawn,
-     * or if non of his/her remaining pieces can move (i.e. same behavior as {@link Position.isStalemate} for this variant).
+     * or if non of his/her remaining pieces can move (i.e. same behavior as {@link Position.isStalemate}
+     * for this variant).
      *
      * For horde chess, this method returns `true` if black has been checkmated or if white has no remaining piece.
      */
@@ -649,13 +726,15 @@ export class Position {
 
 
     /**
-     * Whether the player that is about to play is stalemated or not. If the position is not legal (see {@link Position.isLegal}),
-     * the returned value is always `false`.
+     * Whether the player that is about to play is stalemated or not. If the position is not legal
+     * (see {@link Position.isLegal}), the returned value is always `false`.
      *
      * For antichess, this method returns `true` if the player about to play has no remaining piece or pawn,
-     * or if non of his/her remaining pieces can move (i.e. same behavior as {@link Position.isCheckmate} for this variant).
+     * or if non of his/her remaining pieces can move (i.e. same behavior as {@link Position.isCheckmate}
+     * for this variant).
      *
-     * For horde chess, this method returns `true` if black has been stalemated or if white cannot move but has still at least one piece.
+     * For horde chess, this method returns `true` if black has been stalemated or if white cannot move
+     * but has still at least one piece.
      */
     isStalemate(): boolean {
         return isStalemate(this._impl);
@@ -663,18 +742,22 @@ export class Position {
 
 
     /**
-     * Whether both players have insufficient material so the game cannot end in checkmate ([dead position rule](https://en.wikipedia.org/wiki/Rules_of_chess#Dead_position)).
+     * Whether both players have insufficient material so the game cannot end in checkmate
+     * ([dead position rule](https://en.wikipedia.org/wiki/Rules_of_chess#Dead_position)).
      * If the position is not legal (see {@link Position.isLegal}), the returned value is always `false`.
      *
-     * By default, the method uses the FIDE rules, i.e. the position is considered as dead if there is no possible checkmate, even if both players
-     * cooperate for that. This is different from the USCF rules, for which the position is considered as dead if no player can force the other into
-     * a checkmate. For instance, king + two knights vs king is NOT considered as dead according to the FIDE rules, whereas it is according to the
-     * USCF rules.
+     * By default, the method uses the FIDE rules, i.e. the position is considered as dead
+     * if there is no possible checkmate, even if both players cooperate for that.
+     * This is different from the USCF rules, for which the position is considered as dead
+     * if no player can force the other into a checkmate.
+     * For instance, king + two knights vs king is NOT considered as dead according to the FIDE rules,
+     * whereas it is according to the USCF rules.
      *
-     * For antichess and horde chess, this method always returns `false` since it is always possible to end in a checkmate-like situation
-     * (by capturing all the pieces of one player).
+     * For antichess and horde chess, this method always returns `false` since it is always possible
+     * to end in a checkmate-like situation (by capturing all the pieces of one player).
      *
-     * @param uscfRules - `true` to use the USCF rules (forced checkmate), `false` to use the FIDE rules (possible checkmate).
+     * @param uscfRules - `true` to use the USCF rules (forced checkmate), `false` to use the FIDE rules
+     *                    (possible checkmate).
      */
     isDead(uscfRules = false): boolean {
         return isDead(this._impl, uscfRules);
@@ -682,8 +765,8 @@ export class Position {
 
 
     /**
-     * Whether at least one legal move exists in the current position or not. If the position is not legal (see {@link Position.isLegal}),
-     * the returned value is always `false`.
+     * Whether at least one legal move exists in the current position or not. If the position is not legal
+     * (see {@link Position.isLegal}), the returned value is always `false`.
      */
     hasMove(): boolean {
         return hasMove(this._impl);
@@ -691,8 +774,8 @@ export class Position {
 
 
     /**
-     * Return the list of all legal moves in the current position. An empty list is returned if the position itself is not legal
-     * (see {@link Position.isLegal}).
+     * Return the list of all legal moves in the current position. An empty list is returned
+     * if the position itself is not legal (see {@link Position.isLegal}).
      */
     moves(): MoveDescriptor[] {
         return moves(this._impl);
@@ -700,7 +783,8 @@ export class Position {
 
 
     /**
-     * Check whether a move is legal or not, and return a factory capable the corresponding {@link MoveDescriptor}(-s) if it is legal.
+     * Check whether a move is legal or not, and return a factory capable of building
+     * the corresponding {@link MoveDescriptor}(-s) if it is legal.
      *
      * For castling moves, `to` is supposed to represent:
      * - for regular chess, the destination square of the king (i.e. c1, g1, c8 or g8),
@@ -774,20 +858,22 @@ export class Position {
 
 
     /**
-     * Try to parse the given string as a [SAN](https://en.wikipedia.org/wiki/Algebraic_notation_(chess)) notation, and to play
-     * the corresponding move on the current position.
+     * Try to parse the given string as a
+     * [SAN](https://en.wikipedia.org/wiki/Algebraic_notation_(chess)) notation,
+     * and to play the corresponding move on the current position.
      *
-     * @returns `true` if the move has been played, `false` if the move is not legal or if the string passed to the method
-     *          cannot be interpreted as a valid SAN move notation.
+     * @returns `true` if the move has been played, `false` if the move is not legal
+     *          or if the string passed to the method cannot be interpreted as a valid SAN move notation.
      */
     play(move: string): boolean;
 
     /**
      * Play the given move.
      *
-     * @param moveDescriptor - WARNING: this {@link MoveDescriptor} MUST have been generated by one of the methods of the current {@link Position}.
-     *                         Trying to invoke {@link Position.play} with a {@link MoveDescriptor} generated by another {@link Position} instance
-     *                         would result in an undefined behavior.
+     * @param moveDescriptor - WARNING: this {@link MoveDescriptor} MUST have been generated by
+     *                         one of the methods of the current {@link Position}.
+     *                         Trying to invoke {@link Position.play} with a {@link MoveDescriptor}
+     *                         generated by another {@link Position} instance would result in an undefined behavior.
      */
     play(moveDescriptor: MoveDescriptor): true;
 
@@ -843,18 +929,22 @@ export class Position {
 
 
     /**
-     * Return the [standard algebraic notation](https://en.wikipedia.org/wiki/Algebraic_notation_(chess)) corresponding to the given move descriptor.
+     * Return the [standard algebraic notation](https://en.wikipedia.org/wiki/Algebraic_notation_(chess))
+     * corresponding to the given move descriptor.
      */
     notation(moveDescriptor: MoveDescriptor): string;
 
     /**
-     * Parse the given string as [standard algebraic notation](https://en.wikipedia.org/wiki/Algebraic_notation_(chess))
+     * Parse the given string as
+     * [standard algebraic notation](https://en.wikipedia.org/wiki/Algebraic_notation_(chess))
      * and return the corresponding move descriptor.
      *
-     * @param strict - If `true`, only perfectly formatted SAN moves are accepted. If `false`, "small errors" in the input
-     *                 such as a missing capture character, an unnecessary disambiguation symbol... do not interrupt the parsing.
+     * @param strict - If `true`, only perfectly formatted SAN moves are accepted.
+     *                 If `false`, "small errors" in the input such as a missing capture character,
+     *                 an unnecessary disambiguation symbol... do not interrupt the parsing.
      *                 `false` by default.
-     * @throws {@link exception.InvalidNotation} if the move parsing fails or if the parsed move would correspond to an illegal move.
+     * @throws {@link exception.InvalidNotation} if the move parsing fails or if the parsed move
+     *                                           would correspond to an illegal move.
      */
     notation(move: string, strict?: boolean): MoveDescriptor;
 
@@ -875,21 +965,29 @@ export class Position {
 
 
     /**
-     * Return the figurine algebraic notation corresponding to the given move descriptor (figurine algebraic notation is the same as
-     * [standard algebraic notation](https://en.wikipedia.org/wiki/Algebraic_notation_(chess)), except that chess pieces are represented
-     * with their respective unicode character, instead of the first letter of their English name).
+     * Return the figurine algebraic notation corresponding to the given move descriptor.
+     *
+     * Figurine algebraic notation is the same as
+     * [standard algebraic notation](https://en.wikipedia.org/wiki/Algebraic_notation_(chess)),
+     * except that chess pieces are represented with their respective unicode character,
+     * instead of the first letter of their English name.
      */
     figurineNotation(moveDescriptor: MoveDescriptor): string;
 
     /**
-     * Parse the given string as figurine algebraic notation and return the corresponding move descriptor (figurine algebraic notation is the same as
-     * [standard algebraic notation](https://en.wikipedia.org/wiki/Algebraic_notation_(chess)), except that chess pieces are represented
-     * with their respective unicode character, instead of the first letter of their English name).
+     * Parse the given string as figurine algebraic notation and return the corresponding move descriptor.
      *
-     * @param strict - If `true`, only perfectly formatted FAN moves are accepted. If `false`, "small errors" in the input
-     *                 such as a missing capture character, an unnecessary disambiguation symbol... do not interrupt the parsing.
+     * Figurine algebraic notation is the same as
+     * [standard algebraic notation](https://en.wikipedia.org/wiki/Algebraic_notation_(chess)),
+     * except that chess pieces are represented
+     * with their respective unicode character, instead of the first letter of their English name.
+     *
+     * @param strict - If `true`, only perfectly formatted FAN moves are accepted.
+     *                 If `false`, "small errors" in the input such as a missing capture character,
+     *                 an unnecessary disambiguation symbol... do not interrupt the parsing.
      *                 `false` by default.
-     * @throws {@link exception.InvalidNotation} if the move parsing fails or if the parsed move would correspond to an illegal move.
+     * @throws {@link exception.InvalidNotation} if the move parsing fails or if the parsed move
+     *                                           would correspond to an illegal move.
      */
     figurineNotation(move: string, strict?: boolean): MoveDescriptor;
 
@@ -922,9 +1020,11 @@ export class Position {
      * - https://www.chessprogramming.org/UCI
      * - https://www.shredderchess.com/download/div/uci.zip
      *
-     * @param forceKxR - If `true`, castling moves are encoded as "king-take-rook", i.e. for instance white king-side castling will be `'e1h1'`
-     *                   (instead of `'e1g1'` in UCI standard). If `false`, castling move encoding follows the UCI standard for normal chess games
-     *                   (e.g. `'e1g1'`). For Chess960 games, the "king-take-rook" style is always used, whatever the value of this flag.
+     * @param forceKxR - If `true`, castling moves are encoded as "king-take-rook", i.e. for instance
+     *                   white king-side castling will be `'e1h1'` (instead of `'e1g1'` in UCI standard).
+     *                   If `false`, castling move encoding follows the UCI standard for normal chess games
+     *                   (e.g. `'e1g1'`).
+     *                   For Chess960 games, the "king-take-rook" style is always used, whatever the value of this flag.
      *                   `false` by default.
      */
     uci(moveDescriptor: MoveDescriptor, forceKxR?: boolean): string;
@@ -932,11 +1032,14 @@ export class Position {
     /**
      * Parse the given string as UCI notation and return the corresponding move descriptor.
      *
-     * @param strict - If `true`, "king-take-rook"-encoded castling moves (i.e. for instance `'e1h1'` for white king-side castling)
-     *                 are rejected in case of normal chess games. If `false`, both "king-take-rook"-encoded and UCI-standard-encoded castling moves
-     *                 (e.g. `'e1g1'`) are accepted. For Chess960 games, only the "king-take-rook" style is accepted, whatever the value of this flag.
+     * @param strict - If `true`, "king-take-rook"-encoded castling moves (i.e. for instance `'e1h1'`
+     *                 for white king-side castling) are rejected in case of normal chess games.
+     *                 If `false`, both "king-take-rook"-encoded and UCI-standard-encoded castling moves
+     *                 (e.g. `'e1g1'`) are accepted.
+     *                 For Chess960 games, only the "king-take-rook" style is accepted, whatever the value of this flag.
      *                 `false` by default.
-     * @throws {@link exception.InvalidNotation} if the move parsing fails or if the parsed move would correspond to an illegal move.
+     * @throws {@link exception.InvalidNotation} if the move parsing fails or if the parsed move
+     *                                           would correspond to an illegal move.
      */
     uci(move: string, strict?: boolean): MoveDescriptor;
 
@@ -944,13 +1047,15 @@ export class Position {
         if (arguments.length === 1 && moveOrDescriptor instanceof MoveDescriptorImpl) {
             return getUCINotation(this._impl, moveOrDescriptor, false);
         }
-        else if (arguments.length >= 2 && moveOrDescriptor instanceof MoveDescriptorImpl && typeof strictOrForceKxR === 'boolean') {
+        else if (arguments.length >= 2 && moveOrDescriptor instanceof MoveDescriptorImpl &&
+            typeof strictOrForceKxR === 'boolean') {
             return getUCINotation(this._impl, moveOrDescriptor, strictOrForceKxR);
         }
         else if (arguments.length === 1 && typeof moveOrDescriptor === 'string') {
             return parseUCINotation(this._impl, moveOrDescriptor, false) as MoveDescriptor;
         }
-        else if (arguments.length >= 2 && typeof moveOrDescriptor === 'string' && typeof strictOrForceKxR === 'boolean') {
+        else if (arguments.length >= 2 && typeof moveOrDescriptor === 'string' &&
+            typeof strictOrForceKxR === 'boolean') {
             return parseUCINotation(this._impl, moveOrDescriptor, strictOrForceKxR) as MoveDescriptor;
         }
         else {

@@ -112,7 +112,10 @@ describe('FEN counter parsing', () => {
 describe('FEN counters', () => {
     itForEach(elem => {
         const position = new Position(elem.variant, elem.fenIn);
-        assert.deepEqual(position.fen({ fiftyMoveClock: elem.fiftyMoveClock * 2, fullMoveNumber: elem.fullMoveNumber + 1 }), elem.fenOutWithCounters);
+        assert.deepEqual(
+            position.fen({ fiftyMoveClock: elem.fiftyMoveClock * 2, fullMoveNumber: elem.fullMoveNumber + 1 }),
+            elem.fenOutWithCounters,
+        );
     });
 });
 
@@ -128,7 +131,10 @@ describe('FEN with variant', () => {
 describe('FEN without XFEN if possible', () => {
     itForEach(elem => {
         const position = new Position(elem.variant, elem.fenIn);
-        assert.deepEqual(position.fen({ regularFENIfPossible: true }), elem.fenOutWithoutXFEN === '' ? elem.fenOutDefault : elem.fenOutWithoutXFEN);
+        assert.deepEqual(
+            position.fen({ regularFENIfPossible: true }),
+            elem.fenOutWithoutXFEN === '' ? elem.fenOutDefault : elem.fenOutWithoutXFEN,
+        );
     });
 });
 
@@ -144,7 +150,10 @@ describe('Invalid FEN overloads', () => {
 
     itInvalidOverload('Invalid key for getter', pos => pos.fen({ fiftyMoveClock: 'forty two' }));
     itInvalidOverload('Non-string input for setter', pos => pos.fen(42));
-    itInvalidOverload('Non-boolean option for setter', pos => pos.fen('rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1', 42));
+    itInvalidOverload(
+        'Non-boolean option for setter',
+        pos => pos.fen('rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1', 42),
+    );
 });
 
 
@@ -162,6 +171,10 @@ describe('ASCII representation for position', () => {
     itTestOption('Default options (explicitly)', 'default', { flipped: false, coordinateVisible: false, prefix: '' });
     itTestOption('Coordinate visible', 'coordinate-visible', { coordinateVisible: true });
     itTestOption('Flipped', 'flipped', { flipped: true });
-    itTestOption('Flipped & coordinate visible', 'flipped-coordinate-visible', { flipped: true, coordinateVisible: true });
+    itTestOption(
+        'Flipped & coordinate visible',
+        'flipped-coordinate-visible',
+        { flipped: true, coordinateVisible: true },
+    );
     itTestOption('Prefixed', 'prefixed', { prefix: '> ', coordinateVisible: true });
 });

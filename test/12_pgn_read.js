@@ -46,8 +46,8 @@ function testData() {
 
 
 /**
- * Return whether the PGN item corresponding to the given index in the PGN file corresponding to the given name is expected to be parsed
- * as a valid PGN item, or is expected to throw an exception on a parsing attempt.
+ * Return whether the PGN item corresponding to the given index in the PGN file corresponding to the given name
+ * is expected to be parsed as a valid PGN item, or is expected to throw an exception on a parsing attempt.
  */
 function getItemType(pgnName, gameIndex) {
     const fileBasename = `pgns/${pgnName}/${gameIndex}`;
@@ -156,13 +156,23 @@ describe('Read PGN - Game content (database)', () => {
             if (gameIndex % 3 === 2) {
                 continue;
             }
-            itCheckPgnItem(`File ${elem.label} - Game ${gameIndex}`, elem.label, gameIndex, i => holder.database().game(i));
+            itCheckPgnItem(
+                `File ${elem.label} - Game ${gameIndex}`,
+                elem.label,
+                gameIndex,
+                i => holder.database().game(i),
+            );
         }
         for (let gameIndex = 0; gameIndex < elem.gameCount; ++gameIndex) {
             if (gameIndex % 3 !== 2) {
                 continue;
             }
-            itCheckPgnItem(`File ${elem.label} - Game ${gameIndex}`, elem.label, gameIndex, i => holder.database().game(i));
+            itCheckPgnItem(
+                `File ${elem.label} - Game ${gameIndex}`,
+                elem.label,
+                gameIndex,
+                i => holder.database().game(i),
+            );
         }
     }
 });
@@ -179,7 +189,10 @@ describe('Read PGN - Wrong game index', () => {
                 assert.throws(() => database.game(gameIndex), e => {
                     assert(e instanceof exception.InvalidPGN);
                     assert.deepEqual(e.pgn, pgn);
-                    assert.deepEqual(e.message, `Game index ${gameIndex} is invalid (only ${gameCount} game(s) found in the PGN data).`);
+                    assert.deepEqual(
+                        e.message,
+                        `Game index ${gameIndex} is invalid (only ${gameCount} game(s) found in the PGN data).`,
+                    );
                     return true;
                 });
             }
@@ -194,7 +207,10 @@ describe('Read PGN - Wrong game index', () => {
                 assert.throws(() => pgnRead(pgn, gameIndex), e => {
                     assert(e instanceof exception.InvalidPGN);
                     assert.deepEqual(e.pgn, pgn);
-                    assert.deepEqual(e.message, `Game index ${gameIndex} is invalid (only ${gameCount} game(s) found in the PGN data).`);
+                    assert.deepEqual(
+                        e.message,
+                        `Game index ${gameIndex} is invalid (only ${gameCount} game(s) found in the PGN data).`,
+                    );
                     return true;
                 });
             }

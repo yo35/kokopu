@@ -45,8 +45,16 @@ export class MoveDescriptorImpl extends MoveDescriptor {
      * Instantiate a normal (aka. non-en-passant, non-promotion, non-castling) move.
      */
     static make(from: number, to: number, movingColoredPiece: number, capturedColoredPiece: number) {
-        const flags = capturedColoredPiece === SpI.EMPTY ? 0x00 : CAPTURE_FLAG;
-        return new MoveDescriptorImpl(flags, from, to, movingColoredPiece, movingColoredPiece, capturedColoredPiece, -1, -1);
+        return new MoveDescriptorImpl(
+            capturedColoredPiece === SpI.EMPTY ? 0x00 : CAPTURE_FLAG,
+            from,
+            to,
+            movingColoredPiece,
+            movingColoredPiece,
+            capturedColoredPiece,
+            -1,
+            -1,
+        );
     }
 
     /**
@@ -55,27 +63,52 @@ export class MoveDescriptorImpl extends MoveDescriptor {
     static makeCastling(from: number, to: number, rookFrom: number, rookTo: number, color: number) {
         const movingColoredKing = PieceImpl.KING * 2 + color;
         const movingColoredRook = PieceImpl.ROOK * 2 + color;
-        return new MoveDescriptorImpl(CASTLING_FLAG, from, to, movingColoredKing, movingColoredKing, movingColoredRook, rookFrom, rookTo);
+        return new MoveDescriptorImpl(
+            CASTLING_FLAG,
+            from,
+            to,
+            movingColoredKing,
+            movingColoredKing,
+            movingColoredRook,
+            rookFrom,
+            rookTo,
+        );
     }
 
     /**
      * Instantiate a *en-passant* capture.
      */
     static makeEnPassant(from: number, to: number, enPassantSquare: number, color: number) {
-        const flags = EN_PASSANT_FLAG | CAPTURE_FLAG;
         const movingColoredPawn = PieceImpl.PAWN * 2 + color;
         const capturedColoredPawn = PieceImpl.PAWN * 2 + 1 - color;
-        return new MoveDescriptorImpl(flags, from, to, movingColoredPawn, movingColoredPawn, capturedColoredPawn, enPassantSquare, -1);
+        return new MoveDescriptorImpl(
+            EN_PASSANT_FLAG | CAPTURE_FLAG,
+            from,
+            to,
+            movingColoredPawn,
+            movingColoredPawn,
+            capturedColoredPawn,
+            enPassantSquare,
+            -1,
+        );
     }
 
     /**
      * Instantiate a promotion.
      */
     static makePromotion(from: number, to: number, color: number, capturedColoredPiece: number, promotion: number) {
-        const flags = PROMOTION_FLAG | (capturedColoredPiece === SpI.EMPTY ? 0x00 : CAPTURE_FLAG);
         const movingColoredPawn = PieceImpl.PAWN * 2 + color;
         const finalColoredPiece = promotion * 2 + color;
-        return new MoveDescriptorImpl(flags, from, to, movingColoredPawn, finalColoredPiece, capturedColoredPiece, -1, -1);
+        return new MoveDescriptorImpl(
+            PROMOTION_FLAG | (capturedColoredPiece === SpI.EMPTY ? 0x00 : CAPTURE_FLAG),
+            from,
+            to,
+            movingColoredPawn,
+            finalColoredPiece,
+            capturedColoredPiece,
+            -1,
+            -1,
+        );
     }
 
     _flags: number;
@@ -83,19 +116,27 @@ export class MoveDescriptorImpl extends MoveDescriptor {
     _to: number;
     _movingColoredPiece: number;
     _finalColoredPiece: number;
-    _optionalColoredPiece: number; // Captured (colored) piece in case of capture, moving (colored) rook in case of castling.
+    _optionalColoredPiece: number; // Captured piece in case of capture, moving rook in case of castling.
     _optionalSquare1: number; // Rook-from or en-passant square.
     _optionalSquare2: number; // Rook-to.
 
-    private constructor(flags: number, from: number, to: number, movingColoredPiece: number, finalColoredPiece: number, optionalColoredPiece: number,
-        optionalSquare1: number, optionalSquare2: number) {
+    private constructor(
+        flags: number,
+        from: number,
+        to: number,
+        movingColoredPiece: number,
+        finalColoredPiece: number,
+        optionalColoredPiece: number,
+        optionalSquare1: number,
+        optionalSquare2: number,
+    ) {
         super();
         this._flags = flags;
         this._from = from;
         this._to = to;
         this._movingColoredPiece = movingColoredPiece;
         this._finalColoredPiece = finalColoredPiece;
-        this._optionalColoredPiece = optionalColoredPiece; // Captured (colored) piece in case of capture, moving (colored) rook in case of castling.
+        this._optionalColoredPiece = optionalColoredPiece; // Captured piece if capture, moving rook if castling.
         this._optionalSquare1 = optionalSquare1; // Rook-from or en-passant square.
         this._optionalSquare2 = optionalSquare2; // Rook-to.
     }

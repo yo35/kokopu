@@ -60,18 +60,21 @@ export function refreshLegalFlagAndKingSquares(position: PositionImpl) {
 
     // Extension of (1) for variants that allow a player to have no piece at all...
     if (position.variant === GameVariantImpl.ANTICHESS) {
-        if (!hasAtLeastOnePiece(position, 1 - position.turn)) { // The player that has just played must have at least one piece in antichess.
+        if (!hasAtLeastOnePiece(position, 1 - position.turn)) {
+            // The player that has just played must have at least one piece in antichess.
             return;
         }
     }
     else if (position.variant === GameVariantImpl.HORDE) {
-        if (position.turn === ColorImpl.BLACK && !hasAtLeastOnePiece(position, ColorImpl.WHITE)) { // White must have at least one piece if he/she has just played in horde chess.
+        if (position.turn === ColorImpl.BLACK && !hasAtLeastOnePiece(position, ColorImpl.WHITE)) {
+            // White must have at least one piece if he/she has just played in horde chess.
             return;
         }
     }
 
     // Condition (2)
-    if (position.king[1 - position.turn] >= 0 && isAttacked(position, position.king[1 - position.turn], position.turn)) {
+    if (position.king[1 - position.turn] >= 0 &&
+        isAttacked(position, position.king[1 - position.turn], position.turn)) {
         return;
     }
 
@@ -93,7 +96,8 @@ export function refreshLegalFlagAndKingSquares(position: PositionImpl) {
 /**
  * Detect the kings of the given color that are present on the chess board.
  *
- * @returns `true` if the number of found king(s) corresponds is compatible with a legal position according to the given variant.
+ * @returns `true` if the number of found king(s) corresponds is compatible with a legal position
+ *          according to the given variant.
  */
 function refreshKingSquare(position: PositionImpl, color: number) {
     const target = PieceImpl.KING * 2 + color;
@@ -105,7 +109,8 @@ function refreshKingSquare(position: PositionImpl, color: number) {
     }
 
     // Expectation: no king of the given color is supposed to be present on the board.
-    else if (position.variant === GameVariantImpl.NO_KING || position.variant === GameVariantImpl.BLACK_KING_ONLY - color ||
+    else if (position.variant === GameVariantImpl.NO_KING ||
+        position.variant === GameVariantImpl.BLACK_KING_ONLY - color ||
         (position.variant === GameVariantImpl.HORDE && color === ColorImpl.WHITE)) {
         for (let sq = 0; sq < 120; sq += (sq & 0x7) === 7 ? 9 : 1) {
             if (position.board[sq] === target) {
@@ -180,7 +185,11 @@ export function isKingSafeAfterMove(position: PositionImpl, from: number, to: nu
 
     // Step (8) -> Is the king safe after the displacement?
     try {
-        return !isAttacked(position, movingPiece === PieceImpl.KING ? to : position.king[position.turn], 1 - position.turn);
+        return !isAttacked(
+            position,
+            movingPiece === PieceImpl.KING ? to : position.king[position.turn],
+            1 - position.turn,
+        );
     }
 
     // Step (9) -> Reverse the displacement.
@@ -221,10 +230,12 @@ function computeEffectiveCastlingForRegularChess(position: PositionImpl, color: 
     }
     const targetRook = PieceImpl.ROOK * 2 + color;
     let result = 0;
-    if ((position.castling[color] & 0x01) !== 0 && position.board[rankOffset] === targetRook) { // queen-side castling
+    if ((position.castling[color] & 0x01) !== 0 && position.board[rankOffset] === targetRook) {
+        // queen-side castling
         result |= 0x01;
     }
-    if ((position.castling[color] & 0x80) !== 0 && position.board[rankOffset + 7] === targetRook) { // king-side castling
+    if ((position.castling[color] & 0x80) !== 0 && position.board[rankOffset + 7] === targetRook) {
+        // king-side castling
         result |= 0x80;
     }
     return result;
@@ -233,7 +244,8 @@ function computeEffectiveCastlingForRegularChess(position: PositionImpl, color: 
 
 function computeEffectiveCastlingForChess960(position: PositionImpl, color: number) {
     const rankOffset = 112 * color;
-    if (position.king[color] <= rankOffset || position.king[color] >= rankOffset + 7 || position.castling[color] === 0) { // The king must not be in the corners.
+    if (position.king[color] <= rankOffset || position.king[color] >= rankOffset + 7 ||
+        position.castling[color] === 0) { // The king must not be in the corners.
         return 0;
     }
 
@@ -295,7 +307,8 @@ export function refreshEffectiveEnPassant(position: PositionImpl) {
         return;
     }
 
-    // Geometric condition: for the effective en-passant flag to be set for instance to file E, assuming black is about to play:
+    // Geometric condition: for the effective en-passant flag to be set for instance to file E,
+    // assuming black is about to play:
     // - e2 and e3 must be empty,
     // - there must be a white pawn on e4,
     // - and there must be at least one black pawn on d4 or f4.
@@ -304,7 +317,8 @@ export function refreshEffectiveEnPassant(position: PositionImpl) {
     const square4 = (4 - position.turn) * 16 + position.enPassant;
     const capturingPawn = PieceImpl.PAWN * 2 + position.turn;
     const capturedPawn = PieceImpl.PAWN * 2 + 1 - position.turn;
-    if (position.board[square2] !== SpI.EMPTY || position.board[square3] !== SpI.EMPTY || position.board[square4] !== capturedPawn) {
+    if (position.board[square2] !== SpI.EMPTY || position.board[square3] !== SpI.EMPTY ||
+        position.board[square4] !== capturedPawn) {
         return;
     }
     const hasCapturingPawnBefore = ((square4 - 1) & 0x88) === 0 && position.board[square4 - 1] === capturingPawn;
