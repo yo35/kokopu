@@ -39,8 +39,8 @@ import { refreshEffectiveCastling, refreshEffectiveEnPassant } from './legality'
 import { InvalidFEN } from '../exception';
 import { i18n } from '../i18n';
 
-const FEN_PIECE_SYMBOL = [ ...'KkQqRrBbNnPp' ];
-const EN_PASSANT_RANK = [ '6', '3' ];
+const FEN_PIECE_SYMBOL = [...'KkQqRrBbNnPp'];
+const EN_PASSANT_RANK = ['6', '3'];
 
 
 /**
@@ -76,8 +76,8 @@ export function ascii(
 
     // Board scanning
     const lineSeparator = prefix + (coordinateVisible ? '  ' : '') + '+---+---+---+---+---+---+---+---+\n';
-    const rows = flipped ? [ 0, 1, 2, 3, 4, 5, 6, 7 ] : [ 7, 6, 5, 4, 3, 2, 1, 0 ];
-    const columns = flipped ? [ 7, 6, 5, 4, 3, 2, 1, 0 ] : [ 0, 1, 2, 3, 4, 5, 6, 7 ];
+    const rows = flipped ? [0, 1, 2, 3, 4, 5, 6, 7] : [7, 6, 5, 4, 3, 2, 1, 0];
+    const columns = flipped ? [7, 6, 5, 4, 3, 2, 1, 0] : [0, 1, 2, 3, 4, 5, 6, 7];
     let result = lineSeparator;
     for (const r of rows) {
         result += prefix;
@@ -346,7 +346,7 @@ export function parseFEN(
 
 
 function castlingFromStringFEN(castling: string, strict: boolean): number[] | null {
-    const result = [ 0, 0 ];
+    const result = [0, 0];
     if (castling === '-') {
         return result;
     }
@@ -362,7 +362,7 @@ function castlingFromStringFEN(castling: string, strict: boolean): number[] | nu
 
 
 function castlingFromStringXFEN(castling: string, strict: boolean, board: number[]): number[] | null {
-    const result = [ 0, 0 ];
+    const result = [0, 0];
     if (castling === '-') {
         return result;
     }

@@ -8,7 +8,7 @@
                 "comment": "I'm a long comment with sub-variation siblings.",
                 "isLongComment": true,
                 "variations": [
-                    [ "d4", "d5" ]
+                    ["d4", "d5"]
                 ]
             },
             "e5",
@@ -29,9 +29,9 @@
                 "variations": [
                     {
                         "isLongVariation": true,
-                        "nodes": [ "Bb5", "a6" ]
+                        "nodes": ["Bb5", "a6"]
                     },
-                    [ "d4" ]
+                    ["d4"]
                 ]
             },
             {
@@ -41,7 +41,7 @@
                         "isLongVariation": true,
                         "comment": "I'm a long comment at the beginning of a variation.",
                         "isLongComment": true,
-                        "nodes": [ "d6" ]
+                        "nodes": ["d6"]
                     }
                 ]
             }

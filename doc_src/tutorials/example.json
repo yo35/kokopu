@@ -1,11 +1,11 @@
 {
     "white": { "name": "Paulsen, Louis" },
     "black": { "name": "Morphy, Paul" },
-    "event": "1st American Chess Congress", 
+    "event": "1st American Chess Congress",
     "round": 4,
     "subRound": 6,
     "date": "1857-11-03",
-    "site": "New York, NY USA", 
+    "site": "New York, NY USA",
     "result": "0-1",
     "mainVariation": [
         "e4",
@@ -45,7 +45,7 @@
             "comment": "Morphy took twelve minutes over his next move, probably to assure himself that the combination was sound and that he had a forced win in every variation.",
             "isLongComment": true
         },
-        { "notation": "Qxf3", "nags": [ 3 ] },
+        { "notation": "Qxf3", "nags": [3] },
         "gxf3",
         "Rg6+",
         "Kh1",
@@ -59,7 +59,7 @@
                         "Rg1",
                         "Rxg1+",
                         "Kxg1",
-                        { "notation": "Re1+", "nags": [ 19 ] }
+                        { "notation": "Re1+", "nags": [19] }
                     ]
                 }
             ]
@@ -74,7 +74,7 @@
                 {
                     "isLongVariation": true,
                     "nodes": [
-                        { "notation": "Rg2", "comment": "would have won more quickly. For instance:", "nags": [ 1 ] },
+                        { "notation": "Rg2", "comment": "would have won more quickly. For instance:", "nags": [1] },
                         "Qd3",
                         "Rxf2+",
                         "Kg1",

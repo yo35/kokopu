@@ -325,7 +325,7 @@ function doParseGame(stream: TokenStream) {
             // Comment
             case TokenType.COMMENT: {
                 const { comment, tags } = stream.tokenValue<TokenCommentData>();
-                for (const [ key, value ] of tags) {
+                for (const [key, value] of tags) {
                     node!.tag(key, value);
                 }
                 if (comment !== undefined) {

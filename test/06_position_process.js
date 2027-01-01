@@ -250,7 +250,7 @@ describe('Standard algebraic notation generation', () => {
 
 
 describe('UCI notation parsing', () => {
-    const PROMO = [ '', 'k', 'q', 'r', 'b', 'n', 'p' ];
+    const PROMO = ['', 'k', 'q', 'r', 'b', 'n', 'p'];
     itForEach(elem => {
         const pos = createPosition(elem);
         let moves = [];
@@ -283,8 +283,8 @@ describe('UCI notation parsing', () => {
 
 
 describe('Standard algebraic notation parsing', () => {
-    const RANK_DISAMBIGUATION = [ '', '1', '2', '3', '4', '5', '6', '7', '8' ];
-    const FILE_DISAMBIGUATION = [ '', 'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h' ];
+    const RANK_DISAMBIGUATION = ['', '1', '2', '3', '4', '5', '6', '7', '8'];
+    const FILE_DISAMBIGUATION = ['', 'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'];
 
     itForEach(elem => {
         const pos = createPosition(elem);
@@ -310,7 +310,7 @@ describe('Standard algebraic notation parsing', () => {
         // Pawn move
         forEachSquare(to => {
             for (const fd of FILE_DISAMBIGUATION) {
-                for (const promo of [ '', '=K', '=Q', '=R', '=B', '=N', '=P' ]) {
+                for (const promo of ['', '=K', '=Q', '=R', '=B', '=N', '=P']) {
                     const text = fd + to + promo;
                     parseNotation(text);
                 }

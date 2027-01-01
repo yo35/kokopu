@@ -56,7 +56,7 @@ function runWebpack(mode, outputFilename) {
             library: { name: 'kokopu', type: 'umd' },
             globalObject: 'this',
         },
-        plugins: [ new webpack.BannerPlugin({ banner, raw: true }) ],
+        plugins: [new webpack.BannerPlugin({ banner, raw: true })],
         module: {
             rules: [
                 {
@@ -74,7 +74,7 @@ function runWebpack(mode, outputFilename) {
             ],
         },
         resolve: {
-            extensions: [ '.ts', '.js' ],
+            extensions: ['.ts', '.js'],
         },
     };
 
@@ -103,10 +103,10 @@ async function buildArchive() {
     fs.mkdirSync(path.dirname(output), { recursive: true });
     const archive = new ZipArchive();
     archive.pipe(fs.createWriteStream(output));
-    for (const file of [ 'README.md', 'CHANGELOG.md', 'LICENSE' ]) {
+    for (const file of ['README.md', 'CHANGELOG.md', 'LICENSE']) {
         archive.file(path.resolve(__dirname, '../' + file), { name: file });
     }
-    for (const file of [ 'kokopu.js', 'kokopu.min.js', 'kokopu.min.js.LICENSE.txt' ]) {
+    for (const file of ['kokopu.js', 'kokopu.min.js', 'kokopu.min.js.LICENSE.txt']) {
         archive.file(path.resolve(buildDir, file), { name: file });
     }
     return archive.finalize();

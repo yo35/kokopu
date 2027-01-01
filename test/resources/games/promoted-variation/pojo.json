@@ -5,13 +5,13 @@
         {
             "notation": "d5",
             "variations": [
-                [ "c5" ],
+                ["c5"],
                 [
                     "e5",
                     { "notation": "Nf3", "comment": "Used to be the main line" }
                 ],
-                [ "c6" ],
-                [ "g6" ],
+                ["c6"],
+                ["g6"],
                 [
                     "d6",
                     { "notation": "d4", "comment": "Used to be a nested variation" }

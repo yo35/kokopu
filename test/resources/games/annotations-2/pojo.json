@@ -1,9 +1,9 @@
 {
     "event": "Game with annotations 2",
     "mainVariation": {
-        "nags": [ 10 ],
+        "nags": [10],
         "nodes": [
-            { "notation": "e4", "nags": [ 5, 13 ] },
+            { "notation": "e4", "nags": [5, 13] },
             "e5",
             { "notation": "Nf3", "tags": { "cal": "Rf3e5" } },
             { "notation": "Nc6", "tags": { "emptytag": "" } },

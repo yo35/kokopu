@@ -26,6 +26,7 @@ import { Color, Piece, ColoredPiece, File, Rank, Square, GameResult, GameVariant
 
 /* eslint-disable
 @stylistic/computed-property-spacing,
+@stylistic/list-style,
 @stylistic/no-multi-spaces,
 @stylistic/no-whitespace-before-property,
 @stylistic/semi-spacing,
@@ -99,11 +100,11 @@ export const enum GameVariantImpl {
 }
 
 
-const COLOR_SYMBOL    = [ ...'wb' ];
-const PIECE_SYMBOL    = [ ...'kqrbnp' ];
-const FILE_SYMBOL     = [ ...'abcdefgh' ];
-const RANK_SYMBOL     = [ ...'12345678' ];
-const RESULT_SYMBOL   = [ '1-0', '0-1', '1/2-1/2', '*' ];
+const COLOR_SYMBOL    = [...'wb'];
+const PIECE_SYMBOL    = [...'kqrbnp'];
+const FILE_SYMBOL     = [...'abcdefgh'];
+const RANK_SYMBOL     = [...'12345678'];
+const RESULT_SYMBOL   = ['1-0', '0-1', '1/2-1/2', '*'];
 const VARIANT_SYMBOL  = [
     'regular',
     'chess960',
@@ -113,7 +114,7 @@ const VARIANT_SYMBOL  = [
     'antichess',
     'horde',
 ];
-const FIGURINE_SYMBOL = [ ...'\u2654\u265a\u2655\u265b\u2656\u265c\u2657\u265d\u2658\u265e\u2659\u265f' ];
+const FIGURINE_SYMBOL = [...'\u2654\u265a\u2655\u265b\u2656\u265c\u2657\u265d\u2658\u265e\u2659\u265f'];
 
 
 export function colorToString  (color   : number) { return COLOR_SYMBOL  [color  ] as Color      ; }

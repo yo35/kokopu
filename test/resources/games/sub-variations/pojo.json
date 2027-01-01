@@ -7,13 +7,13 @@
             {
                 "notation": "e5",
                 "variations": [
-                    [ "c6" ],
+                    ["c6"],
                     [
                         "c5",
                         {
                             "notation": "Nc3",
                             "variations": [
-                                [ "Nf3", "d6" ]
+                                ["Nf3", "d6"]
                             ]
                         }
                     ]
@@ -34,13 +34,13 @@
                         {
                             "notation": "a6",
                             "variations": [
-                                [ "Nf6" ]
+                                ["Nf6"]
                             ]
                         },
                         {
                             "notation": "Ba4",
                             "variations": [
-                                [ "Bxc6", "dxc6" ]
+                                ["Bxc6", "dxc6"]
                             ]
                         }
                     ]

@@ -40,7 +40,15 @@ const customXFEN = 'qrkbrnbn/pppppppp/8/8/8/8/PPPPPPPP/QRKBRNBN w BEbe - 0 1';
 const customXFENAsFEN = 'qrkbrnbn/pppppppp/8/8/8/8/PPPPPPPP/QRKBRNBN w KQkq - 0 1';
 const customFENHorde = '1Q3rk1/2P4p/1P2pp2/2PP4/5P1P/2q1PPPP/2P1PPPP/2PPPPPP b - - 0 1';
 
-const variants = [ 'regular', 'chess960', 'no-king', 'white-king-only', 'black-king-only', 'antichess', 'horde' ];
+const variants = [
+    'regular',
+    'chess960',
+    'no-king',
+    'white-king-only',
+    'black-king-only',
+    'antichess',
+    'horde',
+];
 
 
 describe('Position constructor', () => {
@@ -253,7 +261,7 @@ describe('Reset 960 mutator', () => {
         });
     }
 
-    for (const elem of [ 960, 18.3, '546' ]) {
+    for (const elem of [960, 18.3, '546']) {
         it('Error with Scharnagl code ' + elem, () => {
             const p = new Position();
             assert.throws(() => p.reset960(elem), exception.IllegalArgument);
@@ -379,14 +387,14 @@ describe('Position getters', () => {
     it('Get en-passant 1', () => { const p = new Position(); assert.deepEqual(p.enPassant(), '-'); });
     it('Get en-passant 2', () => { const p = new Position(currentFEN); assert.deepEqual(p.enPassant(), 'e'); });
 
-    for (const elem of [ 'j1', 'f9' ]) {
+    for (const elem of ['j1', 'f9']) {
         it('Error for board with ' + elem, () => {
             const p = new Position();
             assert.throws(() => p.square(elem), exception.IllegalArgument);
         });
     }
 
-    for (const elem of [ 'bK', 'wa' ]) {
+    for (const elem of ['bK', 'wa']) {
         it('Error for castling with ' + elem, () => {
             const p = new Position();
             assert.throws(() => p.castling(elem), exception.IllegalArgument);
@@ -394,7 +402,7 @@ describe('Position getters', () => {
         });
     }
 
-    for (const elem of [ 'wA', 'bq' ]) {
+    for (const elem of ['wA', 'bq']) {
         it('Error for castling (chess960) with ' + elem, () => {
             const p = new Position('chess960', 123);
             assert.throws(() => p.castling(elem), exception.IllegalArgument);
@@ -472,28 +480,28 @@ describe('Position setters', () => {
         testCastlingEnPassantFEN(p, 'Fadf', '-', 'rknnbrqb/pppppppp/8/8/8/8/PPPPPPPP/RKNNBRQB w Faf - 0 1');
     });
 
-    for (const elem of [ 'p', 'Q', 'kw' ]) {
+    for (const elem of ['p', 'Q', 'kw']) {
         it('Error for board with colored piece ' + elem, () => {
             const p = new Position();
             assert.throws(() => p.square('d4', elem), exception.IllegalArgument);
         });
     }
 
-    for (const elem of [ '', 'W', 'bb', 'wb' ]) {
+    for (const elem of ['', 'W', 'bb', 'wb']) {
         it('Error for turn with ' + (elem === '' ? '<empty string>' : elem), () => {
             const p = new Position();
             assert.throws(() => p.turn(elem), exception.IllegalArgument);
         });
     }
 
-    for (const elem of [ 0, 1, 'false', 'true' ]) {
+    for (const elem of [0, 1, 'false', 'true']) {
         it('Error for set castling with ' + (elem === '' ? '<empty string>' : elem), () => {
             const p = new Position();
             assert.throws(() => p.castling('wk', elem), exception.IllegalArgument);
         });
     }
 
-    for (const elem of [ '', 'i', 'gg', 'abcdefgh' ]) {
+    for (const elem of ['', 'i', 'gg', 'abcdefgh']) {
         it('Error for en-passant with ' + (elem === '' ? '<empty string>' : elem), () => {
             const p = new Position();
             assert.throws(() => p.enPassant(elem), exception.IllegalArgument);

@@ -16,7 +16,7 @@
                 {
                     "isLongVariation": true,
                     "comment": "I'm a long variation followed by an empty variation.",
-                    "nodes": [ "Nc3" ]
+                    "nodes": ["Nc3"]
                 },
                 []
             ]

@@ -6,11 +6,11 @@
         {
             "notation": "Nf3",
             "variations": [
-                [ "Nc3" ],
+                ["Nc3"],
                 {
                     "comment": "I'm a comment..."
                 },
-                [ "f4" ]
+                ["f4"]
             ]
         }
     ]

@@ -40,7 +40,7 @@
     ],
     "devDependencies": {
         "@eslint/js": "^10.0.1",
-        "@stylistic/eslint-plugin": "^5.10.0",
+        "@stylistic/eslint-plugin": "^6.1.2",
         "archiver": "^8.0.0",
         "commander": "^15.1.0",
         "eslint": "^10.17.0",

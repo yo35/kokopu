@@ -26,6 +26,7 @@ import { ColorImpl, PieceImpl, CpI, SpI, SquareImpl, GameVariantImpl } from './b
 
 
 const EMPTY_BOARD = [
+    /* eslint-disable @stylistic/list-style */
     SpI.EMPTY, SpI.EMPTY, SpI.EMPTY, SpI.EMPTY, SpI.EMPTY, SpI.EMPTY, SpI.EMPTY, SpI.EMPTY,
     SpI.INVALID, SpI.INVALID, SpI.INVALID, SpI.INVALID, SpI.INVALID, SpI.INVALID, SpI.INVALID, SpI.INVALID,
     SpI.EMPTY, SpI.EMPTY, SpI.EMPTY, SpI.EMPTY, SpI.EMPTY, SpI.EMPTY, SpI.EMPTY, SpI.EMPTY,
@@ -41,9 +42,11 @@ const EMPTY_BOARD = [
     SpI.EMPTY, SpI.EMPTY, SpI.EMPTY, SpI.EMPTY, SpI.EMPTY, SpI.EMPTY, SpI.EMPTY, SpI.EMPTY,
     SpI.INVALID, SpI.INVALID, SpI.INVALID, SpI.INVALID, SpI.INVALID, SpI.INVALID, SpI.INVALID, SpI.INVALID,
     SpI.EMPTY, SpI.EMPTY, SpI.EMPTY, SpI.EMPTY, SpI.EMPTY, SpI.EMPTY, SpI.EMPTY, SpI.EMPTY,
+    /* eslint-enable */
 ];
 
 const REGULAR_START_BOARD = [
+    /* eslint-disable @stylistic/list-style */
     CpI.WR, CpI.WN, CpI.WB, CpI.WQ, CpI.WK, CpI.WB, CpI.WN, CpI.WR,
     SpI.INVALID, SpI.INVALID, SpI.INVALID, SpI.INVALID, SpI.INVALID, SpI.INVALID, SpI.INVALID, SpI.INVALID,
     CpI.WP, CpI.WP, CpI.WP, CpI.WP, CpI.WP, CpI.WP, CpI.WP, CpI.WP,
@@ -59,9 +62,11 @@ const REGULAR_START_BOARD = [
     CpI.BP, CpI.BP, CpI.BP, CpI.BP, CpI.BP, CpI.BP, CpI.BP, CpI.BP,
     SpI.INVALID, SpI.INVALID, SpI.INVALID, SpI.INVALID, SpI.INVALID, SpI.INVALID, SpI.INVALID, SpI.INVALID,
     CpI.BR, CpI.BN, CpI.BB, CpI.BQ, CpI.BK, CpI.BB, CpI.BN, CpI.BR,
+    /* eslint-enable */
 ];
 
 const HORDE_START_BOARD = [
+    /* eslint-disable @stylistic/list-style */
     CpI.WP, CpI.WP, CpI.WP, CpI.WP, CpI.WP, CpI.WP, CpI.WP, CpI.WP,
     SpI.INVALID, SpI.INVALID, SpI.INVALID, SpI.INVALID, SpI.INVALID, SpI.INVALID, SpI.INVALID, SpI.INVALID,
     CpI.WP, CpI.WP, CpI.WP, CpI.WP, CpI.WP, CpI.WP, CpI.WP, CpI.WP,
@@ -77,6 +82,7 @@ const HORDE_START_BOARD = [
     CpI.BP, CpI.BP, CpI.BP, CpI.BP, CpI.BP, CpI.BP, CpI.BP, CpI.BP,
     SpI.INVALID, SpI.INVALID, SpI.INVALID, SpI.INVALID, SpI.INVALID, SpI.INVALID, SpI.INVALID, SpI.INVALID,
     CpI.BR, CpI.BN, CpI.BB, CpI.BQ, CpI.BK, CpI.BB, CpI.BN, CpI.BR,
+    /* eslint-enable */
 ];
 
 
@@ -120,8 +126,8 @@ const START_POSITION_INFO: (StartPositionInfo | null)[] = [
 
     { // Regular chess
         board: REGULAR_START_BOARD,
-        castling: [ 129 /* (1 << A-file) | (1 << H-file) */, 129 /* (1 << A-file) | (1 << H-file) */ ],
-        king: [ SquareImpl.E1, SquareImpl.E8 ],
+        castling: [129 /* (1 << A-file) | (1 << H-file) */, 129 /* (1 << A-file) | (1 << H-file) */],
+        king: [SquareImpl.E1, SquareImpl.E8],
     },
 
     null, // Chess960
@@ -131,14 +137,14 @@ const START_POSITION_INFO: (StartPositionInfo | null)[] = [
 
     { // Antichess
         board: REGULAR_START_BOARD,
-        castling: [ 0, 0 ],
-        king: [ -1, -1 ],
+        castling: [0, 0],
+        king: [-1, -1],
     },
 
     { // Horde
         board: HORDE_START_BOARD,
-        castling: [ 0, 129 /* (1 << A-file) | (1 << H-file) */ ],
-        king: [ -1, SquareImpl.E8 ],
+        castling: [0, 129 /* (1 << A-file) | (1 << H-file) */],
+        king: [-1, SquareImpl.E8],
     },
 ];
 
@@ -152,12 +158,12 @@ export function makeEmpty(variant: number): PositionImpl {
     return {
         board: EMPTY_BOARD.slice(),
         turn: ColorImpl.WHITE,
-        castling: [ 0, 0 ],
+        castling: [0, 0],
         enPassant: -1,
         variant: variant,
         legal: variant === GameVariantImpl.NO_KING,
-        king: [ -1, -1 ],
-        effectiveCastling: [ 0, 0 ],
+        king: [-1, -1],
+        effectiveCastling: [0, 0],
         effectiveEnPassant: -1,
     };
 }
@@ -194,6 +200,7 @@ export function make960FromScharnagl(scharnaglCode: number): PositionImpl {
     const rank8 = info.pieceScheme.map(piece => piece * 2 + ColorImpl.BLACK);
     return {
         board: [
+            /* eslint-disable @stylistic/list-style */
             rank1[0], rank1[1], rank1[2], rank1[3], rank1[4], rank1[5], rank1[6], rank1[7],
             SpI.INVALID, SpI.INVALID, SpI.INVALID, SpI.INVALID, SpI.INVALID, SpI.INVALID, SpI.INVALID, SpI.INVALID,
             CpI.WP, CpI.WP, CpI.WP, CpI.WP, CpI.WP, CpI.WP, CpI.WP, CpI.WP,
@@ -209,14 +216,15 @@ export function make960FromScharnagl(scharnaglCode: number): PositionImpl {
             CpI.BP, CpI.BP, CpI.BP, CpI.BP, CpI.BP, CpI.BP, CpI.BP, CpI.BP,
             SpI.INVALID, SpI.INVALID, SpI.INVALID, SpI.INVALID, SpI.INVALID, SpI.INVALID, SpI.INVALID, SpI.INVALID,
             rank8[0], rank8[1], rank8[2], rank8[3], rank8[4], rank8[5], rank8[6], rank8[7],
+            /* eslint-enable */
         ],
         turn: ColorImpl.WHITE,
-        castling: [ info.castling, info.castling ],
+        castling: [info.castling, info.castling],
         enPassant: -1,
         variant: GameVariantImpl.CHESS960,
         legal: true,
-        king: [ SquareImpl.A1 + info.kingFile, SquareImpl.A8 + info.kingFile ],
-        effectiveCastling: [ info.castling, info.castling ],
+        king: [SquareImpl.A1 + info.kingFile, SquareImpl.A8 + info.kingFile],
+        effectiveCastling: [info.castling, info.castling],
         effectiveEnPassant: -1,
     };
 }
@@ -226,7 +234,7 @@ export function make960FromScharnagl(scharnaglCode: number): PositionImpl {
  * @param scharnaglCode - Integer between 0 and 959 inclusive.
  */
 function decodeScharnagl(scharnaglCode: number): ScharnaglInfo {
-    const scheme = [ -1, -1, -1, -1, -1, -1, -1, -1 ];
+    const scheme = [-1, -1, -1, -1, -1, -1, -1, -1];
     let castling = 0;
     let kingFile = -1;
 

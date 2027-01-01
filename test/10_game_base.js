@@ -367,7 +367,7 @@ describe('NAGs', () => {
 
     itOnNodeAndVariation('Set & test', nodeGetter => {
         nodeGetter().addNag(34);
-        assert.deepEqual(nodeGetter().nags(), [ 34 ]);
+        assert.deepEqual(nodeGetter().nags(), [34]);
         assert.deepEqual(nodeGetter().hasNag(34), true);
         assert.deepEqual(nodeGetter().hasNag(42), false);
     });
@@ -376,15 +376,15 @@ describe('NAGs', () => {
         nodeGetter().addNag(18);
         nodeGetter().addNag(21);
         nodeGetter().addNag(5);
-        assert.deepEqual(nodeGetter().nags(), [ 5, 18, 21 ]);
+        assert.deepEqual(nodeGetter().nags(), [5, 18, 21]);
         nodeGetter().removeNag(18);
-        assert.deepEqual(nodeGetter().nags(), [ 5, 21 ]);
+        assert.deepEqual(nodeGetter().nags(), [5, 21]);
         assert.deepEqual(nodeGetter().hasNag(18), false);
         assert.deepEqual(nodeGetter().hasNag(21), true);
         nodeGetter().removeNag(5);
-        assert.deepEqual(nodeGetter().nags(), [ 21 ]);
+        assert.deepEqual(nodeGetter().nags(), [21]);
         nodeGetter().removeNag(16);
-        assert.deepEqual(nodeGetter().nags(), [ 21 ]);
+        assert.deepEqual(nodeGetter().nags(), [21]);
         nodeGetter().removeNag(21);
         assert.deepEqual(nodeGetter().nags(), []);
     });
@@ -396,14 +396,14 @@ describe('NAGs', () => {
         nodeGetter().addNag(1234);
         nodeGetter().addNag(2);
         nodeGetter().addNag(1);
-        assert.deepEqual(nodeGetter().nags(), [ 1, 2, 11, 18, 34, 1234 ]);
+        assert.deepEqual(nodeGetter().nags(), [1, 2, 11, 18, 34, 1234]);
     });
 
     itOnNodeAndVariation('Clear NAGs', nodeGetter => {
         nodeGetter().addNag(52);
         nodeGetter().addNag(3);
         nodeGetter().addNag(14);
-        assert.deepEqual(nodeGetter().nags(), [ 3, 14, 52 ]);
+        assert.deepEqual(nodeGetter().nags(), [3, 14, 52]);
         nodeGetter().clearNags();
         assert.deepEqual(nodeGetter().nags(), []);
     });
@@ -414,9 +414,9 @@ describe('NAGs', () => {
         nodeGetter().addNag(14);
         nodeGetter().addNag(24);
         nodeGetter().addNag(31);
-        assert.deepEqual(nodeGetter().nags(), [ 1, 14, 18, 24, 31 ]);
+        assert.deepEqual(nodeGetter().nags(), [1, 14, 18, 24, 31]);
         nodeGetter().filterNags(nag => nag % 2 === 1);
-        assert.deepEqual(nodeGetter().nags(), [ 1, 31 ]);
+        assert.deepEqual(nodeGetter().nags(), [1, 31]);
     });
 
     function itInvalidNag(label, value) {
@@ -467,32 +467,32 @@ describe('Tags', () => {
 
     itOnNodeAndVariation('Set & get', nodeGetter => {
         nodeGetter().tag('TheKey', 'TheValue');
-        assert.deepEqual(nodeGetter().tags(), [ 'TheKey' ]);
+        assert.deepEqual(nodeGetter().tags(), ['TheKey']);
         assert.deepEqual(nodeGetter().tag('TheKey'), 'TheValue');
         assert.deepEqual(nodeGetter().tag('AnotherKey'), undefined);
     });
 
     itOnNodeAndVariation('Set empty string', nodeGetter => {
         nodeGetter().tag('TheKey1', '');
-        assert.deepEqual(nodeGetter().tags(), [ 'TheKey1' ]);
+        assert.deepEqual(nodeGetter().tags(), ['TheKey1']);
         assert.deepEqual(nodeGetter().tag('TheKey1'), '');
     });
 
     itOnNodeAndVariation('Set blank string', nodeGetter => {
         nodeGetter().tag('__TheKey__', '  ');
-        assert.deepEqual(nodeGetter().tags(), [ '__TheKey__' ]);
+        assert.deepEqual(nodeGetter().tags(), ['__TheKey__']);
         assert.deepEqual(nodeGetter().tag('__TheKey__'), '  ');
     });
 
     itOnNodeAndVariation('Set non-string (number)', nodeGetter => {
         nodeGetter().tag('_', 42);
-        assert.deepEqual(nodeGetter().tags(), [ '_' ]);
+        assert.deepEqual(nodeGetter().tags(), ['_']);
         assert.deepEqual(nodeGetter().tag('_'), '42');
     });
 
     itOnNodeAndVariation('Set non-string (boolean)', nodeGetter => {
         nodeGetter().tag('123', false);
-        assert.deepEqual(nodeGetter().tags(), [ '123' ]);
+        assert.deepEqual(nodeGetter().tags(), ['123']);
         assert.deepEqual(nodeGetter().tag('123'), 'false');
     });
 
@@ -518,13 +518,13 @@ describe('Tags', () => {
         nodeGetter().tag('32', 'blah');
         nodeGetter().tag('xyz', 0);
         nodeGetter().tag('Blah', 33);
-        assert.deepEqual(nodeGetter().tags(), [ '1234', '32', 'ABCD', 'Blah', 'TheKey', '_a', 'xyz' ]);
+        assert.deepEqual(nodeGetter().tags(), ['1234', '32', 'ABCD', 'Blah', 'TheKey', '_a', 'xyz']);
     });
 
     itOnNodeAndVariation('Clear tags', nodeGetter => {
         nodeGetter().tag('TheKey1', 'TheValue');
         nodeGetter().tag('TheKey2', 'TheOtherValue');
-        assert.deepEqual(nodeGetter().tags(), [ 'TheKey1', 'TheKey2' ]);
+        assert.deepEqual(nodeGetter().tags(), ['TheKey1', 'TheKey2']);
         nodeGetter().clearTags();
         assert.deepEqual(nodeGetter().tags(), []);
     });
@@ -534,9 +534,9 @@ describe('Tags', () => {
         nodeGetter().tag('cd', 'b');
         nodeGetter().tag('ef', 'c');
         nodeGetter().tag('gh', 'd');
-        assert.deepEqual(nodeGetter().tags(), [ 'ab', 'cd', 'ef', 'gh' ]);
+        assert.deepEqual(nodeGetter().tags(), ['ab', 'cd', 'ef', 'gh']);
         nodeGetter().filterTags((tagKey, tagValue) => tagKey.includes('b') || tagValue.includes('d'));
-        assert.deepEqual(nodeGetter().tags(), [ 'ab', 'gh' ]);
+        assert.deepEqual(nodeGetter().tags(), ['ab', 'gh']);
     });
 
     function itInvalidKey(label, action) {
@@ -690,7 +690,7 @@ describe('Following ID', () => {
         assert.deepEqual(variation.followingId(0), variation.id());
 
         // Check the method on each node of the variation.
-        const previousNodesOrVariation = [ variation ];
+        const previousNodesOrVariation = [variation];
         let currentNode = variation.first();
         while (currentNode) {
 

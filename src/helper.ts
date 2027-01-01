@@ -227,7 +227,7 @@ export function variantWithCanonicalStartPosition(variant: GameVariant): boolean
 
 const NAG_SYMBOLS = new Map<number, string>();
 
-/* eslint-disable @stylistic/no-multi-spaces, @stylistic/space-in-parens */
+/* eslint-disable @stylistic/list-style, @stylistic/no-multi-spaces, @stylistic/space-in-parens */
 NAG_SYMBOLS.set(  1, '!'            ); // good move
 NAG_SYMBOLS.set(  2, '?'            ); // bad move
 NAG_SYMBOLS.set(  3, '!!'           ); // very good move

@@ -16,20 +16,21 @@ export default defineConfig(
         rules: {
 
             // Style
-            '@stylistic/array-bracket-spacing': [ 'error', 'always' ],
-            '@stylistic/arrow-parens': [ 'error', 'as-needed' ],
-            '@stylistic/indent': [ 'error', 4, { SwitchCase: 1 } ],
-            '@stylistic/indent-binary-ops': [ 'error', 4 ],
-            '@stylistic/function-paren-newline': [ 'error', 'multiline-arguments' ],
-            '@stylistic/linebreak-style': [ 'error', 'unix' ],
-            '@stylistic/max-len': [ 'error', { code: 120, ignoreUrls: true, ignoreRegExpLiterals: true } ],
+            '@stylistic/arrow-parens': ['error', 'as-needed'],
+            '@stylistic/indent': ['error', 4, { SwitchCase: 1 }],
+            '@stylistic/indent-binary-ops': ['error', 4],
+            '@stylistic/linebreak-style': ['error', 'unix'],
+            '@stylistic/max-len': ['error', { code: 120, ignoreUrls: true, ignoreRegExpLiterals: true }],
             '@stylistic/max-statements-per-line': 'off',
-            '@stylistic/member-delimiter-style': [ 'error', { singleline: { delimiter: 'comma' }, multiline: { delimiter: 'comma' } } ],
-            '@stylistic/no-multiple-empty-lines': [ 'error', { max: 2 } ],
+            '@stylistic/member-delimiter-style': [
+                'error',
+                { singleline: { delimiter: 'comma' }, multiline: { delimiter: 'comma' } },
+            ],
+            '@stylistic/no-multiple-empty-lines': ['error', { max: 2 }],
             '@stylistic/operator-linebreak': 'off',
             '@stylistic/padded-blocks': 'off',
-            '@stylistic/quotes': [ 'error', 'single' ],
-            '@stylistic/semi': [ 'error', 'always' ],
+            '@stylistic/quotes': ['error', 'single'],
+            '@stylistic/semi': ['error', 'always'],
 
             // Core rules (possible problems)
             'no-constructor-return': 'error',
@@ -54,14 +55,14 @@ export default defineConfig(
             'no-new-func': 'error',
             'no-new-wrappers': 'error',
             'no-octal-escape': 'error',
-            'no-return-assign': [ 'error', 'always' ],
+            'no-return-assign': ['error', 'always'],
             'no-throw-literal': 'error',
             'no-useless-computed-key': 'error',
             'no-useless-concat': 'error',
             'no-useless-rename': 'error',
             'no-useless-return': 'error',
             'no-var': 'error',
-            'no-warning-comments': [ 'warn', { location: 'anywhere', terms: [ 'TODO' ] }],
+            'no-warning-comments': ['warn', { location: 'anywhere', terms: ['TODO'] }],
             'prefer-arrow-callback': 'error',
             'prefer-const': 'error',
             'prefer-regex-literals': 'error',
@@ -69,18 +70,21 @@ export default defineConfig(
 
             // Typescript rules
             '@typescript-eslint/consistent-type-definitions': 'off',
-            '@typescript-eslint/no-empty-function': [ 'error', { allow: [ 'private-constructors', 'protected-constructors' ] } ],
-            '@typescript-eslint/no-extraneous-class': [ 'error', { allowEmpty: true } ],
+            '@typescript-eslint/no-empty-function': [
+                'error',
+                { allow: ['private-constructors', 'protected-constructors'] },
+            ],
+            '@typescript-eslint/no-extraneous-class': ['error', { allowEmpty: true }],
             '@typescript-eslint/no-loop-func': 'error',
             '@typescript-eslint/no-namespace': 'off',
             '@typescript-eslint/no-non-null-assertion': 'off',
             '@typescript-eslint/no-shadow': 'error',
-            '@typescript-eslint/unified-signatures': [ 'error', { ignoreDifferentlyNamedParameters: true } ],
+            '@typescript-eslint/unified-signatures': ['error', { ignoreDifferentlyNamedParameters: true }],
         },
     },
 
     {
-        files: [ 'demo/**' ],
+        files: ['demo/**'],
         languageOptions: {
             globals: {
                 ...globals.node,
@@ -93,7 +97,7 @@ export default defineConfig(
     },
 
     {
-        files: [ 'test/**' ],
+        files: ['test/**'],
         languageOptions: {
             globals: {
                 ...globals.node,

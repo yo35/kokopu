@@ -84,10 +84,10 @@ export class Game {
 
 
     constructor() {
-        this._playerName = [ undefined, undefined ];
-        this._playerElo = [ undefined, undefined ];
-        this._playerTitle = [ undefined, undefined ];
-        this._round = [ undefined, undefined, undefined ];
+        this._playerName = [undefined, undefined];
+        this._playerElo = [undefined, undefined];
+        this._playerTitle = [undefined, undefined];
+        this._round = [undefined, undefined, undefined];
         this._result = GameResultImpl.LINE;
         this._moveTreeRoot = new MoveTreeRoot();
     }
@@ -100,11 +100,11 @@ export class Game {
      * The initial position and moves are not modified.
      */
     clearHeaders(): void {
-        this._playerName = [ undefined, undefined ];
-        this._playerElo = [ undefined, undefined ];
-        this._playerTitle = [ undefined, undefined ];
+        this._playerName = [undefined, undefined];
+        this._playerElo = [undefined, undefined];
+        this._playerTitle = [undefined, undefined];
         this._event = undefined;
-        this._round = [ undefined, undefined, undefined ];
+        this._round = [undefined, undefined, undefined];
         this._date = undefined;
         this._site = undefined;
         this._annotator = undefined;

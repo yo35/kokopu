@@ -131,7 +131,7 @@ describe('Read non-JSONified POJO', () => {
             'Nf3',
             'Nc6',
             { notation: 'd4', comment: 'I\'m a comment...', isLongComment: undefined },
-            { notation: 'exd4', nags: [ 1, undefined, 10 ], tags: { cal: undefined, csl: 'Gd4' } },
+            { notation: 'exd4', nags: [1, undefined, 10], tags: { cal: undefined, csl: 'Gd4' } },
         ],
     }));
 

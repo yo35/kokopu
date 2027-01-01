@@ -3,6 +3,6 @@
     "mainVariation": [
         "d4",
         "d5",
-        { "notation": "c4", "nags": [ -42 ] }
+        { "notation": "c4", "nags": [-42] }
     ]
 }

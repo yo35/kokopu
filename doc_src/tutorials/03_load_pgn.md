@@ -36,8 +36,8 @@ firstGame.result(); // '0-1'
 const mainVariation = firstGame.mainVariation();
 mainVariation.nodes().map(node => node.notation());
 
-// [ 'e4', 'Nc6', 'Nf3', 'd5', 'Bd3', 'Nf6', 'exd5', 'Qxd5', 'Nc3', 'Qh5',
-// 'O-O', 'Bg4', 'h3', 'Ne5', 'hxg4', 'Nfxg4', 'Nxe5', 'Qh2#' ]
+// ['e4', 'Nc6', 'Nf3', 'd5', 'Bd3', 'Nf6', 'exd5', 'Qxd5', 'Nc3', 'Qh5',
+// 'O-O', 'Bg4', 'h3', 'Ne5', 'hxg4', 'Nfxg4', 'Nxe5', 'Qh2#']
 ```
 
 Another example, that handles an annotated game, with text comments and sub-variations (more details on this topic in {@link Node} and {@link Variation}):

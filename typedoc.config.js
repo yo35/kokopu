@@ -31,7 +31,9 @@ fs.mkdirSync(path.resolve(__dirname, tmpDir), { recursive: true });
 
 
 // Generate the changelog page.
-const changelog = fs.readFileSync(path.resolve(__dirname, './CHANGELOG.md'), { encoding: 'utf8' }).split('\n').splice(2);
+const changelog = fs.readFileSync(path.resolve(__dirname, './CHANGELOG.md'), { encoding: 'utf8' })
+    .split('\n')
+    .splice(2);
 changelog.unshift('---', 'title: ChangeLog', '---', '', '# ChangeLog', '', '<div id="changelog">');
 changelog.push('</div>');
 fs.writeFileSync(path.resolve(__dirname, `${tmpDir}/changelog.md`), changelog.join('\n'));
@@ -42,7 +44,7 @@ const generatedAt = formatter.format(Date.now());
 
 // TypeDoc config.
 module.exports = {
-    entryPoints: [ './src/index.ts' ],
+    entryPoints: ['./src/index.ts'],
     out: './dist/docs',
     readme: './doc_src/home.md',
     favicon: './doc_src/kokopu-favicon.png',

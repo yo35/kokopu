@@ -37,7 +37,7 @@ async function runUpload(uploadFun) {
             // To invoke to upload a file.
             async function uploadText(text, distPath) {
                 console.log(`Uploading text to ${distPath}`);
-                await client.put(Readable.from([ text ]), distPath, {
+                await client.put(Readable.from([text]), distPath, {
                     writeStreamOptions: {
                         mode: 0o644,
                     },

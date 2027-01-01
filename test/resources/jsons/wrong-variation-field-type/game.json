@@ -8,8 +8,8 @@
         {
             "notation": "Bb5",
             "variations": [
-                [ "Bc4" ],
-                [ "Nc3" ],
+                ["Bc4"],
+                ["Nc3"],
                 "not-a-variation"
             ]
         }

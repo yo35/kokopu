@@ -35,7 +35,7 @@ import { MoveDescriptor } from '../move_descriptor';
  * Displacement lookup per square index difference.
  */
 const DISPLACEMENT_LOOKUP = [
-    /* eslint-disable @stylistic/indent, @stylistic/no-multi-spaces */
+    /* eslint-disable @stylistic/indent, @stylistic/list-style, @stylistic/no-multi-spaces */
     204,    0,    0,    0,    0,    0,    0,   60,    0,    0,    0,    0,    0,    0,  204,    0,
       0,  204,    0,    0,    0,    0,    0,   60,    0,    0,    0,    0,    0,  204,    0,    0,
       0,    0,  204,    0,    0,    0,    0,   60,    0,    0,    0,    0,  204,    0,    0,    0,
@@ -58,7 +58,7 @@ const DISPLACEMENT_LOOKUP = [
  * Sliding direction
  */
 const SLIDING_DIRECTION = [
-    /* eslint-disable @stylistic/indent, @stylistic/no-multi-spaces */
+    /* eslint-disable @stylistic/indent, @stylistic/list-style, @stylistic/no-multi-spaces */
     -17,   0,   0,   0,   0,   0,   0, -16,   0,   0,   0,   0,   0,   0, -15,   0,
       0, -17,   0,   0,   0,   0,   0, -16,   0,   0,   0,   0,   0, -15,   0,   0,
       0,   0, -17,   0,   0,   0,   0, -16,   0,   0,   0,   0, -15,   0,   0,   0,
@@ -198,8 +198,8 @@ function isDeadWithFIDERules(position: PositionImpl) {
 
 
 function isDeadWithUSCFRules(position: PositionImpl) {
-    const materialScore = [ 0, 0 ];
-    const bishopSquareColor = [ -1, -1 ];
+    const materialScore = [0, 0];
+    const bishopSquareColor = [-1, -1];
     for (let sq = 0; sq < 120; sq += (sq & 0x7) === 7 ? 9 : 1) {
         const cp = position.board[sq];
         if (cp === SpI.EMPTY) {

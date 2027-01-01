@@ -117,7 +117,7 @@ function run(paths, pathAlignment) {
         );
     }
 
-    for (const [ path, error ] of errors.entries()) {
+    for (const [path, error] of errors.entries()) {
         displayInvalidPGNError(path, error);
     }
 }

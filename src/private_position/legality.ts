@@ -218,8 +218,8 @@ export function refreshEffectiveCastling(position: PositionImpl) {
 
     // Actual computation.
     position.effectiveCastling = position.variant === GameVariantImpl.CHESS960 ?
-        [ computeEffectiveCastlingForChess960(position, 0), computeEffectiveCastlingForChess960(position, 1) ] :
-        [ computeEffectiveCastlingForRegularChess(position, 0), computeEffectiveCastlingForRegularChess(position, 1) ];
+        [computeEffectiveCastlingForChess960(position, 0), computeEffectiveCastlingForChess960(position, 1)] :
+        [computeEffectiveCastlingForRegularChess(position, 0), computeEffectiveCastlingForRegularChess(position, 1)];
 }
 
 

@@ -61,57 +61,57 @@ function itIsType(func, validCases, invalidCases) {
 
 
 describe('Is color', () => {
-    itIsType(isColor, [ 'w', 'b' ], [ '', 42, 'x', 'W' ]);
+    itIsType(isColor, ['w', 'b'], ['', 42, 'x', 'W']);
 });
 
 
 describe('Is piece', () => {
-    itIsType(isPiece, [ 'k', 'r', 'p' ], [ '', 42, 'a', 'R' ]);
+    itIsType(isPiece, ['k', 'r', 'p'], ['', 42, 'a', 'R']);
 });
 
 
 describe('Is colored piece', () => {
-    itIsType(isColoredPiece, [ 'wk', 'bn', 'wb', 'bp' ], [ '', 42, 'w', 'r', 'BP' ]);
+    itIsType(isColoredPiece, ['wk', 'bn', 'wb', 'bp'], ['', 42, 'w', 'r', 'BP']);
 });
 
 
 describe('Is file', () => {
-    itIsType(isFile, [ 'a', 'b', 'd', 'h' ], [ '', 2, 'i', 'r', 'D', '1' ]);
+    itIsType(isFile, ['a', 'b', 'd', 'h'], ['', 2, 'i', 'r', 'D', '1']);
 });
 
 
 describe('Is rank', () => {
-    itIsType(isRank, [ '1', '2', '8' ], [ '', 2, '0', '9', 'a' ]);
+    itIsType(isRank, ['1', '2', '8'], ['', 2, '0', '9', 'a']);
 });
 
 
 describe('Is square', () => {
-    itIsType(isSquare, [ 'a1', 'b7', 'e6', 'f3', 'h8' ], [ '', 42, 'a', '3', 'E6' ]);
+    itIsType(isSquare, ['a1', 'b7', 'e6', 'f3', 'h8'], ['', 42, 'a', '3', 'E6']);
 });
 
 
 describe('Is square couple', () => {
-    itIsType(isSquareCouple, [ 'a1b2', 'g6d3', 'd7d7', 'g8h7' ], [ '', 42, 'b2', 'G6D3' ]);
+    itIsType(isSquareCouple, ['a1b2', 'g6d3', 'd7d7', 'g8h7'], ['', 42, 'b2', 'G6D3']);
 });
 
 
 describe('Is castle', () => {
-    itIsType(isCastle, [ 'wk', 'wq', 'bk', 'bq' ], [ '', 42, 'w', 'q', 'BK', 'wa' ]);
+    itIsType(isCastle, ['wk', 'wq', 'bk', 'bq'], ['', 42, 'w', 'q', 'BK', 'wa']);
 });
 
 
 describe('Is castle 960', () => {
-    itIsType(isCastle960, [ 'wa', 'wc', 'bg', 'bh' ], [ '', 42, 'w', 'b', 'BG', 'wk', 'bi' ]);
+    itIsType(isCastle960, ['wa', 'wc', 'bg', 'bh'], ['', 42, 'w', 'b', 'BG', 'wk', 'bi']);
 });
 
 
 describe('Is game result', () => {
-    itIsType(isGameResult, [ '1-0', '1/2-1/2', '0-1', '*' ], [ '', 42, '1--0', '0-1 ', ' *', '1-O' ]);
+    itIsType(isGameResult, ['1-0', '1/2-1/2', '0-1', '*'], ['', 42, '1--0', '0-1 ', ' *', '1-O']);
 });
 
 
 describe('Is game variant', () => {
-    itIsType(isGameVariant, [ 'regular', 'chess960', 'antichess', 'horde' ], [ '', 42, 'Regular', 'fischerandom' ]);
+    itIsType(isGameVariant, ['regular', 'chess960', 'antichess', 'horde'], ['', 42, 'Regular', 'fischerandom']);
 });
 
 
@@ -188,8 +188,10 @@ describe('Variant with canonical start position', () => {
 
 describe('NAG symbols', () => {
     const nags = [
+        /* eslint-disable @stylistic/list-style */
         3, 1, 5, 6, 2, 4, 20, 18, 16, 14, 10, 11, 13, 15, 17, 19, 21, 7, 8, 9, 22, 32, 36, 40, 44,
         132, 138, 140, 141, 142, 143, 145, 146,
+        /* eslint-enable */
     ];
     const expectedSymbols = readText('nags.txt').trim().split(/\s+/);
 
